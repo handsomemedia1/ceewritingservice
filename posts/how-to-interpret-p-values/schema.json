@@ -1,0 +1,114 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceewriting.com/blog/how-to-interpret-p-values/#article",
+      "headline": "How to Interpret P-Values Correctly (and What They Don't Tell You)",
+      "name": "How to Interpret P-Values Correctly (Without Overclaiming)",
+      "description": "What does a p-value really mean? Learn how to interpret p-values correctly, avoid common mistakes, and report effect sizes and confidence intervals.",
+      "image": "https://ceewriting.com/images/how-to-interpret-p-values-featured.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Elijah Adeyeye"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cee Writing",
+        "url": "https://ceewriting.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ceewriting.com/blog/how-to-interpret-p-values/"
+      },
+      "articleSection": "Data Analysis",
+      "keywords": [
+        "how to interpret p-values",
+        "what does p-value mean",
+        "p-value less than 0.05",
+        "statistically significant meaning",
+        "p-value vs effect size",
+        "confidence interval interpretation",
+        "how to report p-values APA"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceewriting.com/blog/how-to-interpret-p-values/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ceewriting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ceewriting.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Analysis",
+          "item": "https://ceewriting.com/blog/category/data-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How to Interpret P-Values Correctly (and What They Don't Tell You)",
+          "item": "https://ceewriting.com/blog/how-to-interpret-p-values/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceewriting.com/blog/how-to-interpret-p-values/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does p < 0.05 mean in simple terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means that if the null hypothesis and all model assumptions were true, data at least as extreme as yours would occur less than 5% of the time. Under a pre-specified alpha = .05 threshold, researchers treat this as statistically significant evidence against the null model, though it never proves your alternative hypothesis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a smaller p-value a stronger effect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. A p-value depends on both the size of the effect and the sample size. A tiny correlation such as r = 0.15 can produce p = .43 with 30 participants and p = .009 with 300 participants. Always check effect sizes like r, Cohen's d, or regression slopes to judge practical strength."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I write if my result is not significant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "State that there was no statistically significant evidence of an effect or difference, then report the exact p-value, effect size, and 95% confidence interval. Never write that your data proved 'no difference' or 'no relationship', because a wide interval like [-0.15, 0.37] can still include modest real-world effects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I report exact p-values or just p < .05?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Report exact p-values to two or three decimal places (such as p = .042 or p = .24), and write p < .001 only when the value is smaller than .001. Exact p-values let readers and future meta-analysts see how strong the incompatibility with the null model really is rather than losing precision behind a cutoff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a p-value and a confidence interval?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A p-value measures how compatible your data are with one specific null value, usually zero, without telling you how large the effect might be. A 95% confidence interval gives a plausible range of effect sizes compatible with your data and shows both the direction and precision of your estimate."
+          }
+        }
+      ]
+    }
+  ]
+}

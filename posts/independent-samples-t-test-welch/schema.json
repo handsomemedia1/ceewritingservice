@@ -1,0 +1,115 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceewriting.com/blog/independent-samples-t-test-welch/#article",
+      "headline": "Independent Samples T-Test Explained: Welch vs Student's T-Test",
+      "name": "Independent T-Test Explained: Welch vs Student's T-Test",
+      "description": "Learn how to run and interpret an independent samples t-test, why Welch's t-test is the safer default, and how to report it in APA style in your thesis.",
+      "image": "https://ceewriting.com/images/independent-samples-t-test-featured.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Elijah Adeyeye"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cee Writing",
+        "url": "https://ceewriting.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ceewriting.com/blog/independent-samples-t-test-welch/"
+      },
+      "articleSection": "Data Analysis",
+      "keywords": [
+        "independent samples t-test",
+        "welch's t-test",
+        "student's t-test vs welch",
+        "t-test in SPSS",
+        "levene's test",
+        "how to report t-test APA",
+        "cohen's d",
+        "mann-whitney u test"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceewriting.com/blog/independent-samples-t-test-welch/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ceewriting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ceewriting.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Analysis",
+          "item": "https://ceewriting.com/blog/category/data-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Independent Samples T-Test Explained: Welch vs Student's T-Test",
+          "item": "https://ceewriting.com/blog/independent-samples-t-test-welch/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceewriting.com/blog/independent-samples-t-test-welch/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should I use Welch's t-test instead of Student's t-test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Welch's t-test by default whenever comparing two independent group means, not only when variances look unequal. Delacre, Lakens, and Leys (2017) showed that choosing a t-test conditionally after Levene's test distorts error rates, whereas Welch's version stays reliable whether variances and sample sizes are equal or unequal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which row do I report in the SPSS independent samples t-test output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read the second row labelled 'Equal variances not assumed', which is Welch's t-test. It adjusts degrees of freedom (often producing decimals like 127.16) and prints the t-statistic, Sig. (2-tailed), mean difference, and 95% confidence interval. Only note Levene's test if your supervisor asks to see it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good effect size for a t-test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Report Cohen's d alongside your t-statistic and confidence interval. Under Cohen's (1988) behavioural benchmarks, d = 0.20 is small, 0.50 is medium, and 0.80 or above is large—though always interpret the raw mean difference in your own scale units too, as our repeat-customer gap of 0.84 points (d = 1.19) illustrates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a t-test with unequal sample sizes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You do not need equal numbers in each group to run an independent samples t-test—our dataset compares 52 repeat customers against 98 non-repeat customers. Unequal group sizes make Student's equal-variance t-test sensitive to unequal spreads, which is another strong reason to report Welch's t-test by default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the non-parametric alternative to the independent t-test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the Mann-Whitney U test when your outcome is a single ordinal Likert item, severely skewed, or pulled by extreme outliers in a small sample. It compares the rank distributions of two independent groups without assuming normality, though it tests differences in stochastic dominance rather than exact means."
+          }
+        }
+      ]
+    }
+  ]
+}

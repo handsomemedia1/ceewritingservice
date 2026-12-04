@@ -30,6 +30,7 @@ const STATIC_PAGES: Array<[path: string, priority: number]> = [
   ['/contact', 0.7],
   ['/faq', 0.7],
   ['/resources', 0.6],
+  ['/resources/statistical-tests-practice-dataset', 0.7],
   ['/testimonials', 0.5],
   ['/repository', 0.5],
   ['/privacy', 0.2],

@@ -1,0 +1,435 @@
+{
+  "n": 150,
+  "cronbach_alpha": {
+    "service_quality": 0.8846,
+    "price_fairness": 0.777,
+    "satisfaction": 0.8257
+  },
+  "descriptives": {
+    "age": {
+      "count": 150.0,
+      "mean": 31.77,
+      "std": 7.74,
+      "min": 18.0,
+      "25%": 26.0,
+      "50%": 32.0,
+      "75%": 36.75,
+      "max": 55.0
+    },
+    "service_quality": {
+      "count": 150.0,
+      "mean": 3.39,
+      "std": 0.81,
+      "min": 1.0,
+      "25%": 2.8,
+      "50%": 3.4,
+      "75%": 4.0,
+      "max": 5.0
+    },
+    "price_fairness": {
+      "count": 150.0,
+      "mean": 3.16,
+      "std": 0.81,
+      "min": 1.0,
+      "25%": 2.67,
+      "50%": 3.33,
+      "75%": 3.67,
+      "max": 5.0
+    },
+    "satisfaction": {
+      "count": 150.0,
+      "mean": 2.97,
+      "std": 0.81,
+      "min": 1.0,
+      "25%": 2.5,
+      "50%": 3.0,
+      "75%": 3.5,
+      "max": 4.75
+    },
+    "wait_time_min": {
+      "count": 150.0,
+      "mean": 18.11,
+      "std": 12.67,
+      "min": 0.7,
+      "25%": 7.95,
+      "50%": 15.6,
+      "75%": 25.65,
+      "max": 70.0
+    }
+  },
+  "counts": {
+    "gender": {
+      "Female": 77,
+      "Male": 73
+    },
+    "branch": {
+      "Lekki": 59,
+      "Ikeja": 52,
+      "Yaba": 39
+    },
+    "repeat_customer": {
+      "No": 98,
+      "Yes": 52
+    },
+    "would_recommend": {
+      "No": 91,
+      "Yes": 59
+    },
+    "satisfaction_level": {
+      "Moderate": 66,
+      "Low": 51,
+      "High": 33
+    }
+  },
+  "normality_shapiro": {
+    "service_quality": {
+      "W": 0.9847,
+      "p": 0.0947
+    },
+    "satisfaction": {
+      "W": 0.9846,
+      "p": 0.0942
+    },
+    "wait_time_min": {
+      "W": 0.9207,
+      "p": 0.0
+    }
+  },
+  "correlation": {
+    "service_quality~satisfaction": {
+      "pearson_r": 0.6096,
+      "pearson_p": 1.236085402875507e-16,
+      "pearson_ci95": [
+        0.498,
+        0.7014
+      ],
+      "r_squared": 0.3717,
+      "spearman_rho": 0.5918,
+      "spearman_p": 1.5297643340200585e-15
+    },
+    "wait_time~satisfaction": {
+      "pearson_r": -0.4565,
+      "pearson_p": 4.328988746623245e-09,
+      "pearson_ci95": [
+        -0.5747,
+        -0.3196
+      ],
+      "r_squared": 0.2084,
+      "spearman_rho": -0.3942,
+      "spearman_p": 6.018873864808531e-07
+    },
+    "age~satisfaction": {
+      "pearson_r": -0.0646,
+      "pearson_p": 0.4320643150630368,
+      "pearson_ci95": [
+        -0.2226,
+        0.0966
+      ],
+      "r_squared": 0.0042,
+      "spearman_rho": -0.0423,
+      "spearman_p": 0.6070554612530177
+    }
+  },
+  "ttest": {
+    "satisfaction_by_repeat": {
+      "groups": [
+        "Yes",
+        "No"
+      ],
+      "n": [
+        52,
+        98
+      ],
+      "mean": [
+        3.5192,
+        2.6837
+      ],
+      "sd": [
+        0.5938,
+        0.7569
+      ],
+      "welch_t": 7.4361,
+      "welch_df": 127.1563,
+      "welch_p": 1.3517794136384035e-11,
+      "welch_ci95_diff": [
+        0.6132,
+        1.0579
+      ],
+      "student_t": 6.9085,
+      "student_df": 148.0,
+      "student_p": 1.3521644281847097e-10,
+      "levene_W": 3.3879,
+      "levene_p": 0.0677,
+      "cohens_d": 1.1853,
+      "mann_whitney_U": 4123.0,
+      "mann_whitney_p": 4.2762826650554727e-10
+    },
+    "satisfaction_by_gender": {
+      "groups": [
+        "Female",
+        "Male"
+      ],
+      "n": [
+        77,
+        73
+      ],
+      "mean": [
+        3.026,
+        2.9178
+      ],
+      "sd": [
+        0.7318,
+        0.883
+      ],
+      "welch_t": 0.8145,
+      "welch_df": 140.0438,
+      "welch_p": 0.4167180259133054,
+      "welch_ci95_diff": [
+        -0.1544,
+        0.3707
+      ],
+      "student_t": 0.8186,
+      "student_df": 148.0,
+      "student_p": 0.41432484506337186,
+      "levene_W": 3.1633,
+      "levene_p": 0.0774,
+      "cohens_d": 0.1337,
+      "mann_whitney_U": 2973.0,
+      "mann_whitney_p": 0.5407582000185087
+    }
+  },
+  "chisq": {
+    "branch_x_satisfaction_level": {
+      "table": {
+        "High": {
+          "Ikeja": 7,
+          "Lekki": 17,
+          "Yaba": 9
+        },
+        "Low": {
+          "Ikeja": 19,
+          "Lekki": 16,
+          "Yaba": 16
+        },
+        "Moderate": {
+          "Ikeja": 26,
+          "Lekki": 26,
+          "Yaba": 14
+        }
+      },
+      "chi2": 5.4827,
+      "df": 4,
+      "p": 0.2412563126063167,
+      "expected": [
+        [
+          11.44,
+          17.68,
+          22.88
+        ],
+        [
+          12.98,
+          20.06,
+          25.96
+        ],
+        [
+          8.58,
+          13.26,
+          17.16
+        ]
+      ],
+      "pct_expected_below5": 0.0,
+      "min_expected": 8.58,
+      "cramers_v": 0.1352
+    },
+    "repeat_x_recommend_yates": {
+      "table": {
+        "No": {
+          "No": 70,
+          "Yes": 21
+        },
+        "Yes": {
+          "No": 28,
+          "Yes": 31
+        }
+      },
+      "chi2": 12.4507,
+      "df": 1,
+      "p": 0.00041782768283588864,
+      "expected": [
+        [
+          59.45,
+          38.55
+        ],
+        [
+          31.55,
+          20.45
+        ]
+      ],
+      "pct_expected_below5": 0.0,
+      "min_expected": 20.4533,
+      "cramers_v": 0.2881,
+      "fisher_odds_ratio": 3.6905,
+      "fisher_p": 0.0003858760158913315
+    },
+    "repeat_x_recommend_no_correction": {
+      "table": {
+        "No": {
+          "No": 70,
+          "Yes": 21
+        },
+        "Yes": {
+          "No": 28,
+          "Yes": 31
+        }
+      },
+      "chi2": 13.7209,
+      "df": 1,
+      "p": 0.0002120855195234129,
+      "expected": [
+        [
+          59.45,
+          38.55
+        ],
+        [
+          31.55,
+          20.45
+        ]
+      ],
+      "pct_expected_below5": 0.0,
+      "min_expected": 20.4533,
+      "cramers_v": 0.3024,
+      "fisher_odds_ratio": 3.6905,
+      "fisher_p": 0.0003858760158913315
+    },
+    "pilot_first20_repeat_x_recommend": {
+      "table": {
+        "No": {
+          "No": 12,
+          "Yes": 4
+        },
+        "Yes": {
+          "No": 2,
+          "Yes": 2
+        }
+      },
+      "chi2": 0.1339,
+      "df": 1,
+      "p": 0.7143930376343262,
+      "expected": [
+        [
+          11.2,
+          2.8
+        ],
+        [
+          4.8,
+          1.2
+        ]
+      ],
+      "pct_expected_below5": 75.0,
+      "min_expected": 1.2,
+      "cramers_v": 0.0818,
+      "fisher_odds_ratio": 3.0,
+      "fisher_p": 0.5492260061919504
+    }
+  },
+  "regression": {
+    "simple": {
+      "coefs": {
+        "const": {
+          "b": 0.9166,
+          "se": 0.226,
+          "t": 4.0559,
+          "p": 8.05006168221987e-05,
+          "ci95": [
+            0.47,
+            1.3632
+          ]
+        },
+        "service_quality": {
+          "b": 0.6071,
+          "se": 0.0649,
+          "t": 9.3566,
+          "p": 1.2360854028757707e-16,
+          "ci95": [
+            0.4789,
+            0.7353
+          ],
+          "beta_std": 0.6097
+        }
+      },
+      "r2": 0.3717,
+      "adj_r2": 0.3674,
+      "F": 87.5456,
+      "F_df": [
+        1,
+        148
+      ],
+      "F_p": 1.2360854028754763e-16,
+      "vif": {},
+      "durbin_watson": 2.1894,
+      "resid_shapiro_p": 0.7674
+    },
+    "multiple": {
+      "coefs": {
+        "const": {
+          "b": 1.3153,
+          "se": 0.3073,
+          "t": 4.2799,
+          "p": 3.3685987707991717e-05,
+          "ci95": [
+            0.7079,
+            1.9226
+          ]
+        },
+        "service_quality": {
+          "b": 0.487,
+          "se": 0.0669,
+          "t": 7.2812,
+          "p": 1.8939339893622765e-11,
+          "ci95": [
+            0.3548,
+            0.6192
+          ],
+          "beta_std": 0.4891
+        },
+        "price_fairness": {
+          "b": 0.0996,
+          "se": 0.0653,
+          "t": 1.5262,
+          "p": 0.12913033540342955,
+          "ci95": [
+            -0.0294,
+            0.2285
+          ],
+          "beta_std": 0.0998
+        },
+        "wait_time_min": {
+          "b": -0.0169,
+          "se": 0.0042,
+          "t": -4.022,
+          "p": 9.222849181004516e-05,
+          "ci95": [
+            -0.0253,
+            -0.0086
+          ],
+          "beta_std": -0.2651
+        }
+      },
+      "r2": 0.4512,
+      "adj_r2": 0.4399,
+      "F": 40.0114,
+      "F_df": [
+        3,
+        146
+      ],
+      "F_p": 6.228389920786721e-19,
+      "vif": {
+        "service_quality": 1.2003,
+        "price_fairness": 1.1365,
+        "wait_time_min": 1.1617
+      },
+      "durbin_watson": 2.2251,
+      "resid_shapiro_p": 0.3436
+    }
+  }
+}

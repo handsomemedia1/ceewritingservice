@@ -41,6 +41,12 @@ export default async function ResourcesPage() {
 
       {/* SEO-friendly static resource list (hidden from view, visible to crawlers) */}
       <div className="sr-only" aria-hidden="true">
+        <div>
+          <h2>Statistical Tests Practice Dataset (CSV, n = 150)</h2>
+          <p>Simulated customer-satisfaction survey CSV for practising correlation, Welch t-tests, chi-square and regression in Python and SPSS.</p>
+          <Link href="/resources/statistical-tests-practice-dataset">View Statistical Tests Practice Dataset</Link>
+          <a href="/downloads/ceewriting_customer_survey.csv">Download ceewriting_customer_survey.csv</a>
+        </div>
         {allResources.map((r: any) => (
           <div key={r.id}>
             <h2>{r.title}</h2>
@@ -64,7 +70,10 @@ export default async function ResourcesPage() {
               Want to go deeper? Explore more.
             </h2>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-wrap gap-4">
+            <Link href="/resources/statistical-tests-practice-dataset" className="btn-secondary !rounded-none !py-3 !px-6 !text-sm">
+              Practice Dataset (CSV)
+            </Link>
             <Link href="/blog" className="btn-secondary !rounded-none !py-3 !px-6 !text-sm">
               Knowledge Hub
             </Link>

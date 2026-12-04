@@ -1,0 +1,113 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceewriting.com/blog/how-to-choose-the-right-statistical-test/#article",
+      "headline": "How to Choose the Right Statistical Test for Your Research Data",
+      "name": "How to Choose the Right Statistical Test (With Flowchart)",
+      "description": "Not sure which statistical test to use? Follow our flowchart and table to match your research question and variables to the right test, with examples.",
+      "image": "https://ceewriting.com/images/how-to-choose-the-right-statistical-test-featured.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Elijah Adeyeye"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cee Writing",
+        "url": "https://ceewriting.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ceewriting.com/blog/how-to-choose-the-right-statistical-test/"
+      },
+      "articleSection": "Data Analysis",
+      "keywords": [
+        "how to choose the right statistical test",
+        "which statistical test should I use",
+        "statistical test flowchart",
+        "parametric vs non-parametric tests",
+        "choosing a statistical test for questionnaire data",
+        "statistical tests for thesis"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceewriting.com/blog/how-to-choose-the-right-statistical-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ceewriting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ceewriting.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Analysis",
+          "item": "https://ceewriting.com/blog/category/data-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How to Choose the Right Statistical Test for Your Research Data",
+          "item": "https://ceewriting.com/blog/how-to-choose-the-right-statistical-test/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceewriting.com/blog/how-to-choose-the-right-statistical-test/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between parametric and non-parametric tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parametric tests, such as Pearson's r, Welch's t-test, and linear regression, use raw numeric values and rely on assumptions about the data's distribution. Non-parametric tests, such as Spearman's rho, Mann-Whitney U, and Kruskal-Wallis, convert scores into ranks first. They make fewer distributional assumptions and handle skewed data or outliers more safely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a t-test on Likert scale data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Statisticians debate this point. For a single five-point Likert item, the scores are ordinal, so a rank-based test like Mann-Whitney U is safer. When you average several related items into a validated composite score, parametric tests such as Welch's t-test often perform reliably, as Norman (2010) showed, provided there are no severe outliers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which test should I use for questionnaire data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your choice depends on the question and how you score the items. Use Pearson or Spearman correlation to test relationships between two scales, Welch's t-test or Mann-Whitney U to compare two independent groups, chi-square to link two categorical items, and linear regression when multiple survey scores predict one numeric outcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What test do I use to compare three or more groups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avoid running several separate t-tests, because doing so increases false-positive results. Instead, use a one-way ANOVA when your outcome is numeric and assumptions hold, or Welch's ANOVA when group variances differ. If your outcome is ordinal or heavily skewed, choose the non-parametric Kruskal-Wallis test, followed by adjusted pairwise comparisons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does sample size decide which statistical test I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sample size influences the choice, though it is never the only factor. Larger samples make t-tests and regressions less sensitive to mild non-normality, whereas very small samples make normality checks hard to trust and often favour non-parametric tests or Fisher's exact test when expected cell counts fall below five."
+          }
+        }
+      ]
+    }
+  ]
+}

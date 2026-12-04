@@ -1,0 +1,114 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceewriting.com/blog/chi-square-test-of-independence/#article",
+      "headline": "Chi-Square Test of Independence: A Step-by-Step Guide (Python and SPSS)",
+      "name": "Chi-Square Test of Independence: A Step-by-Step Guide",
+      "description": "Run a chi-square test of independence step by step in Python and SPSS. Check expected counts, know when to use Fisher's exact test and report it in APA.",
+      "image": "https://ceewriting.com/images/chi-square-test-of-independence-featured.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Elijah Adeyeye"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cee Writing",
+        "url": "https://ceewriting.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ceewriting.com/blog/chi-square-test-of-independence/"
+      },
+      "articleSection": "Data Analysis",
+      "keywords": [
+        "chi-square test of independence",
+        "chi-square test in SPSS",
+        "chi square expected frequency less than 5",
+        "fisher's exact test",
+        "cramer's v",
+        "how to report chi square APA",
+        "crosstabs SPSS"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceewriting.com/blog/chi-square-test-of-independence/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ceewriting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ceewriting.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Analysis",
+          "item": "https://ceewriting.com/blog/category/data-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chi-Square Test of Independence: A Step-by-Step Guide (Python and SPSS)",
+          "item": "https://ceewriting.com/blog/chi-square-test-of-independence/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceewriting.com/blog/chi-square-test-of-independence/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if more than 20% of my expected counts are below 5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When more than 20% of cells have expected counts below 5 (or any expected count falls below 1), the standard chi-square approximation becomes unreliable. You have three practical fixes: switch to Fisher's exact test (supported for both 2x2 and larger tables in SciPy and SPSS Exact), merge adjacent categories only when theoretically sensible, or collect more observations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a chi-square test of independence and goodness of fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A chi-square goodness-of-fit test examines one categorical variable against expected theoretical proportions (for example, checking whether customers split evenly across three branches). A chi-square test of independence cross-tabulates two categorical variables (such as branch by satisfaction tier) to test whether they are associated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I report a chi-square test in APA style?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Report the chi-square symbol, degrees of freedom and total sample size in parentheses, the test statistic, exact p-value (or p < .001), and an effect size such as Cramer's V or phi. For example: repeat customers were more likely to recommend the business (59.6% vs 28.6%), chi-square(1, N = 150) = 13.72, p < .001, phi = .30."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Cramér's V and how do I interpret it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cramer's V measures the strength of association between two categorical variables on a scale from 0 to 1 (for 2x2 tables it equals phi). Unlike Cohen's r, its benchmarks depend on table size (Kim, 2017): for a 3x3 table (df* = 2), .07 is small, .21 is medium, and .35 is large."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use chi-square for Likert scale questions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can use chi-square on a single Likert item or grouped tiers like Low, Moderate, and High satisfaction, provided observations are independent and expected counts are adequate. However, standard chi-square ignores category ordering, so if both variables are ordinal, Spearman's rho or a chi-square test for trend often preserves more information."
+          }
+        }
+      ]
+    }
+  ]
+}

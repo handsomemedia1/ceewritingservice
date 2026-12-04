@@ -1,0 +1,113 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceewriting.com/blog/pearson-vs-spearman-correlation/#article",
+      "headline": "Pearson vs Spearman Correlation: Which One Should You Use?",
+      "name": "Pearson vs Spearman Correlation: Which Should You Use?",
+      "description": "Pearson or Spearman correlation? Learn when to use each, how to run them in Python and SPSS, and how to report r and rho in APA style, with real examples.",
+      "image": "https://ceewriting.com/images/pearson-vs-spearman-correlation-featured.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Elijah Adeyeye"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cee Writing",
+        "url": "https://ceewriting.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ceewriting.com/blog/pearson-vs-spearman-correlation/"
+      },
+      "articleSection": "Data Analysis",
+      "keywords": [
+        "pearson vs spearman correlation",
+        "when to use spearman correlation",
+        "pearson correlation coefficient interpretation",
+        "spearman correlation likert scale",
+        "how to report correlation APA",
+        "correlation in python"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceewriting.com/blog/pearson-vs-spearman-correlation/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ceewriting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ceewriting.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Analysis",
+          "item": "https://ceewriting.com/blog/category/data-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Pearson vs Spearman Correlation: Which One Should You Use?",
+          "item": "https://ceewriting.com/blog/pearson-vs-spearman-correlation/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceewriting.com/blog/pearson-vs-spearman-correlation/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use Pearson correlation for Likert scale data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you average several reliable Likert items into a composite score without severe skew or extreme outliers, as Norman (2010) showed. For a single Likert item—which is strictly ordinal—or when composite scores are noticeably skewed, Spearman's rho is the safer choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good correlation coefficient?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cohen (1988) suggested rough benchmarks for behavioural research: .10 is small, .30 is medium, and .50 is large. However, what counts as 'good' depends heavily on your discipline—for instance, r = .30 can be meaningful in complex human surveys, while engineering measurements often expect much higher values."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between correlation and regression?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Correlation gives a single symmetric number from -1 to +1 showing how strongly two variables move together, without distinguishing predictor from outcome. Regression treats one variable as the outcome and estimates a predictive equation showing how much the outcome changes per one-unit increase in each predictor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What sample size do I need for correlation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small samples produce wide confidence intervals and unstable estimates. While you can calculate a correlation on 20 or 30 people, a sample of at least 85 to 150 respondents gives reasonable precision for medium-sized relationships; run a formal power calculation before collecting data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I report Spearman's rho in APA style?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "State the variables, the degrees of freedom (N - 2) in parentheses, the symbol rs (or rho), the coefficient rounded to two decimal places without a leading zero, and the exact p-value (or p < .001). For example: wait time was negatively correlated with satisfaction, rs(148) = -.39, p < .001."
+          }
+        }
+      ]
+    }
+  ]
+}

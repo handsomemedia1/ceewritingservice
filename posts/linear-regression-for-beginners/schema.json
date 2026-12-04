@@ -1,0 +1,115 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ceewriting.com/blog/linear-regression-for-beginners/#article",
+      "headline": "Linear Regression for Beginners: Simple and Multiple Regression Explained",
+      "name": "Linear Regression for Beginners: Simple and Multiple",
+      "description": "A beginner's guide to simple and multiple linear regression: run it in Python or SPSS, check assumptions, read the output and report results in APA style.",
+      "image": "https://ceewriting.com/images/linear-regression-for-beginners-featured.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Elijah Adeyeye"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cee Writing",
+        "url": "https://ceewriting.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ceewriting.com/blog/linear-regression-for-beginners/"
+      },
+      "articleSection": "Data Analysis",
+      "keywords": [
+        "linear regression for beginners",
+        "simple linear regression",
+        "multiple linear regression",
+        "regression analysis in SPSS",
+        "regression assumptions",
+        "how to interpret regression coefficients",
+        "how to report regression APA",
+        "R squared meaning"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ceewriting.com/blog/linear-regression-for-beginners/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ceewriting.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ceewriting.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Analysis",
+          "item": "https://ceewriting.com/blog/category/data-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Linear Regression for Beginners: Simple and Multiple Regression Explained",
+          "item": "https://ceewriting.com/blog/linear-regression-for-beginners/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ceewriting.com/blog/linear-regression-for-beginners/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good R-squared value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no universal cutoff for R-squared. In physics or lab measurements, R-squared above .90 is common, whereas in human behaviour and survey research, values between .20 and .50—like our .45—are often very meaningful. Always evaluate adjusted R-squared, residual diagnostics, and whether individual slopes matter practically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between simple and multiple regression?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simple linear regression uses one predictor to explain an outcome (service quality alone gives b = 0.61, R-squared = .37). Multiple linear regression includes two or more predictors together so each slope shows the expected change in the outcome when one predictor rises by one unit while holding the others constant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many respondents do I need for multiple regression?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Green's (1991) popular rule of thumb recommends N >= 50 + 8m for testing the overall model and N >= 104 + m for individual predictors (where m is the number of predictors). For three predictors that means 74 to 107 respondents, which our n = 150 clears, though a formal power analysis is better."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a non-significant predictor mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A non-significant predictor—like price fairness in our multiple regression (b = 0.10, p = .13)—means that once the other variables in the model are held constant, there is insufficient evidence that this predictor adds linear explanatory power. It does not prove the variable is unimportant on its own or in other designs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Likert scale data in regression?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when your outcome and Likert predictors are validated multi-item composite averages rather than single ordinal items, and when residual diagnostics look clean (Norman, 2010). In our dataset, composite scales have strong Cronbach's alpha (.78 to .88) and normally distributed residuals (Shapiro-Wilk p = .34). For binary Yes/No outcomes, use logistic regression."
+          }
+        }
+      ]
+    }
+  ]
+}

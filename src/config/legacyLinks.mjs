@@ -11,7 +11,6 @@ export const LEGACY_LINKS = {
   '/how-to-write-a-literature-review': '/blog/write-literature-review-first-research-project',
   '/undergraduate-dissertation-roadmap-step-1-topic': '/research/path/undergrad-dissertation',
 
-  '/blog/how-to-choose-the-right-statistical-test': '/blog/choose-statistical-test',
   '/blog/publishing-your-first-journal-article': '/blog/literature-review-published',
   '/blog/literature-review-that-gets-published': '/blog/literature-review-published',
   '/blog/cochrans-sample-size-formula': '/blog/cochran-sample-size-formula',
