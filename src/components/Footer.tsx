@@ -7,6 +7,7 @@ import Image from 'next/image';
 const SERVICES = ['PhD Methodology Consulting', 'Data Analysis (R, Python, SPSS)', 'Scholarship SOPs', 'CV Writing', 'Plagiarism Check', 'Academic Proofreading'];
 const EXPLORE = [
   { name: 'Research Hub', href: '/research' },
+  { name: 'Researchers Community', href: '/researchers-hub' },
   { name: 'Academic Glossary', href: '/research/glossary' },
   { name: 'Tools Workspace', href: '/tools' },
   { name: 'Knowledge Hub', href: '/blog' },

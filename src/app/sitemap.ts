@@ -25,6 +25,8 @@ const STATIC_PAGES: Array<[path: string, priority: number]> = [
   ['/scholarship-check', 0.8],
   ['/tools', 0.8],
   ['/job-alerts', 0.8],
+  ['/researchers-hub', 0.8],
+  ['/researchers-hub/publishing-collaboration', 0.7],
   ['/knowledge', 0.7],
   ['/data-requests', 0.3],
   ['/tools/statistical-test-selector', 0.7],

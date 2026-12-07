@@ -26,6 +26,7 @@ export default function robots(): MetadataRoute.Robots {
           '/scholarship-check/results',
           '/scholarship-check/profile',
           '/remediation_payload.json',
+          '/join/',
         ],
       },
     ],

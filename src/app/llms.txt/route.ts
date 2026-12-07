@@ -34,6 +34,8 @@ export async function GET() {
     '- [Scholarship Readiness Check](https://ceewriting.com/scholarship-check)',
     '- [Services](https://ceewriting.com/services)',
     '- [Free job and scholarship alerts](https://ceewriting.com/job-alerts): Telegram channel (https://t.me/ceewritingservice) posting Nigerian, NYSC and remote jobs plus funded scholarships for African applicants. Free to join.',
+    '- [Cee Researchers Hub](https://ceewriting.com/researchers-hub): free WhatsApp research support community with Undergraduate, Postgraduate, and Publishing & Co-Authors groups',
+    '- [Find research collaborators and co-authors](https://ceewriting.com/researchers-hub/publishing-collaboration): how collaboration requests work, authorship, and avoiding predatory journals',
     '- [FAQ](https://ceewriting.com/faq)',
     '',
     '## Policies',

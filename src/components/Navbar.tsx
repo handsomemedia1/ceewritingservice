@@ -25,6 +25,7 @@ export default function Navbar() {
   const allLinks = [
     { label: 'Home', href: '/' },
     { label: 'Research', href: '/research' },
+    { label: 'Researchers Hub', href: '/researchers-hub' },
     { label: 'Tools', href: '/tools' },
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },

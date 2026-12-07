@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import ArticleHeader from '@/features/blog/components/ArticleHeader';
 import ArticleProse from '@/features/blog/components/ArticleProse';
 import JobAlertsCta from '@/features/blog/components/JobAlertsCta';
+import CommunityCta, { groupForArticle } from '@/features/community/components/CommunityCta';
 import ArticleSidebar from '@/features/blog/components/ArticleSidebar';
 import ArticleFooter from '@/features/blog/components/ArticleFooter';
 import ReadingProgressBar from '@/features/blog/components/ReadingProgressBar';
@@ -306,7 +307,9 @@ export default async function BlogPost({ params }: Props) {
               </aside>
             )}
             <ArticleProse html={article.html} id="article-prose" />
-            {(topic === 'Career' || topic === 'Scholarships') && <JobAlertsCta topic={topic} />}
+            {(topic === 'Career' || topic === 'Scholarships')
+              ? <JobAlertsCta topic={topic} />
+              : <CommunityCta group={groupForArticle(post.tags, slug)} placement="article" />}
             <ArticleFooter
               authorName={authorName}
               currentPostId={post.id}

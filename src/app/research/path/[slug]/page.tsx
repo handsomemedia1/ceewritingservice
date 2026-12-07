@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CommunityCta from '@/features/community/components/CommunityCta';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -247,6 +248,10 @@ export default async function LearningPathPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px' }}>
+        <CommunityCta group={roadmap.id === 'masters-thesis' ? 'postgraduate' : 'undergraduate'} placement="learning_path" />
+      </div>
 
       <Footer />
     </main>

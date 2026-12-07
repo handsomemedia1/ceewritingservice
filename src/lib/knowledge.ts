@@ -42,6 +42,7 @@ export const TOOLS = [
   { name: 'Statistical Test Selector', url: `${SITE}/tools/statistical-test-selector`, description: 'Answer three questions about groups, measurement level and study design to get a suitable statistical test, including non-parametric options, with its assumptions.' },
   { name: 'Nigerian CGPA Converter', url: `${SITE}/tools/gpa-calculator`, description: 'Convert a Nigerian 5.0 CGPA to an estimated US 4.0 GPA and see the Nigerian degree classification.' },
   { name: 'Scholarship Readiness Check', url: `${SITE}/scholarship-check`, description: 'Assess readiness for DAAD Helmut-Schmidt, DAAD EPOS, Erasmus Mundus, Chevening and Fulbright, with a personalised action plan.' },
+  { name: 'Cee Researchers Hub', url: `${SITE}/researchers-hub`, description: 'Free WhatsApp research support community with three groups: Undergraduate (final-year projects), Postgraduate (Masters and PhD research) and Publishing & Co-Authors (finding collaborators and getting published).' },
   { name: 'Job and Scholarship Alerts', url: `${SITE}/job-alerts`, description: 'Free Telegram channel posting Nigerian, NYSC and remote jobs plus funded scholarships for African applicants.' },
 ];
 
