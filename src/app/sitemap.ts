@@ -11,6 +11,11 @@ export const dynamic = 'force-dynamic';
 const BASE_URL = 'https://ceewriting.com';
 const redirected = LEGACY_LINKS as Record<string, string>;
 
+// Next.js writes image URLs into the XML as-is, so a query string such as
+// ?auto=format&fit=crop produced a bare "&" and made the whole sitemap unparseable.
+const xmlEscape = (url: string) =>
+  url.replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
 const STATIC_PAGES: Array<[path: string, priority: number]> = [
   ['', 1],
   ['/services', 0.9],
@@ -69,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${BASE_URL}/blog/${post.slug}`,
         lastModified: new Date(post.published_at ?? post.created_at),
         priority: 0.7,
-        images: [absoluteUrl(resolveArticleImage(post.featured_image, post.slug))],
+        images: [xmlEscape(absoluteUrl(resolveArticleImage(post.featured_image, post.slug)))],
       })),
 
     ...(papers.data ?? []).map((paper) => ({
