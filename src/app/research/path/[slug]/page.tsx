@@ -82,7 +82,7 @@ export default async function LearningPathPage({ params }: Props) {
   };
 
   const deeperLinks = [
-    { label: 'Statistical Tests', href: '/blog/choose-statistical-test' },
+    { label: 'Statistical Tests', href: '/blog/how-to-choose-the-right-statistical-test' },
     { label: 'SPSS Tutorials', href: '/research/data-analysis?software=spss' },
     { label: 'Python for Research', href: '/research/data-analysis?software=python' },
     { label: 'R Statistics', href: '/research/data-analysis?software=r' },
