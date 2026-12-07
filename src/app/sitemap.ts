@@ -5,7 +5,8 @@ import { glossaryData } from '@/features/research/data/glossary';
 import { createClient } from '@/utils/supabase/public';
 import { absoluteUrl, resolveArticleImage } from '@/lib/articleContent';
 
-export const revalidate = 1800;
+// Built on request from live data, so a newly published post appears at once.
+export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://ceewriting.com';
 const redirected = LEGACY_LINKS as Record<string, string>;
@@ -38,7 +39,7 @@ const STATIC_PAGES: Array<[path: string, priority: number]> = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createClient();
+  const supabase = createClient({ fresh: true });
 
   // Only select columns that exist in production: one unknown column makes the whole query fail.
   const [posts, services, papers] = await Promise.all([
