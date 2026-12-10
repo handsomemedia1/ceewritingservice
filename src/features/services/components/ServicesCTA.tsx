@@ -2,6 +2,7 @@
 
 import React from 'react';
 import FlexibleCTA from './FlexibleCTA';
+import { WHATSAPP_CTA_LABEL, consultationMessage, whatsappLink } from '@/config/site';
 
 export default function ServicesCTA() {
   return (
@@ -24,7 +25,7 @@ export default function ServicesCTA() {
         }}
       >
         <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-          
+
           <p
             className="font-space"
             style={{
@@ -38,7 +39,7 @@ export default function ServicesCTA() {
           >
             Get Started
           </p>
-          
+
           <h2
             className="font-space"
             style={{
@@ -53,7 +54,7 @@ export default function ServicesCTA() {
             Secure your next <br />
             <span style={{ color: '#C5A059' }}>big win today.</span>
           </h2>
-          
+
           <p
             className="font-inter"
             style={{
@@ -70,8 +71,8 @@ export default function ServicesCTA() {
           </p>
 
           <div style={{ display: 'inline-flex', marginBottom: '80px' }}>
-            <FlexibleCTA 
-              action={{ type: 'whatsapp', label: 'Message on WhatsApp' }}
+            <FlexibleCTA
+              action={{ type: 'whatsapp', label: WHATSAPP_CTA_LABEL, url: whatsappLink(consultationMessage()) }}
               className="font-space"
             />
           </div>

@@ -1,18 +1,20 @@
 import React from 'react';
 import { PricingTier } from '../types';
 import FlexibleCTA from './FlexibleCTA';
+import { whatsappLink } from '@/config/site';
 
 interface ServicePricingProps {
   tiers: PricingTier[];
+  serviceName?: string;
 }
 
-export default function ServicePricing({ tiers }: ServicePricingProps) {
+export default function ServicePricing({ tiers, serviceName }: ServicePricingProps) {
   if (!tiers || tiers.length === 0) return null;
 
   return (
     <section className="bg-bg-card border-t border-gold/10 py-16 lg:py-28">
       <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
-        
+
         <div className="mb-12 pb-8 lg:mb-20 border-b border-gold/10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <div>
             <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/60 block mb-6">
@@ -36,7 +38,7 @@ export default function ServicePricing({ tiers }: ServicePricingProps) {
                   Most Popular
                 </div>
               )}
-              
+
               <div className="border-b border-gold/10 pb-8 mb-8">
                 <h3 className="font-space text-[24px] font-bold text-text-primary mb-4">{tier.name}</h3>
                 <div className="font-space text-[48px] font-bold text-gold mb-3 leading-none">{tier.price}</div>
@@ -58,8 +60,8 @@ export default function ServicePricing({ tiers }: ServicePricingProps) {
                 ))}
               </ul>
 
-              <FlexibleCTA 
-                action={{ type: 'whatsapp', label: 'Select Plan' }} 
+              <FlexibleCTA
+                action={{ type: 'whatsapp', label: 'Select Plan', url: whatsappLink(`Hi Cee Writing, I'd like the ${tier.name} plan${serviceName ? ` for ${serviceName}` : ''} (${tier.price}). My project is: `) }}
                 className={`w-full py-5 text-center font-space text-[13px] font-bold uppercase tracking-widest transition-all duration-300 ${
                   tier.isPopular ? 'bg-gold text-bg-main hover:bg-gold/90' : 'border border-gold/20 text-text-primary hover:border-gold hover:text-gold'
                 }`}

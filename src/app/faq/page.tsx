@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQClient from '@/components/FAQ';
+import { consultationMessage, whatsappLink } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'FAQ: Writing, Research and Data Analysis Questions | Cee Writing',
@@ -98,7 +99,7 @@ export default function FAQPage() {
             </div>
             <div style={{ flex: '0 1 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <a
-                href="https://wa.me/2349056752549" target="_blank" rel="noreferrer"
+                href={whatsappLink(consultationMessage())} target="_blank" rel="noreferrer"
                 className="font-space"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '12px',

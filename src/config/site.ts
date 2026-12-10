@@ -13,3 +13,13 @@ export const CONTENT_REVALIDATE_SECONDS = 1800;
 export function whatsappLink(message: string): string {
   return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 }
+
+/** Opening line for a free-consultation chat. `topic` says what the visitor was looking at. */
+export function consultationMessage(topic?: string): string {
+  return topic
+    ? `Hi Cee Writing, I'd like a free consultation about ${topic}. My question is: `
+    : `Hi Cee Writing, I'd like a free consultation. My question is: `;
+}
+
+export const WHATSAPP_CTA_LABEL = 'Chat with us on WhatsApp';
+export const WHATSAPP_CTA_NOTE = 'Free consultation · Quick reply · No obligation';

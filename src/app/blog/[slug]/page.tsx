@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ArticleHeader from '@/features/blog/components/ArticleHeader';
 import ArticleProse from '@/features/blog/components/ArticleProse';
+import ArticleConsultCta from '@/features/blog/components/ArticleConsultCta';
 import JobAlertsCta from '@/features/blog/components/JobAlertsCta';
 import CommunityCta, { groupForArticle } from '@/features/community/components/CommunityCta';
 import ArticleSidebar from '@/features/blog/components/ArticleSidebar';
@@ -306,7 +307,7 @@ export default async function BlogPost({ params }: Props) {
                 <p className="font-inter" style={{ fontSize: '17px', lineHeight: 1.7, color: '#DDDDDD' }}>{post.meta_description}</p>
               </aside>
             )}
-            <ArticleProse html={article.html} id="article-prose" />
+            <ArticleProse html={article.html} id="article-prose" midSlot={<ArticleConsultCta title={post.title} topic={topic} />} />
             {(topic === 'Career' || topic === 'Scholarships')
               ? <JobAlertsCta topic={topic} />
               : <CommunityCta group={groupForArticle(post.tags, slug)} placement="article" />}

@@ -4,6 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { trackEvent } from '@/lib/analytics';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import { WHATSAPP_CTA_NOTE } from '@/config/site';
 
 export default function HeroSection() {
   return (
@@ -114,10 +116,11 @@ export default function HeroSection() {
             className="animate-fade-in-up"
             style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', opacity: 0, animationDelay: '0.8s' }}
           >
+            <WhatsAppButton placement="hero" style={{ padding: '18px 28px', fontSize: '14px' }} />
             <Link
               href="/research"
               onClick={() => trackEvent('explore_research_support_clicked')}
-              className="btn-primary group"
+              className="btn-secondary group"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
             >
               <span>Explore Research Support</span>
@@ -129,15 +132,17 @@ export default function HeroSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
-            <Link
-              href="/scholarship-check"
-              onClick={() => trackEvent('scholarship_assessment_started')}
-              className="btn-secondary"
-              style={{ display: 'inline-flex', alignItems: 'center' }}
-            >
-              Check Scholarship Readiness
-            </Link>
           </div>
+          <p
+            className="font-inter animate-fade-in-up"
+            style={{ marginTop: '14px', fontSize: '13px', color: 'var(--text-muted)', opacity: 0, animationDelay: '0.9s' }}
+          >
+            {WHATSAPP_CTA_NOTE}
+            <span className="hidden sm:inline" style={{ margin: '0 8px', opacity: 0.4 }}>|</span>
+            <Link href="/scholarship-check" onClick={() => trackEvent('scholarship_assessment_started')} className="block sm:inline mt-2 sm:mt-0" style={{ color: '#C5A059', textDecoration: 'none' }}>
+              Check your scholarship readiness →
+            </Link>
+          </p>
 
           {/* Trust line */}
           <div

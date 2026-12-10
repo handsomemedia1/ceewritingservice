@@ -1,6 +1,9 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { WhatsAppIcon, WHATSAPP_GREEN } from '@/components/WhatsAppButton';
+import { consultationMessage, whatsappLink } from '@/config/site';
+import { trackEvent } from '@/lib/analytics';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
@@ -10,6 +13,7 @@ const COMMUNITY_LINKS = [
   { label: 'Undergraduate Group', note: 'Final-year projects and dissertations', href: '/researchers-hub#undergraduate' },
   { label: 'Postgraduate Group', note: 'Masters and PhD research support', href: '/researchers-hub#postgraduate' },
   { label: 'Publishing & Co-Authors', note: 'Find collaborators and get published', href: '/researchers-hub/publishing-collaboration' },
+  { label: 'Client Testimonials', note: 'Read client stories or share yours', href: '/testimonials' },
   { label: 'Job & Scholarship Alerts', note: 'Free alerts on Telegram', href: '/job-alerts' },
 ];
 
@@ -21,7 +25,7 @@ export default function Navbar() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
-  const communityActive = !!pathname && (pathname.startsWith('/researchers-hub') || pathname === '/job-alerts');
+  const communityActive = !!pathname && (pathname.startsWith('/researchers-hub') || pathname === '/job-alerts' || pathname.startsWith('/testimonials'));
 
   const openCommunity = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -69,7 +73,6 @@ export default function Navbar() {
     { label: 'Knowledge Hub', href: '/blog' },
     { label: 'Resources', href: '/resources' },
     { label: 'Scholarship Check', href: '/scholarship-check' },
-    { label: 'Testimonials', href: '/testimonials' },
     { label: 'FAQ', href: '/faq' },
     { label: 'Contact', href: '/contact' },
   ];
@@ -324,16 +327,17 @@ export default function Navbar() {
           {/* Right side: CTA + hamburger */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             {/* CTA — desktop only via class, no conflicting inline display */}
-            <Link
-              href="https://wa.me/2349056752549"
+            <a
+              href={whatsappLink(consultationMessage())}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_cta_click', { placement: 'navbar' })}
               className="hidden lg:inline-flex font-space"
               style={{
                 alignItems: 'center',
                 gap: '8px',
                 padding: scrolled ? '10px 22px' : '11px 26px',
-                backgroundColor: '#C5A059',
+                backgroundColor: WHATSAPP_GREEN,
                 color: '#0A0A0A',
                 fontSize: '12px',
                 fontWeight: 700,
@@ -344,8 +348,27 @@ export default function Navbar() {
                 borderRadius: scrolled ? '20px' : '0',
               }}
             >
-              Order Now
-            </Link>
+              <WhatsAppIcon size={15} />
+              Chat on WhatsApp
+            </a>
+
+            {/* WhatsApp — phones/tablets, always visible next to the menu */}
+            <a
+              href={whatsappLink(consultationMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with us on WhatsApp"
+              onClick={() => trackEvent('whatsapp_cta_click', { placement: 'navbar_mobile' })}
+              className="lg:hidden inline-flex font-space"
+              style={{
+                alignItems: 'center', gap: '6px', padding: '9px 12px',
+                backgroundColor: WHATSAPP_GREEN, color: '#0A0A0A',
+                fontSize: '12px', fontWeight: 700, textDecoration: 'none',
+              }}
+            >
+              <WhatsAppIcon size={16} />
+              Chat
+            </a>
 
             {/* Hamburger — mobile/tablet only, hidden lg+ */}
             <button
@@ -449,20 +472,21 @@ export default function Navbar() {
           transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.28s',
           opacity: menuOpen ? 1 : 0,
         }}>
-          <Link
-            href="https://wa.me/2349056752549" target="_blank" rel="noreferrer"
-            onClick={() => setMenuOpen(false)}
+          <a
+            href={whatsappLink(consultationMessage())} target="_blank" rel="noopener noreferrer"
+            onClick={() => { trackEvent('whatsapp_cta_click', { placement: 'mobile_menu' }); setMenuOpen(false); }}
             className="font-space"
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px',
               padding: '18px',
-              backgroundColor: '#C5A059', color: '#0A0A0A',
+              backgroundColor: WHATSAPP_GREEN, color: '#0A0A0A',
               fontSize: '13px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase',
               textDecoration: 'none',
             }}
           >
-            Order Now on WhatsApp
-          </Link>
+            <WhatsAppIcon size={18} />
+            Chat with us on WhatsApp
+          </a>
         </div>
       </div>
     </>

@@ -4,6 +4,7 @@ import { FileText, PenTool, Search, BarChart3, BookOpen, Download } from '@/comp
 import { createClient } from '@/utils/supabase/client';
 import { trackEvent } from '@/lib/analytics';
 import Link from 'next/link';
+import { consultationMessage, whatsappLink } from '@/config/site';
 
 const categories = ['All', 'Career', 'Academic', 'Scholarship'];
 
@@ -314,7 +315,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
               }}
             >
               <a
-                href="https://wa.me/2349056752549"
+                href={whatsappLink(consultationMessage())}
                 target="_blank"
                 rel="noreferrer"
                 className="font-space"

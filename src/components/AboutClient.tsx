@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { consultationMessage, whatsappLink } from '@/config/site';
 
 const values = [
   {
@@ -632,7 +633,7 @@ export default function AboutClient() {
             
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px' }}>
               <a
-                href="https://wa.me/2349056752549"
+                href={whatsappLink(consultationMessage())}
                 target="_blank"
                 rel="noreferrer"
                 className="font-space"

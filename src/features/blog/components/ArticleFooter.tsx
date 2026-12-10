@@ -5,6 +5,7 @@ import { createClient } from '@/utils/supabase/public';
 import { resolveArticleImage } from '@/lib/articleContent';
 import { displayTopic } from '@/config/articleTopics';
 import { LEGACY_LINKS } from '@/config/legacyLinks.mjs';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 interface RelatedPost {
   id: string;
@@ -362,25 +363,7 @@ export default async function ArticleFooter({
         >
           From research and data analysis to CV writing and scholarship applications — our experts deliver results in 24 hours.
         </p>
-        <a
-          href="https://wa.me/2349056752549"
-          target="_blank"
-          rel="noreferrer"
-          className="font-space"
-          style={{
-            display: 'inline-block',
-            padding: '20px 48px',
-            backgroundColor: '#EAEAEA',
-            color: '#0A0A0A',
-            fontSize: '13px',
-            fontWeight: 700,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            textDecoration: 'none',
-          }}
-        >
-          Chat Us on WhatsApp
-        </a>
+        <WhatsAppButton placement="article_end" topic={topicPillar ? `${topicPillar.toLowerCase()} support` : undefined} style={{ padding: '20px 40px' }} />
       </div>
     </footer>
   );

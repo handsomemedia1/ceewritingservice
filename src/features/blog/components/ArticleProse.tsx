@@ -4,16 +4,39 @@ import { sanitizeArticleHtml } from '@/lib/sanitizeArticleHtml';
 interface ArticleProseProps {
   html: string;
   id?: string;
+  /** Rendered partway through the article, before the middle section heading. */
+  midSlot?: React.ReactNode;
 }
 
-export default function ArticleProse({ html, id = 'article-prose' }: ArticleProseProps) {
+/** Index in `html` where the mid-article slot goes, or -1 to skip it. */
+function midSplitIndex(html: string): number {
+  const headings = [...html.matchAll(/<h2[\s>]/gi)].map((m) => m.index!);
+  if (headings.length >= 3) return headings[Math.floor(headings.length / 2)];
+  // Short articles without many headings: after the third paragraph, if there is more to come.
+  const paragraphEnds = [...html.matchAll(/<\/p>/gi)].map((m) => m.index! + 4);
+  if (paragraphEnds.length >= 6) return paragraphEnds[2];
+  return -1;
+}
+
+export default function ArticleProse({ html, id = 'article-prose', midSlot }: ArticleProseProps) {
+  const clean = sanitizeArticleHtml(html);
+  const split = midSlot ? midSplitIndex(clean) : -1;
+
   return (
     <>
-      <div
-        id={id}
-        className="article-prose"
-        dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(html) }}
-      />
+      {split > 0 ? (
+        <div id={id} className="article-prose">
+          <div dangerouslySetInnerHTML={{ __html: clean.slice(0, split) }} />
+          {midSlot}
+          <div dangerouslySetInnerHTML={{ __html: clean.slice(split) }} />
+        </div>
+      ) : (
+        <div
+          id={id}
+          className="article-prose"
+          dangerouslySetInnerHTML={{ __html: clean }}
+        />
+      )}
       <style>{`
         .article-prose {
           font-size: clamp(16px, 1.2vw + 12px, 18px);
@@ -58,7 +81,8 @@ export default function ArticleProse({ html, id = 'article-prose' }: ArticlePros
           margin-bottom: 28px;
           color: #AAAAAA;
         }
-        .article-prose > p:first-child {
+        .article-prose > p:first-child,
+        .article-prose > div:first-child > p:first-child {
           font-size: 20px;
           color: #CCCCCC;
           line-height: 1.8;

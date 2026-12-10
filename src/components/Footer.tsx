@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import CookieSettingsButton from './CookieSettingsButton';
 import Image from 'next/image';
+import { consultationMessage, whatsappLink } from '@/config/site';
 
 const SERVICES = ['PhD Methodology Consulting', 'Data Analysis (R, Python, SPSS)', 'Scholarship SOPs', 'CV Writing', 'Plagiarism Check', 'Academic Proofreading'];
 const EXPLORE = [
@@ -16,6 +17,8 @@ const EXPLORE = [
   { name: 'Free Resources', href: '/resources' },
   { name: 'Job & Scholarship Alerts', href: '/job-alerts' },
   { name: 'Knowledge Catalog', href: '/knowledge' },
+  { name: 'Client Testimonials', href: '/testimonials' },
+  { name: 'Share Your Testimonial', href: '/testimonials/share' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ];
@@ -63,7 +66,7 @@ export default function Footer() {
             {/* Contact strip */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <a
-                href="https://wa.me/2349056752549" target="_blank" rel="noreferrer"
+                href={whatsappLink(consultationMessage())} target="_blank" rel="noreferrer"
                 className="font-space"
                 style={{
                   display: 'inline-flex',

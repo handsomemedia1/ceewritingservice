@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ActionConfig } from '../types';
 import { trackEvent } from '@/lib/analytics';
+import { consultationMessage, whatsappLink } from '@/config/site';
 
 interface FlexibleCTAProps {
   action: ActionConfig;
@@ -15,9 +16,9 @@ export default function FlexibleCTA({ action, className = '' }: FlexibleCTAProps
 
   if (action.type === 'whatsapp') {
     return (
-      <a 
-        href={action.url || 'https://wa.me/2349056752549'} 
-        target="_blank" 
+      <a
+        href={action.url || whatsappLink(consultationMessage())}
+        target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent('whatsapp_cta_click', { label: action.label })}
         className={`${baseClasses} btn-primary group !py-5`}
@@ -30,8 +31,8 @@ export default function FlexibleCTA({ action, className = '' }: FlexibleCTAProps
 
   if (action.type === 'consultation') {
     return (
-      <Link 
-        href={action.url || "/services#consultation"} 
+      <Link
+        href={action.url || "/services#consultation"}
         onClick={() => trackEvent('consultation_request', { label: action.label })}
         className={`${baseClasses} btn-secondary !py-5`}
       >
@@ -42,8 +43,8 @@ export default function FlexibleCTA({ action, className = '' }: FlexibleCTAProps
 
   if (action.type === 'checkout') {
     return (
-      <Link 
-        href={action.url || "/checkout"} 
+      <Link
+        href={action.url || "/checkout"}
         onClick={() => trackEvent('service_enquiry', { label: action.label })}
         className={`${baseClasses} border border-gold/20 text-text-primary hover:border-gold hover:text-gold`}
       >
@@ -54,8 +55,8 @@ export default function FlexibleCTA({ action, className = '' }: FlexibleCTAProps
 
   if (action.type === 'email') {
     return (
-      <a 
-        href={action.url || "mailto:contact@ceewriting.com"} 
+      <a
+        href={action.url || "mailto:contact@ceewriting.com"}
         onClick={() => trackEvent('service_enquiry', { method: 'email', label: action.label })}
         className={`${baseClasses} border-b border-gold/40 hover:border-gold text-text-muted hover:text-gold pb-1`}
       >

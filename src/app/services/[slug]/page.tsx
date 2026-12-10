@@ -156,15 +156,15 @@ export default async function ServiceDetailPage({ params }: Props) {
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
       )}
-      
+
       <Navbar />
-      
+
       <ServiceDetailHero service={service} />
       <ServiceTargetAudience audiences={service.target_audience || []} />
       <ServiceDeliverables deliverables={service.deliverables || []} />
       <ServiceProcess steps={service.process_steps || []} />
       <ServiceTrust trustIndicators={service.trust_indicators || []} />
-      {service.pricing_tiers && <ServicePricing tiers={service.pricing_tiers} />}
+      {service.pricing_tiers && <ServicePricing tiers={service.pricing_tiers} serviceName={service.name} />}
       <ServiceFAQs faqs={service.faqs || []} />
 
       <Footer />

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { consultationMessage, whatsappLink } from '@/config/site';
 import { IconTile } from '@/components/icons/Icon';
 
 export default function EmptySearchState({ query }: { query: string }) {
@@ -27,7 +28,7 @@ export default function EmptySearchState({ query }: { query: string }) {
             <Link href="/services#consultation" className="px-6 py-3 bg-bg-main/10 text-text-primary font-bold rounded-full text-center hover:bg-gold/10 transition-colors">
               Book a Consultation
             </Link>
-            <a href="https://wa.me/447738337770" target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-bg-card/10 text-white font-bold rounded-full text-center hover:bg-bg-card/20 border border-white/20 transition-colors">
+            <a href={whatsappLink(consultationMessage())} target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-bg-card/10 text-white font-bold rounded-full text-center hover:bg-bg-card/20 border border-white/20 transition-colors">
               Chat on WhatsApp
             </a>
           </div>
