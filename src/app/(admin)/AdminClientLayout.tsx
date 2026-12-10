@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
   LayoutDashboard, ShoppingCart, FileText, 
-  Settings, Users, Tags, LogOut, BookOpen, DollarSign, Package 
+  Settings, Users, Tags, LogOut, BookOpen, DollarSign, Package, MessageSquareQuote
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
@@ -25,6 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Blog CMS', icon: <FileText size={20} />, href: '/dashboard/blog' },
     { label: 'Repository', icon: <BookOpen size={20} />, href: '/dashboard/repository' },
     { label: 'Leads', icon: <Users size={20} />, href: '/dashboard/leads' },
+    { label: 'Testimonials', icon: <MessageSquareQuote size={20} />, href: '/dashboard/testimonials' },
     { label: 'Services', icon: <Tags size={20} />, href: '/dashboard/services' },
     { label: 'Packages', icon: <Package size={20} />, href: '/dashboard/packages' },
     { label: 'Settings', icon: <Settings size={20} />, href: '/dashboard/settings' },

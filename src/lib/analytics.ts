@@ -12,6 +12,7 @@ export type AnalyticsEventName =
   | 'explore_research_support_clicked'
   | 'whatsapp_cta_click'
   | 'community_join_click'
+  | 'testimonial_submitted'
   | 'newsletter_signup'
   | 'scholarship_assessment_started'
   | 'scholarship_assessment_completed'

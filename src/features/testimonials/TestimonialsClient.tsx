@@ -223,20 +223,22 @@ export default function TestimonialsClient() {
             className="font-space"
             style={{
               fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em',
-              textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '64px',
+              textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '12px',
             }}
           >
-            Written Feedback
+            Earlier written feedback
+          </p>
+          <p className="font-inter" style={{ fontSize: '14px', color: '#666666', marginBottom: '40px', maxWidth: '560px' }}>
+            Sent to us directly by clients before we started collecting testimonials on the website.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
             {TEXT_TESTIMONIALS.map((t, i) => (
               <div
                 key={i}
+                className="grid grid-cols-1 md:grid-cols-[200px_1fr]"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: '200px 1fr',
-                  gap: '48px',
+                  gap: 'clamp(16px, 4vw, 48px)',
                   alignItems: 'start',
                   paddingTop: '48px',
                   paddingBottom: '48px',

@@ -5,6 +5,9 @@ import Footer from '@/components/Footer';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import TestimonialsClient from '@/features/testimonials/TestimonialsClient';
 import Link from 'next/link';
+import VerifiedTestimonials from '@/features/testimonials/VerifiedTestimonials';
+import type { PublishedTestimonial } from '@/features/testimonials/config';
+import { createClient } from '@/utils/supabase/public';
 
 export const metadata: Metadata = {
   title: 'Client Testimonials | Cee Writing',
@@ -19,7 +22,21 @@ export const metadata: Metadata = {
 };
 
 
-export default function TestimonialsPage() {
+// Approving a testimonial in the dashboard refreshes this page at once; this is the fallback.
+export const revalidate = 3600;
+
+async function getPublishedTestimonials(): Promise<PublishedTestimonial[]> {
+  try {
+    const { data, error } = await createClient().rpc('published_testimonials');
+    if (error) return [];
+    return (data ?? []) as PublishedTestimonial[];
+  } catch {
+    return [];
+  }
+}
+
+export default async function TestimonialsPage() {
+  const published = await getPublishedTestimonials();
   return (
     <main style={{ backgroundColor: '#0A0A0A', minHeight: '100vh' }}>
       <Navbar />
@@ -55,8 +72,7 @@ export default function TestimonialsPage() {
           {/* Submit CTA */}
           <div style={{ flex: '0 1 auto' }}>
             <Link
-              href="https://wa.me/2349056752549?text=Hi%2C%20I%20would%20like%20to%20share%20my%20experience%20with%20Cee%20Writing%20Hub"
-              target="_blank" rel="noreferrer"
+              href="/testimonials/share"
               className="font-space"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '12px',
@@ -108,6 +124,8 @@ export default function TestimonialsPage() {
         </div>
       </section>
 
+      <VerifiedTestimonials items={published} />
+
       {/* Screenshot gallery + text testimonials */}
       <TestimonialsClient />
 
@@ -132,13 +150,12 @@ export default function TestimonialsPage() {
                 Worked with us before?<br />We'd love to hear from you.
               </h2>
               <p className="font-inter" style={{ fontSize: '17px', lineHeight: 1.8, color: '#888888', fontWeight: 300 }}>
-                Share your experience on WhatsApp and we'll feature it here. Your story could be the nudge another student needs.
+                Tell us how it went. You choose whether we show your full name, just your initial, or nothing at all. Your contact details are only used to verify you.
               </p>
             </div>
             <div style={{ flex: '0 1 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <Link
-                href="https://wa.me/2349056752549?text=Hi%2C%20I%20want%20to%20share%20my%20testimonial%20for%20Cee%20Writing%20Hub"
-                target="_blank" rel="noreferrer"
+                href="/testimonials/share"
                 className="font-space"
                 style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '12px',
@@ -148,14 +165,14 @@ export default function TestimonialsPage() {
                   textDecoration: 'none',
                 }}
               >
-                Share on WhatsApp
+                Share your testimonial
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
               </Link>
               <p className="font-space" style={{ textAlign: 'center', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555555' }}>
-                Takes less than 2 minutes
+                About 3 minutes · Anonymous option
               </p>
             </div>
           </div>
