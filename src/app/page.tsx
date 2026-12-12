@@ -9,6 +9,7 @@ import HowWeHelp from '@/features/home/components/HowWeHelp';
 import ProofOfExpertise from '@/features/home/components/ProofOfExpertise';
 import SuccessStories from '@/features/home/components/SuccessStories';
 import HomepageTestimonials from '@/features/home/components/HomepageTestimonials';
+import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
 import FeaturedServices from '@/features/home/components/FeaturedServices';
 import EcosystemHubs from '@/features/home/components/EcosystemHubs';
 import FeaturedOpportunities from '@/features/home/components/FeaturedOpportunities';
@@ -74,6 +75,7 @@ export default function Home() {
       
       <ProofOfExpertise />
       <SuccessStories />
+      <TestimonialHighlights />
       <HomepageTestimonials />
       
       <GlobalSearch />

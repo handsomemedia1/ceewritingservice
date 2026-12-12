@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { levelLabel, monthLabel, photoUrl, type PublishedTestimonial } from './config';
+import { levelLabel, monthLabel, photoUrl, tidyQuote, type PublishedTestimonial } from './config';
 
 const GOLD = '#C5A059';
 
@@ -10,7 +10,9 @@ function initials(name: string | null) {
   return name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 }
 
-function Card({ t }: { t: PublishedTestimonial }) {
+/** One testimonial. With maxChars the quote is shortened and links to the full story. */
+export function TestimonialCard({ t, maxChars }: { t: PublishedTestimonial; maxChars?: number }) {
+  const quote = tidyQuote(t.quote, maxChars);
   const anonymous = t.name_display === 'anonymous' || !t.display_name;
   const name = anonymous ? 'Anonymous client' : t.display_name!;
   const profile = [levelLabel(t.level) && `${levelLabel(t.level)}${t.level === 'professional' || t.level === 'other' ? '' : ' student'}`, t.field_of_study, t.country]
@@ -20,7 +22,9 @@ function Card({ t }: { t: PublishedTestimonial }) {
 
   return (
     <article
+      id={`t-${t.id}`}
       style={{
+        scrollMarginTop: '110px',
         background: t.featured ? 'linear-gradient(180deg, rgba(197,160,89,0.07), #111111 40%)' : '#111111',
         border: `1px solid ${t.featured ? 'rgba(197,160,89,0.35)' : 'rgba(197,160,89,0.12)'}`,
         padding: 'clamp(22px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: '18px',
@@ -66,8 +70,13 @@ function Card({ t }: { t: PublishedTestimonial }) {
 
       {t.headline && <h3 className="font-space" style={{ fontSize: '19px', fontWeight: 700, lineHeight: 1.35, color: '#EAEAEA' }}>{t.headline}</h3>}
       <blockquote className="font-inter" style={{ fontSize: '15px', lineHeight: 1.8, color: '#C8C8C8', fontWeight: 300, whiteSpace: 'pre-line', margin: 0 }}>
-        &ldquo;{t.quote}&rdquo;
+        &ldquo;{quote.text}&rdquo;
       </blockquote>
+      {maxChars && quote.shortened && (
+        <Link href={`/testimonials#t-${t.id}`} className="font-space" style={{ color: GOLD, fontSize: '12px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none' }}>
+          Read full story →
+        </Link>
+      )}
       {t.outcome && (
         <p className="font-inter" style={{ fontSize: '14px', color: '#EAEAEA', borderLeft: `2px solid ${GOLD}`, paddingLeft: '12px' }}>
           <span style={{ color: GOLD, fontWeight: 600 }}>Result: </span>{t.outcome}
@@ -98,7 +107,9 @@ export default function VerifiedTestimonials({ items }: { items: PublishedTestim
               In their own words.
             </h2>
             <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.7, color: '#888888', fontWeight: 300 }}>
-              {verifiedCount > 0 && <>{verifiedCount} of these {verifiedCount === 1 ? 'is' : 'are'} from clients we matched to a real order. </>}
+              {verifiedCount > 0 && (verifiedCount === items.length
+                ? <>{items.length === 1 ? 'This is from a client' : `All ${items.length} are from clients`} we matched to a real order. </>
+                : <>{verifiedCount} of these {verifiedCount === 1 ? 'is' : 'are'} from clients we matched to a real order. </>)}
               Some clients asked to stay anonymous for academic confidentiality; we verify them the same way but never publish their names.
             </p>
           </div>
@@ -107,7 +118,7 @@ export default function VerifiedTestimonials({ items }: { items: PublishedTestim
           </Link>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', gap: '16px' }}>
-          {items.map((t) => <Card key={t.id} t={t} />)}
+          {items.map((t) => <TestimonialCard key={t.id} t={t} />)}
         </div>
       </div>
     </section>

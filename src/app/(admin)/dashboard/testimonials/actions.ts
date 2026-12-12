@@ -9,5 +9,7 @@ export async function refreshPublicTestimonials() {
   const { data: isAdmin } = await supabase.rpc('is_admin');
   if (isAdmin !== true) return { ok: false };
   revalidatePath('/testimonials');
+  revalidatePath('/');
+  revalidatePath('/services/[slug]', 'page');
   return { ok: true };
 }

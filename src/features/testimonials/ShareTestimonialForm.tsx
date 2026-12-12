@@ -179,7 +179,13 @@ export default function ShareTestimonialForm() {
             onChange={(e) => setQuoteLength(e.target.value.trim().length)}
             style={{ ...input, resize: 'vertical', lineHeight: 1.6 }}
           />
-          <p style={hint}>{quoteLength < 30 ? `At least 30 characters (${quoteLength}/30)` : `${quoteLength}/1500`}</p>
+          <p style={quoteLength >= 1500 ? errorText : hint}>
+            {quoteLength < 30
+              ? `At least 30 characters (${quoteLength}/30)`
+              : quoteLength >= 1500
+                ? "You have reached the 1,500-character limit, so anything longer is cut off. Please shorten it so it ends where you want."
+                : `${quoteLength}/1500`}
+          </p>
           <FieldError state={state} name="quote" />
         </div>
         <div>

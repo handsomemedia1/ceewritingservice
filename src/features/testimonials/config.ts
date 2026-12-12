@@ -67,6 +67,56 @@ export function photoUrl(path: string) {
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${path}`;
 }
 
+/**
+ * Ends a quote at its last full sentence when it stops mid-sentence (long pasted
+ * testimonials hit the length limit). With maxChars, also shortens it for previews.
+ */
+export function tidyQuote(quote: string, maxChars?: number): { text: string; shortened: boolean } {
+  let text = quote.trim();
+  let shortened = false;
+  if (maxChars && text.length > maxChars) {
+    text = text.slice(0, maxChars);
+    shortened = true;
+  }
+  if (!/[.!?…"”')]$/.test(text)) {
+    const lastEnd = Math.max(text.lastIndexOf('. '), text.lastIndexOf('! '), text.lastIndexOf('? '), text.lastIndexOf('.\n'));
+    if (lastEnd > text.length * 0.4) {
+      text = text.slice(0, lastEnd + 1);
+      shortened = true;
+    } else if (shortened) {
+      text = text.replace(/\s+\S*$/, '') + '…';
+    }
+  }
+  return { text, shortened };
+}
+
+/** Best first: featured, verified, with a photo, named, with a result. */
+export function rankTestimonials(items: PublishedTestimonial[]) {
+  const score = (t: PublishedTestimonial) =>
+    (t.featured ? 16 : 0) + (t.verified ? 8 : 0) + (t.photo_path ? 4 : 0) +
+    (t.name_display !== 'anonymous' ? 2 : 0) + (t.outcome ? 1 : 0);
+  return [...items].sort((a, b) => score(b) - score(a));
+}
+
+/** Which testimonial services belong on each service page. */
+export const SERVICE_PAGE_TESTIMONIALS: Record<string, string[]> = {
+  'data-analysis': ['Data Analysis'],
+  'bsc-project-writing-undergraduate': ['Thesis or Dissertation', 'Data Analysis', 'Research Proposal', 'Editing and Proofreading'],
+  'msc-project-dissertation-writing-postgraduate': ['Thesis or Dissertation', 'Data Analysis', 'Research Proposal', 'Editing and Proofreading'],
+  'phd-thesis-writing-doctoral': ['Thesis or Dissertation', 'Data Analysis', 'Research Proposal', 'Editing and Proofreading'],
+  'grant-proposal': ['Research Proposal'],
+  'plagiarism-ai-detection': ['Plagiarism and AI Check'],
+  'ai-content-humanizing': ['Plagiarism and AI Check'],
+  'paraphrasing-rewriting': ['Editing and Proofreading', 'Plagiarism and AI Check'],
+  'cv-resume-writing': ['CV or Cover Letter'],
+  'cover-letter-writing': ['CV or Cover Letter'],
+  'linkedin-optimization': ['CV or Cover Letter'],
+  'statement-of-purpose': ['SOP and Scholarship Application'],
+  'scholarship-essay': ['SOP and Scholarship Application'],
+  'personal-statement': ['SOP and Scholarship Application'],
+  'recommendation-letter-writing': ['SOP and Scholarship Application'],
+};
+
 export function monthLabel(month: string | null) {
   if (!month || !/^\d{4}-\d{2}$/.test(month)) return null;
   const [y, m] = month.split('-').map(Number);

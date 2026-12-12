@@ -6,8 +6,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import TestimonialsClient from '@/features/testimonials/TestimonialsClient';
 import Link from 'next/link';
 import VerifiedTestimonials from '@/features/testimonials/VerifiedTestimonials';
-import type { PublishedTestimonial } from '@/features/testimonials/config';
-import { createClient } from '@/utils/supabase/public';
+import { getPublishedTestimonials } from '@/features/testimonials/data';
 
 export const metadata: Metadata = {
   title: 'Client Testimonials | Cee Writing',
@@ -24,16 +23,6 @@ export const metadata: Metadata = {
 
 // Approving a testimonial in the dashboard refreshes this page at once; this is the fallback.
 export const revalidate = 3600;
-
-async function getPublishedTestimonials(): Promise<PublishedTestimonial[]> {
-  try {
-    const { data, error } = await createClient().rpc('published_testimonials');
-    if (error) return [];
-    return (data ?? []) as PublishedTestimonial[];
-  } catch {
-    return [];
-  }
-}
 
 export default async function TestimonialsPage() {
   const published = await getPublishedTestimonials();
