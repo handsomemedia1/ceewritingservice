@@ -18,6 +18,7 @@ import FloatingActions from '@/components/FloatingActions';
 import SmoothScroller from '@/components/SmoothScroller';
 import ConsentManager from '@/components/ConsentManager';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'Cee Writing | Research, Data Analysis and Writing Support',
@@ -71,6 +72,7 @@ export default function RootLayout({
         {/* Analytics & Speed Insights */}
         <ConsentManager gaId={process.env.NEXT_PUBLIC_GA_ID} adsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID} />
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
