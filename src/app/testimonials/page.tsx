@@ -47,7 +47,7 @@ export default async function TestimonialsPage() {
           Client Testimonials
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '40px' }}>
-          <div style={{ flex: '1 1 400px' }}>
+          <div style={{ flex: '1 1 min(100%, 400px)' }}>
             <h1
               className="font-space"
               style={{ fontSize: 'clamp(38px, 6.5vw, 84px)', fontWeight: 700, lineHeight: 1.04, letterSpacing: '-0.02em', color: '#EAEAEA', marginBottom: '28px' }}
@@ -131,7 +131,7 @@ export default async function TestimonialsPage() {
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '48px' }}>
-            <div style={{ flex: '1 1 400px' }}>
+            <div style={{ flex: '1 1 min(100%, 400px)' }}>
               <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}>
                 Your Turn
               </p>

@@ -193,7 +193,9 @@ export default async function FeaturedOpportunities() {
                       color: '#EAEAEA',
                       lineHeight: 1.2,
                       transition: 'color 0.3s ease',
-                      whiteSpace: 'nowrap',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                     }}

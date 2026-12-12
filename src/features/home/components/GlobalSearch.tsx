@@ -197,10 +197,12 @@ function SearchBar({
         aria-label="Search"
         style={{
           flex: 1,
+          minWidth: 0,
+          width: '100%',
           background: 'transparent',
           border: 'none',
           outline: 'none',
-          fontSize: '18px',
+          fontSize: 'clamp(16px, 4vw, 18px)',
           fontWeight: 300,
           color: '#EAEAEA',
           padding: '20px 16px',

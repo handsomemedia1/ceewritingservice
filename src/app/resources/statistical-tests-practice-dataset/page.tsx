@@ -181,8 +181,8 @@ export default function StatisticalTestsPracticeDatasetPage() {
 
       {/* Quickstart + Codebook */}
       <section className="py-16 border-b border-[rgba(197,160,89,0.1)]">
-        <div className="mx-auto max-w-6xl px-6 lg:px-12 grid gap-12 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <div className="mx-auto max-w-6xl px-6 lg:px-12 grid grid-cols-1 gap-12 lg:grid-cols-3">
+          <div className="lg:col-span-2 min-w-0">
             <h2 className="font-space text-2xl font-bold text-[#EAEAEA] mb-4">
               Dataset Codebook (23 Variables)
             </h2>
@@ -211,7 +211,7 @@ export default function StatisticalTestsPracticeDatasetPage() {
             </div>
           </div>
 
-          <aside className="space-y-6">
+          <aside className="space-y-6 min-w-0">
             <div className="border border-[rgba(197,160,89,0.2)] bg-[#111111] p-6">
               <h3 className="font-space text-lg font-bold text-[#EAEAEA] mb-3">Load in Google Colab</h3>
               <p className="font-inter text-xs text-[#999999] mb-4 leading-relaxed">

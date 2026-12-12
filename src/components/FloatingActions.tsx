@@ -7,7 +7,9 @@ import { WhatsAppIcon, WHATSAPP_GREEN } from '@/components/WhatsAppButton';
 
 export default function FloatingActions() {
   return (
-    <div className="fixed bottom-3 right-3 lg:bottom-8 lg:right-8 z-[998] flex flex-col items-end gap-2 lg:gap-3">
+    // Hidden on phones: the navbar keeps a WhatsApp button on screen there, and these would cover
+    // the right edge of content (FAQ toggles, card titles).
+    <div className="fixed bottom-3 right-3 lg:bottom-8 lg:right-8 z-[998] hidden sm:flex flex-col items-end gap-2 lg:gap-3">
       {/* WhatsApp: the main way to reach us, so it is green, labelled on larger screens, and on top */}
       <a
         href={whatsappLink(consultationMessage())}

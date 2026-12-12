@@ -262,7 +262,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
         {/* Bottom CTA — Two-column stark editorial */}
         <div style={{ marginTop: '120px', paddingTop: '80px', borderTop: '2px solid rgba(197,160,89,0.2)' }}>
           <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '80px', alignItems: 'center' }}>
-            <div style={{ flex: '1 1 400px' }}>
+            <div style={{ flex: '1 1 min(100%, 400px)' }}>
               <p
                 className="font-space"
                 style={{
@@ -306,7 +306,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
             
             <div
               style={{
-                flex: '1 1 300px',
+                flex: '1 1 min(100%, 300px)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '16px',

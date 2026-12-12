@@ -173,7 +173,7 @@ export default async function PaperDetailPage({ params }: Props) {
           <div className="lg:w-80 space-y-6">
             
             {/* Action Card */}
-            <div className="bg-bg-card rounded-3xl p-6 shadow-xl border-2 border-border/20/30 text-center sticky top-28">
+            <div className="bg-bg-card rounded-3xl p-6 shadow-xl border-2 border-border/20/30 text-center lg:sticky lg:top-28">
               <h3 className="font-bold text-text-primary mb-4">Access Full Paper</h3>
               {paper.pdf_url && <PaperDownloadButton version={paper.version_string || '1.0'} pdfUrl={paper.pdf_url} />}
               <p className="text-xs text-text-primary/50 font-medium">

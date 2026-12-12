@@ -46,7 +46,8 @@ export default function HowWeHelp() {
         }}
       >
         {/* Left Sticky Column */}
-        <div style={{ flex: '1 1 400px', position: 'sticky', top: '140px', alignSelf: 'flex-start' }}>
+        {/* Sticky only beside the steps on large screens; on phones the columns stack and it would cover them. */}
+        <div className="lg:sticky lg:top-[140px]" style={{ flex: '1 1 min(100%, 400px)', alignSelf: 'flex-start' }}>
           <p
             className="font-space"
             style={{
@@ -89,7 +90,7 @@ export default function HowWeHelp() {
         </div>
 
         {/* Right Steps Column */}
-        <div style={{ flex: '1 1 500px', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ flex: '1 1 min(100%, 500px)', display: 'flex', flexDirection: 'column' }}>
           {steps.map((s, i) => (
             <div key={i}>
               <div

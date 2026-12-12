@@ -125,7 +125,7 @@ export default function EcosystemHubs() {
               </div>
 
               {/* Left content */}
-              <div style={{ position: 'relative', zIndex: 1, flex: '1 1 400px', paddingLeft: 'clamp(20px, 4vw, 80px)' }}>
+              <div style={{ position: 'relative', zIndex: 1, flex: '1 1 min(100%, 400px)', paddingLeft: 'clamp(20px, 4vw, 80px)' }}>
                 <h3
                   className="font-space group-hover:text-gold"
                   style={{

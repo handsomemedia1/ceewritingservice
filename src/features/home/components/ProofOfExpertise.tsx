@@ -52,7 +52,8 @@ export default async function ProofOfExpertise() {
           <div
             style={{
               position: 'relative',
-              flex: '1 1 400px',
+              flex: '1 1 min(100%, 400px)',
+              minWidth: 0,
               minHeight: '400px',
               overflow: 'hidden',
             }}
@@ -111,7 +112,8 @@ export default async function ProofOfExpertise() {
           {/* Right: article list */}
           <div
             style={{
-              flex: '1 1 400px',
+              flex: '1 1 min(100%, 400px)',
+              minWidth: 0,
               display: 'flex',
               flexDirection: 'column',
               borderLeft: '1px solid rgba(197,160,89,0.1)',
@@ -124,7 +126,8 @@ export default async function ProofOfExpertise() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '32px 40px',
+                gap: '16px',
+                padding: 'clamp(20px, 5vw, 32px) clamp(20px, 5vw, 40px)',
                 borderBottom: '1px solid rgba(197,160,89,0.1)',
               }}
             >
@@ -167,8 +170,8 @@ export default async function ProofOfExpertise() {
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',
-                  gap: '32px',
-                  padding: '40px',
+                  gap: 'clamp(14px, 4vw, 32px)',
+                  padding: 'clamp(22px, 5vw, 40px)',
                   borderBottom: idx < displayItems.length - 1 ? '1px solid rgba(197,160,89,0.1)' : 'none',
                   textDecoration: 'none',
                   flex: 1,
@@ -197,6 +200,7 @@ export default async function ProofOfExpertise() {
                       textTransform: 'uppercase',
                       color: 'rgba(197,160,89,0.6)',
                       display: 'block',
+                      overflowWrap: 'anywhere',
                       marginBottom: '12px',
                     }}
                   >

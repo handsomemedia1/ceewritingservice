@@ -83,7 +83,7 @@ export default function FAQPage() {
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '48px' }}>
-            <div style={{ flex: '1 1 400px' }}>
+            <div style={{ flex: '1 1 min(100%, 400px)' }}>
               <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}>
                 Still Need Help?
               </p>

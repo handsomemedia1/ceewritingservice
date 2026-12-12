@@ -43,7 +43,7 @@ export default function TrustSection() {
         <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '80px', alignItems: 'flex-start' }}>
           
           {/* Left Column: Big Header & Stats */}
-          <div style={{ flex: '1 1 400px', position: 'sticky', top: '120px' }}>
+          <div className="lg:sticky lg:top-[120px] lg:self-start" style={{ flex: '1 1 min(100%, 400px)' }}>
             <p
               className="font-space"
               style={{
@@ -127,7 +127,7 @@ export default function TrustSection() {
           </div>
 
           {/* Right Column: Image and Pillars */}
-          <div style={{ flex: '1 1 500px' }}>
+          <div style={{ flex: '1 1 min(100%, 500px)' }}>
             <div
               style={{
                 position: 'relative',

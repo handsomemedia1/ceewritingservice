@@ -49,7 +49,7 @@ export default function ScholarshipFeatures() {
             marginBottom: '80px',
           }}
         >
-          <div style={{ flex: '1 1 400px' }}>
+          <div style={{ flex: '1 1 min(100%, 400px)' }}>
             <p
               className="font-space"
               style={{

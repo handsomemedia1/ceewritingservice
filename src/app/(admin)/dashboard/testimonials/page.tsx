@@ -115,7 +115,7 @@ export default function TestimonialsManagerPage() {
           {visible.map((r) => (
             <article key={r.id} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', padding: '20px', opacity: busyId === r.id ? 0.6 : 1 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'space-between' }}>
-                <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+                <div style={{ flex: '1 1 min(100%, 420px)', minWidth: 0 }}>
                   <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '10px' }}>
                     {r.photo_path && r.name_display !== 'anonymous' && (
                       // eslint-disable-next-line @next/next/no-img-element

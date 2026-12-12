@@ -57,7 +57,7 @@ export default function Newsletter() {
         {/* Left Column */}
         <div
           style={{
-            flex: '1 1 500px',
+            flex: '1 1 min(100%, 500px)',
             borderRight: '1px solid rgba(197,160,89,0.1)',
             paddingRight: 'clamp(24px, 4vw, 80px)',
           }}
@@ -105,7 +105,7 @@ export default function Newsletter() {
         </div>
 
         {/* Right Column - Form */}
-        <div style={{ flex: '1 1 300px' }}>
+        <div style={{ flex: '1 1 min(100%, 300px)' }}>
           {submitted ? (
             <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '16px' }}>
               <div

@@ -59,6 +59,11 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   a, button { transition-property: color, background-color, border-color, opacity, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
   img { transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+  /* Long words, file names and URLs wrap instead of pushing past the screen edge on phones.
+     html/body clip horizontal overflow, so anything too wide would otherwise be cut off. */
+  h1, h2, h3, h4, h5, h6, code, kbd, samp { overflow-wrap: anywhere; }
+  p, li, dd, dt, blockquote, figcaption, label, a { overflow-wrap: break-word; }
+  input, select, textarea { max-width: 100%; }
 }
 html { overflow-x: clip; }
 body {
@@ -486,4 +491,10 @@ select option {
 /* Comfortable tap targets for footer and breadcrumb links on touch screens */
 @media (pointer: coarse) {
   footer a, nav[aria-label='Breadcrumb'] a { display: inline-block; padding-block: 8px; }
+}
+
+/* Home services list: alternate rows sit on the right beside their image on wide screens; once the
+   image and text stack on phones, right-aligned text reads oddly, so it goes back to the left. */
+@media (max-width: 767px) {
+  .svc-text-alt { align-items: flex-start !important; text-align: left !important; }
 }

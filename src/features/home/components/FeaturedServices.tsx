@@ -133,8 +133,8 @@ export default function FeaturedServices() {
                 className="img-zoom-wrap"
                 style={{
                   position: 'relative',
-                  flex: '1 1 400px',
-                  height: 'clamp(400px, 60vh, 600px)',
+                  flex: '1 1 min(100%, 400px)',
+                  height: 'clamp(280px, 60vh, 600px)',
                   order: i % 2 === 1 ? 2 : 1, // alternate
                   display: 'block',
                 }}
@@ -154,8 +154,10 @@ export default function FeaturedServices() {
 
               {/* Text side */}
               <div
+                className={i % 2 === 1 ? 'svc-text-alt' : undefined}
                 style={{
-                  flex: '1 1 350px',
+                  flex: '1 1 min(100%, 350px)',
+                  minWidth: 0,
                   order: i % 2 === 1 ? 1 : 2,
                   display: 'flex',
                   flexDirection: 'column',

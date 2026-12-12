@@ -57,7 +57,7 @@ export default function NewsletterCTA() {
         <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '80px', alignItems: 'center' }}>
           
           {/* Left Column */}
-          <div style={{ flex: '1 1 400px' }}>
+          <div style={{ flex: '1 1 min(100%, 400px)' }}>
             <p
               className="font-space"
               style={{
@@ -104,7 +104,7 @@ export default function NewsletterCTA() {
           {/* Right Column: Form */}
           <div
             style={{
-              flex: '1 1 400px',
+              flex: '1 1 min(100%, 400px)',
               paddingLeft: 'clamp(0px, 4vw, 80px)',
               borderLeft: '1px solid rgba(197,160,89,0.1)',
             }}

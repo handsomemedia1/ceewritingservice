@@ -143,7 +143,7 @@ export default async function ArticleGrid({
           }}
         >
           {/* Text side */}
-          <div style={{ flex: '1 1 400px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <div style={{ flex: '1 1 min(100%, 400px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
               <span
                 className="font-space"
@@ -239,7 +239,7 @@ export default async function ArticleGrid({
 
           {/* Image side */}
           {featured.featured_image && (
-            <div style={{ flex: '1 1 400px' }}>
+            <div style={{ flex: '1 1 min(100%, 400px)' }}>
               <div
                 style={{
                   position: 'relative',

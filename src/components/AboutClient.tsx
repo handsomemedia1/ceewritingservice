@@ -216,7 +216,7 @@ export default function AboutClient() {
         >
           <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '80px', alignItems: 'stretch' }}>
             
-            <div style={{ flex: '1 1 400px' }}>
+            <div style={{ flex: '1 1 min(100%, 400px)' }}>
               <p
                 className="font-space"
                 style={{
@@ -273,7 +273,7 @@ export default function AboutClient() {
             {/* Quote Block */}
             <div
               style={{
-                flex: '1 1 450px',
+                flex: '1 1 min(100%, 450px)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',

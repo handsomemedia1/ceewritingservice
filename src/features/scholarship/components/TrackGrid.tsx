@@ -27,7 +27,7 @@ export default function TrackGrid() {
             }}
           >
             {/* Left: index + flag + name */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '28px', flex: '1 1 300px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '28px', flex: '1 1 min(100%, 300px)' }}>
               <span
                 className="font-space"
                 style={{

@@ -48,7 +48,7 @@ export default function ServiceCard({ item, categoryTitle }: ServiceCardProps) {
       }}
     >
       {/* Title side */}
-      <div style={{ flex: '1 1 300px' }}>
+      <div style={{ flex: '1 1 min(100%, 300px)' }}>
         <span
           className="font-space"
           style={{

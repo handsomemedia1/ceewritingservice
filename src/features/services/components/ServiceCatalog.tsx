@@ -118,7 +118,7 @@ export default function ServiceCatalog({ initialCategories, initialServices }: S
             </h2>
             
             {/* Search Input */}
-            <div style={{ flex: '1 1 300px', maxWidth: '400px' }}>
+            <div style={{ flex: '1 1 min(100%, 300px)', maxWidth: '400px' }}>
               <input
                 type="search"
                 placeholder="Search services…"

@@ -34,7 +34,7 @@ export default function Credibility() {
           gap: '60px',
         }}
       >
-        <div style={{ flex: '1 1 500px' }}>
+        <div style={{ flex: '1 1 min(100%, 500px)' }}>
           <p
             className="font-space"
             style={{
@@ -65,7 +65,7 @@ export default function Credibility() {
         <p
           className="font-inter"
           style={{
-            flex: '1 1 300px',
+            flex: '1 1 min(100%, 300px)',
             fontSize: '16px',
             lineHeight: 1.85,
             color: '#999999',

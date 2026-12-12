@@ -45,7 +45,7 @@ export default function HowItWorks() {
         <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '80px', alignItems: 'flex-start' }}>
           
           {/* Left Column */}
-          <div style={{ flex: '1 1 400px', position: 'sticky', top: '120px' }}>
+          <div className="lg:sticky lg:top-[120px] lg:self-start" style={{ flex: '1 1 min(100%, 400px)' }}>
             <p
               className="font-space"
               style={{
@@ -88,7 +88,7 @@ export default function HowItWorks() {
           </div>
 
           {/* Right Column: Timeline list */}
-          <div style={{ flex: '1 1 500px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flex: '1 1 min(100%, 500px)', display: 'flex', flexDirection: 'column' }}>
             {STEPS.map((step, i) => (
               <div
                 key={i}
