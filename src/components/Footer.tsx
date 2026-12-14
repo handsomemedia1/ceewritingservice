@@ -5,7 +5,20 @@ import CookieSettingsButton from './CookieSettingsButton';
 import Image from 'next/image';
 import { consultationMessage, whatsappLink } from '@/config/site';
 
-const SERVICES = ['PhD Methodology Consulting', 'Data Analysis (R, Python, SPSS)', 'Scholarship SOPs', 'CV Writing', 'Plagiarism Check', 'Academic Proofreading'];
+const SERVICES = [
+  { name: 'Get Help: Where Are You Stuck?', href: '/help' },
+  { name: 'Chapter 4 Data Analysis', href: '/help/chapter-4-data-analysis' },
+  { name: 'SPSS Data Analysis', href: '/services/data-analysis/spss' },
+  { name: 'Stata & EViews Econometrics', href: '/services/data-analysis/stata' },
+  { name: 'SmartPLS & AMOS (SEM)', href: '/services/data-analysis/smartpls' },
+  { name: 'Supervisor Corrections', href: '/help/supervisor-corrections' },
+  { name: 'Turnitin Similarity Help', href: '/help/reduce-turnitin-similarity' },
+  { name: 'Defence Preparation', href: '/help/project-defence-preparation' },
+  { name: 'Statement of Purpose', href: '/services/statement-of-purpose' },
+  { name: 'CV Writing', href: '/services/cv-resume-writing' },
+  { name: 'All Services', href: '/services' },
+  { name: 'Prices', href: '/pricing' },
+];
 const EXPLORE = [
   { name: 'Research Hub', href: '/research' },
   { name: 'Researchers Community', href: '/researchers-hub' },
@@ -119,15 +132,15 @@ export default function Footer() {
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {SERVICES.map((item) => (
-                <li key={item}>
+                <li key={item.href}>
                   <Link
-                    href="/services"
+                    href={item.href}
                     className="font-inter"
                     style={{ fontSize: '14px', color: '#666666', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
                     onMouseEnter={e => (e.currentTarget.style.color = '#EAEAEA')}
                     onMouseLeave={e => (e.currentTarget.style.color = '#666666')}
                   >
-                    {item}
+                    {item.name}
                   </Link>
                 </li>
               ))}

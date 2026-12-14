@@ -23,6 +23,7 @@ import ServicePricing from '@/features/services/components/ServicePricing';
 import ServiceFAQs from '@/features/services/components/ServiceFAQs';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
 import { SERVICE_PAGE_TESTIMONIALS } from '@/features/testimonials/config';
+import ServiceHelpLinks from '@/features/buyer/ServiceHelpLinks';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -164,6 +165,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <ServiceDetailHero service={service} />
       <ServiceTargetAudience audiences={service.target_audience || []} />
       <ServiceDeliverables deliverables={service.deliverables || []} />
+      <ServiceHelpLinks slug={slug} />
       <ServiceProcess steps={service.process_steps || []} />
       <ServiceTrust trustIndicators={service.trust_indicators || []} />
       <TestimonialHighlights services={SERVICE_PAGE_TESTIMONIALS[slug]} serviceName={service.name} />

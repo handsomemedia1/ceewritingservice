@@ -1,3 +1,4 @@
+import { ALL_BUYER_PAGES } from '@/features/buyer/content';
 import { ROADMAPS } from '@/config/roadmaps';
 import { getPublicServices, getPublishedArticles } from '@/lib/publicContent';
 import { ORGANIZATION, POLICIES } from '@/lib/knowledge';
@@ -33,6 +34,8 @@ export async function GET() {
     '- [Free Tools](https://ceewriting.com/tools): statistical test selector and GPA converter',
     '- [Scholarship Readiness Check](https://ceewriting.com/scholarship-check)',
     '- [Services](https://ceewriting.com/services)',
+    '- [Prices](https://ceewriting.com/pricing): every service and its price range in naira',
+    '- [Get help](https://ceewriting.com/help): help pages by situation (Chapter 4 analysis, supervisor corrections, Turnitin similarity, defence preparation, questionnaires) and by software',
     '- [Free job and scholarship alerts](https://ceewriting.com/job-alerts): Telegram channel (https://t.me/ceewritingservice) posting Nigerian, NYSC and remote jobs plus funded scholarships for African applicants. Free to join.',
     '- [Cee Researchers Hub](https://ceewriting.com/researchers-hub): free WhatsApp research support community with Undergraduate, Postgraduate, and Publishing & Co-Authors groups',
     '- [Find research collaborators and co-authors](https://ceewriting.com/researchers-hub/publishing-collaboration): how collaboration requests work, authorship, and avoiding predatory journals',
@@ -49,6 +52,9 @@ export async function GET() {
     'Prices are in Nigerian naira (NGN). The final price depends on length, complexity and deadline, and is confirmed before work starts.',
     '',
     ...services.map((service) => `- [${service.name}](${service.url}): ${service.description}${service.price ? ` Price: ${service.price}.` : ''}`),
+    '',
+    '## Help by situation and software',
+    ...ALL_BUYER_PAGES.map((page) => `- [${page.h1}](https://ceewriting.com${page.path}): ${page.metaDescription}`),
     '',
     '## Articles',
     ...articles.map((article) => `- [${article.title}](${article.url}): ${article.summary}`),

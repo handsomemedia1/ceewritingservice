@@ -1,3 +1,5 @@
+import { isPriorityService } from '@/features/services/priority';
+import { ALL_BUYER_PAGES } from '@/features/buyer/content';
 import type { MetadataRoute } from 'next';
 import { LEGACY_LINKS } from '@/config/legacyLinks.mjs';
 import { ROADMAPS } from '@/config/roadmaps';
@@ -19,6 +21,8 @@ const xmlEscape = (url: string) =>
 const STATIC_PAGES: Array<[path: string, priority: number]> = [
   ['', 1],
   ['/services', 0.9],
+  ['/help', 0.9],
+  ['/pricing', 0.9],
   ['/blog', 0.9],
   ['/research', 0.8],
   ['/research/glossary', 0.8],
@@ -61,13 +65,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...STATIC_PAGES.map(([path, priority]) => ({ url: `${BASE_URL}${path}`, priority })),
+    ...ALL_BUYER_PAGES.map((page) => ({ url: `${BASE_URL}${page.path}`, priority: 0.85 })),
 
     ...Object.keys(ROADMAPS).map((id) => ({ url: `${BASE_URL}/research/path/${id}`, priority: 0.8 })),
 
     ...(services.data ?? []).map((service) => ({
       url: `${BASE_URL}/services/${service.slug}`,
       lastModified: new Date(service.created_at),
-      priority: 0.8,
+      priority: isPriorityService(service.slug) ? 0.95 : 0.8,
     })),
 
     ...(posts.data ?? [])

@@ -12,12 +12,14 @@ import ServicesCTA from '@/features/services/components/ServicesCTA';
 import { createClient } from '@/utils/supabase/public';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { getServicePrice, priceOffer } from '@/lib/servicePricing';
+import TopServices from '@/features/services/components/TopServices';
+import { sortServicesByValue } from '@/features/services/priority';
 
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: 'Services | Cee Writing',
-  description: 'Turnitin plagiarism checks, CV and SOP writing, scholarship essays, data analysis in Python, R and SPSS, and business proposals. Order on WhatsApp.',
+  title: 'PhD, Master\'s & Project Support, Data Analysis | Cee Writing',
+  description: 'PhD thesis and MSc dissertation support, data analysis in SPSS, Stata, R and Python, final-year projects, plus CVs, SOPs and proposals. Prices in naira.',
   alternates: { canonical: 'https://ceewriting.com/services' },
   openGraph: {
     title: 'Professional Writing, Research & Data Analysis | Cee Writing',
@@ -56,7 +58,8 @@ export default async function ServicesPage() {
   ]);
 
   const categories = catRes.data || [];
-  const services = srvRes.data || [];
+  // Highest-value services first, everywhere on this page (spotlight, list and structured data).
+  const services = sortServicesByValue(srvRes.data || []);
   const packages = pkgRes.data || [];
 
   // Every service with its price, so search engines and AI assistants can quote it.
@@ -88,6 +91,7 @@ export default async function ServicesPage() {
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }]} />
       </div>
       <ServicesHero />
+      <TopServices services={services} />
       <TrustSection />
       <HowItWorks />
       <ServiceCatalog initialCategories={categories} initialServices={services} />

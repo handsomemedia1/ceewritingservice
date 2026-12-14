@@ -17,6 +17,16 @@ const COMMUNITY_LINKS: NavDropdownItem[] = [
   { label: 'Job & Scholarship Alerts', note: 'Free alerts on Telegram', href: '/job-alerts', divider: true },
 ];
 
+/** Services dropdown: routes visitors who need help straight to the page for their situation. */
+const SERVICES_LINKS: NavDropdownItem[] = [
+  { label: 'All Services', note: 'Everything we offer, with prices', href: '/services' },
+  { label: 'Get Help: Where Are You Stuck?', note: 'Chapter 4, corrections, defence and more', href: '/help' },
+  { label: 'Chapter 4 Data Analysis', note: 'The right tests, tables and interpretation', href: '/help/chapter-4-data-analysis' },
+  { label: 'Data Analysis by Software', note: 'SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS, EViews', href: '/services/data-analysis#software' },
+  { label: 'Supervisor Corrections', note: 'Every comment explained and fixed', href: '/help/supervisor-corrections' },
+  { label: 'Prices', note: 'All prices in naira, confirmed before work starts', href: '/pricing', divider: true },
+];
+
 const ABOUT_LINKS: NavDropdownItem[] = [
   { label: 'About Cee Writing', note: 'Who we are and how we work', href: '/about' },
   { label: 'Client Testimonials', note: 'Verified stories from real clients', href: '/testimonials' },
@@ -30,6 +40,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const communityActive = !!pathname && (pathname.startsWith('/researchers-hub') || pathname === '/job-alerts');
+  const servicesActive = !!pathname && ['/services', '/help', '/pricing'].some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const aboutActive = !!pathname && ['/about', '/testimonials', '/faq', '/contact'].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   useEffect(() => {
@@ -66,6 +77,9 @@ export default function Navbar() {
 
   const mobileCommunity = (
     <MobileNavSection id="mobile-community-menu" label="Community" items={COMMUNITY_LINKS} active={communityActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
+  );
+  const mobileServices = (
+    <MobileNavSection id="mobile-services-menu" label="Get Help" items={SERVICES_LINKS} active={servicesActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
   );
   const mobileAbout = (
     <MobileNavSection id="mobile-about-menu" label="About" items={ABOUT_LINKS} active={aboutActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
@@ -139,6 +153,9 @@ export default function Navbar() {
             className="hidden lg:flex gap-4 xl:gap-7"
           >
             {desktopLinks.map((link) => {
+              if (link.href === '/services') {
+                return <NavDropdown key="services" id="services-menu" label="Services" items={SERVICES_LINKS} active={servicesActive} />;
+              }
               const isActive = pathname === link.href || (link.href === '/blog' && pathname?.startsWith('/blog'));
               return (
                 <li key={link.label} className={link.href === '/' ? 'hidden xl:block' : undefined} style={{ whiteSpace: 'nowrap' }}>
@@ -303,6 +320,7 @@ export default function Navbar() {
                 </svg>
               </Link>
               {link.href === '/research' && mobileCommunity}
+              {link.href === '/services' && mobileServices}
               {link.href === '/services' && mobileAbout}
               </React.Fragment>
             );
