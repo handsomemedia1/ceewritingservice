@@ -1,6 +1,7 @@
 import React from 'react';
 import { ServiceDetail } from '../types';
 import FlexibleCTA from './FlexibleCTA';
+import { SERVICE_SEO } from '../seo';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { WHATSAPP_CTA_LABEL, WHATSAPP_CTA_NOTE, consultationMessage, whatsappLink } from '@/config/site';
 
@@ -26,11 +27,11 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
 
           <h1 className="font-space font-bold text-text-primary leading-[1.04] tracking-tight mb-8"
               style={{ fontSize: 'clamp(40px, 5vw, 68px)' }}>
-            {service.hero_title || service.name}
+            {(service.slug && SERVICE_SEO[service.slug]?.h1) || service.hero_title || service.name}
           </h1>
 
           <p className="font-inter text-text-muted text-[17px] leading-[1.9] mb-12 max-w-2xl font-light">
-            {service.hero_subtitle || service.desc_text}
+            {(service.slug && SERVICE_SEO[service.slug]?.intro) || service.hero_subtitle || service.desc_text}
           </p>
 
           {/* Flexible CTA */}

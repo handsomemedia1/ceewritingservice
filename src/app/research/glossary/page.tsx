@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://ceewriting.com/research/glossary',
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Academic & Research Glossary | Cee Writing',
     description:
       `Clear definitions of ${glossaryData.length} research methodology and statistics terms.`,

@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: 'Client Testimonials | Cee Writing',
   description: 'Real testimonials from clients in Nigeria, the UK and the diaspora: WhatsApp conversations, CV results, PhD proposals and scholarship wins.',
   alternates: { canonical: 'https://ceewriting.com/testimonials' },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Real Client Results | Cee Writing Hub Testimonials',
     description: '500+ delivered projects. See what clients say about our writing, plagiarism, CV, and scholarship services.',
     type: 'website',

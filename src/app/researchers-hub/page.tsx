@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Icon, { IconTile, type IconName } from '@/components/icons/Icon';
 import JoinGroupButton from '@/features/community/components/JoinGroupButton';
-import { COMMUNITY_GROUPS, COMMUNITY_NAME, COMMUNITY_RULES, COMMUNITY_URL, PUBLISHING_PAGE_URL } from '@/config/community';
+import { ADVERT_FAQ, COMMUNITY_GROUPS, COMMUNITY_NAME, COMMUNITY_RULES, COMMUNITY_URL, PUBLISHING_PAGE_URL } from '@/config/community';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { createClient } from '@/utils/supabase/public';
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: 'Cee Researchers Hub: Free Research Support Community on WhatsApp',
   description: DESCRIPTION,
   alternates: { canonical: COMMUNITY_URL },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Cee Researchers Hub: a free research support community',
     description: 'Undergraduate, postgraduate and publishing groups for Nigerian students and researchers on WhatsApp.',
     url: COMMUNITY_URL,
@@ -40,6 +41,7 @@ const FAQS = [
   { question: 'Will someone do my project for me?', answer: 'No. The groups are for questions, feedback and collaboration, not for handing work to others. If you want paid professional support, such as editing or data analysis, you can contact Cee Writing directly.' },
   { question: 'Can I find a co-author or research collaborator here?', answer: 'The Publishing & Co-Authors group is where researchers post collaboration requests and offer their skills. Joining does not guarantee a co-author, a publication or journal acceptance, but it puts you in front of people looking for the same thing.' },
   { question: 'Can other members see my phone number?', answer: 'Yes. In a WhatsApp group, members can see each other\'s phone numbers. Only join if you are comfortable with that, and do not share other personal details in the group.' },
+  ADVERT_FAQ,
 ];
 
 async function getGuides(tags: string[]) {
@@ -148,7 +150,7 @@ export default async function ResearchersHubPage() {
 
       <section className="mx-auto w-full max-w-5xl px-5 pb-16 sm:px-8" aria-labelledby="rules-heading">
         <h2 id="rules-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">Community rules</h2>
-        <p className="mt-2 text-text-muted">They keep the groups useful for everyone. Repeated breaches lead to removal.</p>
+        <p className="mt-2 text-text-muted">They keep the groups useful for everyone. Spam leads to immediate removal, and so do repeated breaches of the other rules.</p>
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {COMMUNITY_RULES.map((rule) => (
             <li key={rule} className="flex gap-3 rounded-xl border border-white/[0.06] bg-bg-card p-5 leading-relaxed text-text-muted">
@@ -157,6 +159,11 @@ export default async function ResearchersHubPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-5 leading-relaxed text-text-muted">
+          Run a journal, publishing company or research service?{' '}
+          <Link href="/researchers-hub/publishing-collaboration#advertise" className="text-gold underline">See how paid adverts work</Link>{' '}
+          before you post.
+        </p>
         <div className="mt-6 flex items-start gap-3 rounded-xl border border-gold/20 bg-gold/5 p-5">
           <Icon name="shield" size={22} className="mt-0.5 shrink-0 text-text-primary" />
           <p className="leading-relaxed text-text-muted">

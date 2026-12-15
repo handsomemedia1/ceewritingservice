@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: 'Research Hub | Methodology & Data Analysis Guides',
   description: 'The definitive educational centre for research methodology and data analysis. Master SPSS, R, qualitative research, and more with our curated learning journeys.',
   alternates: { canonical: 'https://ceewriting.com/research' },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Research Hub | Cee Writing',
     description: 'Master research methodology and data analysis with our expert guides and tools.',
     type: 'website',

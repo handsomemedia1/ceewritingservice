@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Icon from '@/components/icons/Icon';
 import JoinGroupButton from '@/features/community/components/JoinGroupButton';
-import { COMMUNITY_NAME, COMMUNITY_RULES, COMMUNITY_URL, PUBLISHING_PAGE_URL } from '@/config/community';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import { ADVERT_ENQUIRY_MESSAGE, ADVERT_FAQ, COMMUNITY_NAME, COMMUNITY_RULES, COMMUNITY_URL, PUBLISHING_PAGE_URL } from '@/config/community';
 import { serializeJsonLd } from '@/lib/jsonLd';
 
 const DESCRIPTION =
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Find Research Collaborators and Co-Authors | Cee Researchers Hub',
   description: DESCRIPTION,
   alternates: { canonical: PUBLISHING_PAGE_URL },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Find research collaborators and co-authors',
     description: 'A free WhatsApp group for researchers who want to publish and need collaborators with specific skills.',
     url: PUBLISHING_PAGE_URL,
@@ -44,12 +46,20 @@ const JOURNAL_CHECKS = [
   { title: 'Know the fees before you submit', text: 'Legitimate open-access journals publish their article processing charge openly. A fee that appears only after acceptance is a red flag.' },
 ];
 
+const ADVERT_TERMS = [
+  { title: 'Adverts are paid', text: 'There is no free promotion in any of our groups. Message us for the current price and the available dates.' },
+  { title: 'We check you first', text: 'Send your website, fees, indexing and editorial contacts. We turn down guaranteed acceptance, paid authorship and anything we cannot verify.' },
+  { title: 'We post it, with a label', text: 'Approved adverts are posted by our admins and marked as adverts. An advert is not a recommendation, so members should still do their own checks.' },
+  { title: 'Spam is removed', text: 'Posting an advert without approval, or sending members private sales messages, means immediate removal from all our groups.' },
+];
+
 const FAQS = [
   { question: 'How do I find a co-author for my research paper?', answer: 'Be specific about the skill you need and what the collaborator gets in return, then ask in places where researchers in your field gather. In the Cee Researchers Hub Publishing & Co-Authors group, members post short collaboration requests with their field, stage, the skill needed and their target journal.' },
   { question: 'Is the Publishing & Co-Authors group free?', answer: 'Yes. Joining and posting collaboration requests is free.' },
   { question: 'Does joining guarantee a co-author or a publication?', answer: 'No. The group connects you with researchers looking for collaborators, but whether a partnership forms, and whether a paper is accepted, depends on the work and the journal.' },
   { question: 'Who counts as an author on a research paper?', answer: 'Widely used criteria from the International Committee of Medical Journal Editors (ICMJE) say an author should contribute substantially to the work, help draft or revise it, approve the final version and accept accountability for it. Agree authorship and author order in writing before you start.' },
   { question: 'How do I know if a journal is predatory?', answer: 'Check its indexing yourself in Scopus, Web of Science or DOAJ, read its recent papers, and be wary of guaranteed acceptance, very fast review or fees that appear only after acceptance. The Think. Check. Submit. checklist is a good starting point.' },
+  ADVERT_FAQ,
 ];
 
 export default function PublishingCollaborationPage() {
@@ -167,7 +177,7 @@ export default function PublishingCollaborationPage() {
       <section className="mx-auto w-full max-w-4xl px-5 pb-14 sm:px-8" aria-labelledby="rules-heading">
         <h2 id="rules-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">Group rules</h2>
         <ul className="mt-5 space-y-3">
-          {[...COMMUNITY_RULES, 'Never offer or request paid authorship, and do not promote journals or publishing services.'].map((rule) => (
+          {[...COMMUNITY_RULES, 'Never offer or request paid authorship.'].map((rule) => (
             <li key={rule} className="flex gap-3 leading-relaxed text-text-muted">
               <Icon name="checkCircle" size={20} className="mt-0.5 shrink-0 text-gold" />
               <span>{rule}</span>
@@ -181,6 +191,23 @@ export default function PublishingCollaborationPage() {
             have agreed how it will be used, and never share research participants&apos; personal information.
           </p>
         </div>
+      </section>
+
+      <section id="advertise" className="mx-auto w-full max-w-4xl scroll-mt-28 px-5 pb-14 sm:px-8" aria-labelledby="advertise-heading">
+        <h2 id="advertise-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">For publishers, journals and service providers</h2>
+        <p className="mt-3 leading-relaxed text-text-muted">
+          These groups exist for researchers, so promotion is limited. We already work with our own publishing partner and are
+          not looking for another one at the moment. If you still want to reach our members, you can apply for a paid advert.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {ADVERT_TERMS.map((term) => (
+            <div key={term.title} className="rounded-2xl border border-white/[0.06] bg-bg-card p-6">
+              <h3 className="font-space text-lg font-bold text-text-primary">{term.title}</h3>
+              <p className="mt-2 leading-relaxed text-text-muted">{term.text}</p>
+            </div>
+          ))}
+        </div>
+        <WhatsAppButton placement="publishing_advert" message={ADVERT_ENQUIRY_MESSAGE} label="Ask about a paid advert" variant="outline" className="mt-6" />
       </section>
 
       <section className="mx-auto w-full max-w-4xl px-5 pb-14 sm:px-8" aria-labelledby="faq-heading">

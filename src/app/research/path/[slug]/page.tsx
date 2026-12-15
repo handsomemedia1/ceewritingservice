@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CommunityCta from '@/features/community/components/CommunityCta';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${roadmap.title} Roadmap | Cee Writing Research Hub`,
     description: roadmap.description,
     alternates: { canonical: `https://ceewriting.com/research/path/${slug}` },
-    openGraph: {
+    openGraph: { images: [DEFAULT_OG_IMAGE],
       title: `${roadmap.title} | Research Learning Path`,
       description: roadmap.description,
       type: 'website',

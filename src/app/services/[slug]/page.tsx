@@ -24,6 +24,7 @@ import ServiceFAQs from '@/features/services/components/ServiceFAQs';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
 import { SERVICE_PAGE_TESTIMONIALS } from '@/features/testimonials/config';
 import ServiceHelpLinks from '@/features/buyer/ServiceHelpLinks';
+import { SERVICE_SEO } from '@/features/services/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,9 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!service) return { title: 'Service Not Found | Cee Writing', robots: { index: false } };
 
-  const title = service.meta_title || `${service.name} | Cee Writing`;
+  const seo = SERVICE_SEO[slug];
+  const title = seo?.title || service.meta_title || `${service.name} | Cee Writing`;
   const name = String(service.name).trim();
-  const base = String(service.meta_description || service.desc_text || '').trim();
+  const base = String(seo?.description || service.meta_description || service.desc_text || '').trim();
   const sentence = base && !/[.!?]$/.test(base) ? `${base}.` : base;
   // Search results show about 155 characters; a one-line tagline wastes most of that space.
   const withName = `${sentence ? sentence + ' ' : ''}${name} by Cee Writing: what is included, our process and prices.`;

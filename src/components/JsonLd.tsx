@@ -22,7 +22,8 @@ export default function JsonLd() {
       'width': 512,
       'height': 512,
     },
-    'description': 'Professional academic writing, data analysis using SPSS, R, and Python, plagiarism checks via Turnitin, CV writing, Statement of Purpose, and scholarship application support. Trusted by students and professionals in Nigeria and globally.',
+    'description': 'Nigerian research-support team founded in 2023. We help PhD, master\'s and final-year students with research design, data analysis (SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS, EViews), supervisor corrections, editing and defence preparation, and help applicants with CVs, statements of purpose and scholarship applications.',
+    'foundingDate': '2023',
     'telephone': '+2349056752549',
     'email': 'ceewritingservices@gmail.com',
     'address': {
@@ -74,46 +75,60 @@ export default function JsonLd() {
     ],
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
-      'name': 'Academic and Professional Writing Services',
+      'name': 'Research Support and Professional Writing Services',
       'itemListElement': [
         {
           '@type': 'Offer',
           'itemOffered': {
             '@type': 'Service',
-            'name': 'Plagiarism Check (Turnitin)',
-            'description': 'Official Turnitin plagiarism and AI detection report from a legitimate institutional account',
+            'name': 'PhD Thesis Support',
+            'description': 'Research design, advanced analysis, chapter reviews, supervisor corrections and viva preparation for doctoral researchers',
+            'url': 'https://ceewriting.com/services/phd-thesis-writing-doctoral',
           },
         },
         {
           '@type': 'Offer',
           'itemOffered': {
             '@type': 'Service',
-            'name': 'AI Content Humanising',
-            'description': 'Professional rewriting of AI-generated academic content to reduce AI detection scores',
+            'name': 'Master\'s Dissertation Support',
+            'description': 'Methodology, data analysis, editing, corrections and defence preparation for postgraduate students',
+            'url': 'https://ceewriting.com/services/msc-project-dissertation-writing-postgraduate',
           },
         },
         {
           '@type': 'Offer',
           'itemOffered': {
             '@type': 'Service',
-            'name': 'CV and Resume Writing',
-            'description': 'Professional CV and resume writing for job seekers and scholarship applicants',
+            'name': 'Data Analysis for Research',
+            'description': 'Analysis in SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS and EViews, with every result explained',
+            'url': 'https://ceewriting.com/services/data-analysis',
           },
         },
         {
           '@type': 'Offer',
           'itemOffered': {
             '@type': 'Service',
-            'name': 'Data Analysis and Research',
-            'description': 'Advanced data analysis using SPSS, R, Python, and Stata with in-depth academic and business research',
+            'name': 'Final Year Project Support',
+            'description': 'Topic, proposal, Chapter 4 analysis, corrections and defence preparation for undergraduates',
+            'url': 'https://ceewriting.com/services/bsc-project-writing-undergraduate',
           },
         },
         {
           '@type': 'Offer',
           'itemOffered': {
             '@type': 'Service',
-            'name': 'Statement of Purpose Writing',
-            'description': 'Tailored SOP writing for postgraduate admissions and international scholarship applications',
+            'name': 'Statement of Purpose Support',
+            'description': 'Structure, editing and coaching for postgraduate admission and scholarship applicants',
+            'url': 'https://ceewriting.com/services/statement-of-purpose',
+          },
+        },
+        {
+          '@type': 'Offer',
+          'itemOffered': {
+            '@type': 'Service',
+            'name': 'CV and LinkedIn Profile Writing',
+            'description': 'Clear, honest CVs and profiles for graduates, professionals and remote job seekers',
+            'url': 'https://ceewriting.com/services/cv-resume-writing',
           },
         },
       ],

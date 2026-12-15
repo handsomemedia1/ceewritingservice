@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { glossaryData, type GlossaryTerm } from '@/features/research/data/glossary';
 import { serializeJsonLd } from '@/lib/jsonLd';
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: {
       canonical: `https://ceewriting.com/research/glossary/${termData.slug}`,
     },
-    openGraph: {
+    openGraph: { images: [DEFAULT_OG_IMAGE],
       title: `What is ${termData.term}? | Research Glossary | Cee Writing`,
       description: termData.shortDefinition,
       url: `https://ceewriting.com/research/glossary/${termData.slug}`,

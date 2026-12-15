@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://ceewriting.com/resources/statistical-tests-practice-dataset',
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Statistical Tests Practice Dataset (CSV, n = 150) | Cee Writing',
     description:
       'Free simulated Likert and numeric survey dataset (n = 150) for practising correlation, Welch t-tests, chi-square, and linear regression in Python and SPSS.',

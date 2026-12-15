@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   title: 'Knowledge Hub | Cee Writing',
   description: 'Expert guides on research methodology, data analysis, scholarships, academic writing and careers for Nigerian students and researchers.',
   alternates: { canonical: 'https://ceewriting.com/blog' },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Knowledge Hub | Cee Writing',
     description: 'Expert guides on research, scholarships, data analysis, and academic writing.',
     type: 'website',

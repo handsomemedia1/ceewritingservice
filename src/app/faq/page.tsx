@@ -5,13 +5,13 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQClient from '@/components/FAQ';
-import { consultationMessage, whatsappLink } from '@/config/site';
+import { DEFAULT_OG_IMAGE, consultationMessage, whatsappLink } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'FAQ: Writing, Research and Data Analysis Questions | Cee Writing',
   description: 'Answers to every question about our advanced research, data analysis, academic writing, and scholarship intelligence services.',
   alternates: { canonical: 'https://ceewriting.com/faq' },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Frequently Asked Questions | Cee Writing',
     description: 'Everything you need to know about our advanced research support, statistical modelling, and academic editing.',
     type: 'website',

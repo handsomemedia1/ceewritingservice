@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Icon, { IconTile, type IconName } from '@/components/icons/Icon';
-import { TELEGRAM_CHANNEL_URL } from '@/config/site';
+import { DEFAULT_OG_IMAGE, TELEGRAM_CHANNEL_URL } from '@/config/site';
 import { tagsForTopic } from '@/config/articleTopics';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { createClient } from '@/utils/supabase/public';
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: 'Free Job and Scholarship Alerts on Telegram | Cee Writing',
   description: 'Join the free Cee Writing Telegram channel for Nigerian, NYSC and remote job alerts plus scholarship opportunities, each with a link to apply at the source.',
   alternates: { canonical: PAGE_URL },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Free job and scholarship alerts on Telegram',
     description: 'Nigerian, NYSC and remote job alerts plus scholarship opportunities, free on Telegram.',
     url: PAGE_URL,

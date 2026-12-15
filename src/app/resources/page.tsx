@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: 'Free Resources | Cee Writing',
   description: 'Free CV templates, SOP guides, scholarship checklists and writing tools for Nigerian students and professionals. 830+ downloads. No signup required.',
   alternates: { canonical: 'https://ceewriting.com/resources' },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Free Resources | Cee Writing',
     description: 'Free CV templates, SOP guides, scholarship checklists and writing tools. 830+ downloads.',
     type: 'website',

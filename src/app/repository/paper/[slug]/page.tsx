@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import { createClient } from '@/utils/supabase/public';
 import { notFound } from 'next/navigation';
@@ -29,13 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${paper.title} | Cee Writing Repository`,
     description: paper.abstract.substring(0, 160) + '...',
     alternates: { canonical: `https://ceewriting.com/repository/paper/${slug}` },
-    openGraph: {
+    openGraph: { images: [DEFAULT_OG_IMAGE],
       title: paper.title,
       description: paper.abstract.substring(0, 160) + '...',
       type: 'article',
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: paper.title,
       description: paper.abstract.substring(0, 160) + '...',
     }

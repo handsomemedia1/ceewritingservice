@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import { notFound } from 'next/navigation';
 import BuyerLandingPage from '@/features/buyer/BuyerLandingPage';
 import { PROBLEM_PAGES, findBuyerPage } from '@/features/buyer/content';
@@ -21,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: page.metaTitle },
     description: page.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: page.metaTitle, description: page.metaDescription, url, type: 'website', siteName: 'Cee Writing Service' },
-    twitter: { card: 'summary', title: page.metaTitle, description: page.metaDescription },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title: page.metaTitle, description: page.metaDescription, url, type: 'website', siteName: 'Cee Writing Service' },
+    twitter: { card: 'summary_large_image', title: page.metaTitle, description: page.metaDescription },
   };
 }
 

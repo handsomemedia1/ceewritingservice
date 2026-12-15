@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import ArticleHeader from '@/features/blog/components/ArticleHeader';
 import ArticleProse from '@/features/blog/components/ArticleProse';
 import ArticleConsultCta from '@/features/blog/components/ArticleConsultCta';
+import ArticleHelpLinks from '@/features/blog/components/ArticleHelpLinks';
 import JobAlertsCta from '@/features/blog/components/JobAlertsCta';
 import CommunityCta, { groupForArticle } from '@/features/community/components/CommunityCta';
 import ArticleSidebar from '@/features/blog/components/ArticleSidebar';
@@ -308,6 +309,7 @@ export default async function BlogPost({ params }: Props) {
               </aside>
             )}
             <ArticleProse html={article.html} id="article-prose" midSlot={<ArticleConsultCta title={post.title} topic={topic} />} />
+            <ArticleHelpLinks slug={slug} title={post.title} tags={post.tags} />
             {(topic === 'Career' || topic === 'Scholarships')
               ? <JobAlertsCta topic={topic} />
               : <CommunityCta group={groupForArticle(post.tags, slug)} placement="article" />}

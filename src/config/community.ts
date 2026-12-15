@@ -24,11 +24,21 @@ export interface CommunityGroup {
 
 export const COMMUNITY_RULES = [
   'Stay on topic: research, methods, writing and publishing.',
-  'No external links, adverts or self-promotion.',
-  'No spam or forwarded chain messages.',
+  'No free adverts, external links or self-promotion. Journals, publishers and service providers need our approval and a paid advert slot before they post.',
+  'Spam means immediate removal, with no warning. That includes unapproved adverts, forwarded chain messages and unsolicited private messages to members.',
   'No dumping work for others to do. Ask questions, share drafts for feedback, and help others in return.',
   'Be respectful. Everyone here is at a different stage and working towards something.',
 ];
+
+/** Opening line for publishers and providers asking about a paid advert. */
+export const ADVERT_ENQUIRY_MESSAGE =
+  "Hi Cee Writing, I'd like to ask about a paid advert in the Cee Researchers Hub. My organisation, website and what I want to advertise: ";
+
+export const ADVERT_FAQ = {
+  question: 'Can I advertise my journal, publishing company or service in the groups?',
+  answer:
+    'Only as a paid advert that we approve first. Message us with your organisation, website and what you want to advertise, and we will check it and send you the price. We post approved adverts ourselves and label them as adverts. Anyone who posts an advert without approval is removed.',
+};
 
 export const COMMUNITY_GROUPS: CommunityGroup[] = [
   {
@@ -71,7 +81,7 @@ export const COMMUNITY_GROUPS: CommunityGroup[] = [
       'Post a collaboration request with the skill you need',
       'Offer your expertise, such as statistics, qualitative coding or literature reviews',
       'Discuss journal selection and how to avoid predatory journals',
-      'Share calls for papers and conference deadlines',
+      'Share calls for papers and conference deadlines that you do not earn from',
     ],
     inviteUrl: 'https://chat.whatsapp.com/GBjeNaWf0LH7xRf6b2cxY4',
     joinPath: '/join/publishing',

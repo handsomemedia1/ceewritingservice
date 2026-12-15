@@ -81,8 +81,8 @@ export default function ServicesHero() {
               animationDelay: '0.1s',
             }}
           >
-            Precision writing.<br />
-            <span style={{ color: '#C5A059' }}>Zero compromise.</span>
+            Research support and data analysis,<br />
+            <span style={{ color: '#C5A059' }}>from proposal to defence.</span>
           </h1>
 
           <p
@@ -97,7 +97,7 @@ export default function ServicesHero() {
               animationDelay: '0.2s',
             }}
           >
-            Professional academic, business, and data analysis services. We deliver authentic, heavily researched, and human-crafted documents that perform on the highest stage.
+            Help for PhD, master's and final-year students, and for professionals who need a strong CV, proposal or application. We explain every step, so you can stand behind the work.
           </p>
 
           <div

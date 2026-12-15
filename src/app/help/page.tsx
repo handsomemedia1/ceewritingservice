@@ -4,19 +4,18 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { WHATSAPP_CTA_NOTE } from '@/config/site';
+import { DEFAULT_OG_IMAGE, WHATSAPP_CTA_NOTE } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { PROBLEM_PAGES, SOFTWARE_PAGES, type BuyerPage } from '@/features/buyer/content';
 
-const TITLE = 'Get Help With Your Project, Thesis or Data Analysis | Cee Writing';
-const DESCRIPTION =
-  'Find help for where you are stuck: Chapter 4 analysis, supervisor corrections, Turnitin similarity, defence preparation, questionnaires, and SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS or EViews.';
+const TITLE = 'Project, Thesis and Data Analysis Help | Cee Writing';
+const DESCRIPTION = 'Stuck on Chapter 4, corrections, a high similarity score or your defence? Choose your situation or your software and see how we help and what it costs.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: 'https://ceewriting.com/help' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: 'https://ceewriting.com/help', type: 'website', siteName: 'Cee Writing Service' },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: 'https://ceewriting.com/help', type: 'website', siteName: 'Cee Writing Service' },
 };
 
 const GOLD = '#C5A059';

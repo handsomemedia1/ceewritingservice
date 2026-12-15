@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { WHATSAPP_CTA_NOTE } from '@/config/site';
+import { DEFAULT_OG_IMAGE, WHATSAPP_CTA_NOTE } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { priceOffer } from '@/lib/servicePricing';
 import { getPricedServices } from '@/features/buyer/data';
@@ -12,15 +12,14 @@ import { PRIORITY_SERVICE_SLUGS } from '@/features/services/priority';
 
 export const revalidate = 1800;
 
-const TITLE = 'Prices: Project, Thesis, Data Analysis and Writing Services | Cee Writing';
-const DESCRIPTION =
-  'Clear prices in naira for every Cee Writing service: data analysis, BSc, MSc and PhD support, plagiarism checks, CVs, SOPs, proposals and more. Confirmed before any work starts.';
+const TITLE = 'Project, Thesis and Data Analysis Prices | Cee Writing';
+const DESCRIPTION = "See what it costs: PhD, master's and final year project support, data analysis, CVs and statements of purpose. Clear price ranges and a free consultation.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: 'https://ceewriting.com/pricing' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: 'https://ceewriting.com/pricing', type: 'website', siteName: 'Cee Writing Service' },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: 'https://ceewriting.com/pricing', type: 'website', siteName: 'Cee Writing Service' },
 };
 
 const GOLD = '#C5A059';
