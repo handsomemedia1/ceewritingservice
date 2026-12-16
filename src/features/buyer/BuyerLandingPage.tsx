@@ -40,8 +40,8 @@ function breadcrumb(page: BuyerPage) {
       ]
     : [
         { name: 'Home', href: '/' },
-        { name: 'Get help', href: '/help' },
-        { name: page.name, href: page.path },
+        page.kind === 'hire' ? { name: 'Services', href: '/services' } : { name: 'Get help', href: '/help' },
+        { name: page.kind === 'hire' ? page.h1 : page.name, href: page.path },
       ];
 }
 
@@ -68,7 +68,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
         url,
         serviceType: page.name,
         provider: { '@id': `${BASE}/#organization` },
-        areaServed: ['Nigeria', 'United Kingdom', 'United States', 'Canada'],
+        areaServed: [...(page.areas ?? []).filter((a) => a.name !== 'Outside Nigeria').map((a) => ({ '@type': 'City', name: a.name })), 'Nigeria', 'United Kingdom', 'United States', 'Canada'],
         ...(price ? { offers: priceOffer(price, url) } : {}),
       },
       {
@@ -195,6 +195,28 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
         </div>
       </section>
 
+      {/* Where we work */}
+      {page.areas && (
+        <section style={{ padding: `0 ${PAD_X} ${SECTION_Y}` }}>
+          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            <p className="font-space" style={eyebrowStyle}>Where we work</p>
+            <h2 className="font-space" style={{ ...h2Style, fontSize: 'clamp(24px, 3vw, 32px)' }}>In person in Ibadan, online everywhere else</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '16px', marginTop: '28px' }}>
+              {page.areas.map((a) => (
+                <div key={a.name} style={{ border: '1px solid rgba(255,255,255,0.08)', backgroundColor: '#111', padding: '22px' }}>
+                  <h3 className="font-space" style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>{a.name}</h3>
+                  <p className="font-space" style={{ fontSize: '12px', fontWeight: 700, color: GOLD, margin: '8px 0 0' }}>{a.how}</p>
+                  <p className="font-inter" style={{ fontSize: '15px', lineHeight: 1.7, color: '#A8A8A8', margin: '10px 0 0' }}>{a.detail}</p>
+                </div>
+              ))}
+            </div>
+            <p className="font-inter" style={{ fontSize: '15px', color: '#9A9A9A', margin: '22px 0 0' }}>
+              In Ibadan? See <Link href="/writing-services-ibadan" style={{ color: GOLD }}>where we meet clients</Link>.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Mid CTA */}
       <section style={{ padding: `0 ${PAD_X} ${SECTION_Y}` }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', border: '1px solid rgba(197,160,89,0.3)', background: 'linear-gradient(135deg, rgba(197,160,89,0.12), rgba(197,160,89,0.02))', padding: 'clamp(28px, 5vw, 56px)', display: 'flex', flexWrap: 'wrap', gap: '24px', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -208,7 +230,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
         </div>
       </section>
 
-      <TestimonialHighlights services={page.testimonials} serviceName={page.name} />
+      <TestimonialHighlights services={page.testimonials} serviceName={page.kind === 'hire' ? undefined : page.name} />
 
       {/* FAQ */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
@@ -234,7 +256,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '16px', marginTop: '32px' }}>
             {related.map((r) => (
               <Link key={r.slug} href={r.path} style={{ display: 'block', border: '1px solid rgba(255,255,255,0.08)', padding: '22px', textDecoration: 'none', backgroundColor: '#121212' }}>
-                <span className="font-space" style={{ ...eyebrowStyle, fontSize: '10px', color: 'rgba(197,160,89,0.75)' }}>{r.kind === 'software' ? 'Software' : 'Get help'}</span>
+                <span className="font-space" style={{ ...eyebrowStyle, fontSize: '10px', color: 'rgba(197,160,89,0.75)' }}>{{ software: 'Software', problem: 'Get help', hire: 'Hire us' }[r.kind]}</span>
                 <span className="font-space" style={{ display: 'block', fontSize: '17px', fontWeight: 700, color: '#EAEAEA', marginTop: '10px', lineHeight: 1.35 }}>{r.h1}</span>
               </Link>
             ))}

@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { DEFAULT_OG_IMAGE, WHATSAPP_CTA_NOTE } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
-import { PROBLEM_PAGES, SOFTWARE_PAGES, type BuyerPage } from '@/features/buyer/content';
+import { HIRE_PAGES, PROBLEM_PAGES, SOFTWARE_PAGES, type BuyerPage } from '@/features/buyer/content';
 
 const TITLE = 'Project, Thesis and Data Analysis Help | Cee Writing';
 const DESCRIPTION = 'Stuck on Chapter 4, corrections, a high similarity score or your defence? Choose your situation or your software and see how we help and what it costs.';
@@ -32,7 +32,7 @@ function Card({ page }: { page: BuyerPage }) {
 }
 
 export default function HelpIndexPage() {
-  const all = [...PROBLEM_PAGES, ...SOFTWARE_PAGES];
+  const all = [...PROBLEM_PAGES, ...SOFTWARE_PAGES, ...HIRE_PAGES];
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -68,6 +68,7 @@ export default function HelpIndexPage() {
       {[
         { title: 'By situation', pages: PROBLEM_PAGES },
         { title: 'By software', pages: SOFTWARE_PAGES },
+        { title: 'Looking for someone to hire?', pages: HIRE_PAGES },
       ].map((group) => (
         <section key={group.title} style={{ padding: `clamp(30px, 5vw, 60px) ${PAD_X}` }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

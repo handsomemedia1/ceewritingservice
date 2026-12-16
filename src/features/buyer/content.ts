@@ -7,11 +7,15 @@
  * understanding stay theirs. Never promise to invent data or to "beat" a checker.
  */
 
+import { HIRE_PAGES } from './hire';
+
+export { HIRE_PAGES };
+
 export type Faq = { q: string; a: string };
 
 export type BuyerPage = {
   slug: string;
-  kind: 'software' | 'problem';
+  kind: 'software' | 'problem' | 'hire';
   /** Full path of the page. */
   path: string;
   /** Short name used in lists, breadcrumbs and the WhatsApp message. */
@@ -29,6 +33,8 @@ export type BuyerPage = {
   workHeading: string;
   deliverables: string[];
   sendUs: string[];
+  /** Where we work and how, for pages that answer "near me" searches. */
+  areas?: { name: string; how: string; detail: string }[];
   faqs: Faq[];
   /** Service whose live price is shown. Omit when the price depends on the job. */
   priceService?: string;
@@ -728,10 +734,10 @@ export const PROBLEM_PAGES: BuyerPage[] = [
   },
 ];
 
-export const ALL_BUYER_PAGES = [...PROBLEM_PAGES, ...SOFTWARE_PAGES];
+export const ALL_BUYER_PAGES = [...PROBLEM_PAGES, ...SOFTWARE_PAGES, ...HIRE_PAGES];
 
 export function findBuyerPage(slug: string, kind: BuyerPage['kind']): BuyerPage | undefined {
-  return (kind === 'software' ? SOFTWARE_PAGES : PROBLEM_PAGES).find((p) => p.slug === slug);
+  return ALL_BUYER_PAGES.find((p) => p.kind === kind && p.slug === slug);
 }
 
 export function buyerPageBySlug(slug: string): BuyerPage | undefined {

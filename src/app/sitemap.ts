@@ -40,6 +40,7 @@ const STATIC_PAGES: Array<[path: string, priority: number]> = [
   ['/research/mathematical-modelling', 0.7],
   ['/about', 0.7],
   ['/contact', 0.7],
+  ['/writing-services-ibadan', 0.9],
   ['/faq', 0.7],
   ['/resources', 0.6],
   ['/resources/statistical-tests-practice-dataset', 0.7],

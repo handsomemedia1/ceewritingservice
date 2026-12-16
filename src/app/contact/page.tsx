@@ -102,7 +102,8 @@ export default function ContactPage() {
         <h2 className="mt-16 font-space text-2xl font-bold text-text-primary">Meet us in Ibadan</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-text-muted">
           We are based in Ibadan, Oyo State. If you prefer to talk face to face or need to hand over printed questionnaires, we
-          can meet you by appointment. Message us first to agree a day, time and place.
+          can meet you by appointment. Message us first to agree a day, time and place. Read more about our{' '}
+          <Link href="/writing-services-ibadan" className="text-gold underline">writing services in Ibadan</Link>.
         </p>
         <ul className="mt-5 flex flex-wrap gap-3">
           {MEETING_AREAS.map((area) => (

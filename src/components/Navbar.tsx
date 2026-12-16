@@ -150,7 +150,7 @@ export default function Navbar() {
               margin: 0,
               padding: 0,
             }}
-            className="hidden lg:flex gap-4 xl:gap-7"
+            className="hidden lg:flex gap-4 xl:gap-5 2xl:gap-7"
           >
             {desktopLinks.map((link) => {
               if (link.href === '/services') {

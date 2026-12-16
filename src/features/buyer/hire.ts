@@ -1,0 +1,242 @@
+import type { BuyerPage } from './content';
+
+/**
+ * Pages for people searching for a person to hire ("hire a data analyst in Nigeria", "trusted
+ * project writer"). One page per job, covering every city. Do not add a copy for each city:
+ * near-identical city pages are treated as doorway pages by search engines.
+ */
+
+const AREAS: BuyerPage['areas'] = [
+  { name: 'Ibadan', how: 'In person by appointment, or online', detail: 'We are based here. We meet around the University of Ibadan, Gate, Bodija, Ojoo and Iwo Road. Useful when you have printed questionnaires to hand over.' },
+  { name: 'Lagos', how: 'Online', detail: 'Send your files on WhatsApp or by email. We explain the work to you on a call or with voice notes.' },
+  { name: 'Abuja', how: 'Online', detail: 'The same service, the same price and the same explanation. You do not need to travel.' },
+  { name: 'Port Harcourt', how: 'Online', detail: 'Share your data or draft from your phone. Scanned questionnaires also work when the pages are clear.' },
+];
+
+export const HIRE_PAGES: BuyerPage[] = [
+  {
+    slug: 'data-analyst-nigeria',
+    kind: 'hire',
+    path: '/hire/data-analyst-nigeria',
+    name: 'hiring a data analyst',
+    metaTitle: 'Hire a Data Analyst in Nigeria | SPSS, Stata, R, Python',
+    metaDescription:
+      'Hire a data analyst in Nigeria for research, business or NGO data. SPSS, Stata, R, Python and more, with every result explained. Lagos, Abuja, Ibadan, PH.',
+    eyebrow: 'Hire · Data analyst',
+    h1: 'Hire a data analyst in Nigeria',
+    lead: 'You have data and a question. We clean the data, run the right analysis and explain the answer in words you can use. For students, researchers, NGOs and businesses.',
+    intro: [
+      'Anybody can send you charts. A trusted data analyst asks what decision or question the data must answer, tells you when the data cannot answer it, and shows you how the result was reached.',
+      'That is how we work. You receive the cleaned data, the output and an explanation, so another person can check it. If your supervisor, your manager or a donor asks "how did you get this number?", you will have the answer.',
+    ],
+    signs: [
+      'You have an Excel sheet full of responses and no idea where to start',
+      'You need an advanced method such as SEM, panel data, time series or machine learning',
+      'Somebody analysed your data before and could not explain it',
+      'You have a report to submit and the numbers must be right',
+    ],
+    workHeading: 'What our data analysts do',
+    work: [
+      { title: 'Data cleaning', desc: 'Duplicates, missing values, wrong codes and messy spreadsheets, with a record of every change.' },
+      { title: 'Survey analysis', desc: 'Frequencies, reliability, group comparisons, correlation and regression in SPSS, R or Python.' },
+      { title: 'Advanced statistics', desc: 'SEM in SmartPLS or AMOS, panel data in Stata, time series in EViews, mixed models in R.' },
+      { title: 'Qualitative analysis', desc: 'Interviews, focus groups and open-ended answers, coded in NVivo.' },
+      { title: 'Business and NGO reports', desc: 'Customer surveys, monitoring data and sales records turned into a clear report with charts.' },
+      { title: 'Explanation', desc: 'A call or voice notes that take you through the results until you can present them yourself.' },
+    ],
+    deliverables: [
+      'The cleaned data file and a list of what was changed',
+      'The full output, and the script or syntax where the software allows it',
+      'Tables and charts ready for your chapter or report',
+      'A plain-language explanation of every main result',
+    ],
+    sendUs: [
+      'Your data file, or a few rows of it with names removed',
+      'The questions the data must answer',
+      'Any format you must follow',
+      'Your deadline',
+    ],
+    areas: AREAS,
+    faqs: [
+      { q: 'Where can I get a trusted data analyst?', a: 'Look for someone who asks about your question before quoting, shows you the files as well as the final tables, explains the results and has reviews from real clients. You can use those same checks on us, starting with our Google profile and our testimonials page.' },
+      { q: 'Can I find a data analyst near me?', a: 'If you are in Ibadan, we can meet you by appointment. In Lagos, Abuja, Port Harcourt and other places we work online, which is enough for most data work, because the data is already a file.' },
+      { q: 'Do you handle advanced data analysis?', a: 'Yes. We work with structural equation models, panel and time series econometrics, multilevel models and machine learning, as well as simple survey analysis. We will also tell you when a simple method answers your question better.' },
+      { q: 'How much does it cost to hire a data analyst?', a: 'It depends on the size and condition of the data, the number of questions and the method. Our starting price is on this page and on the prices page. We confirm the exact figure before any work starts.' },
+      { q: 'Is my data safe with you?', a: 'We use your files only for your work. Remove names and phone numbers before you send them where you can. You can read our privacy policy, and you can ask us to delete your files when the work is finished.' },
+    ],
+    priceService: 'data-analysis',
+    testimonials: ['Data Analysis'],
+    related: ['phd-research-support', 'chapter-4-data-analysis', 'spss', 'python'],
+    services: [{ slug: 'data-analysis', label: 'Data Analysis service' }],
+  },
+  {
+    slug: 'project-research-support-nigeria',
+    kind: 'hire',
+    path: '/hire/project-research-support-nigeria',
+    name: 'project research support',
+    metaTitle: 'Trusted Project Writer or Research Support in Nigeria?',
+    metaDescription:
+      'Looking for a trusted project writer in Nigeria? Get honest research support: topic, chapter reviews, data analysis, corrections and defence practice.',
+    eyebrow: 'Hire · Project support',
+    h1: 'Looking for a trusted project writer? Read this first',
+    lead: 'You are tired, the deadline is close and you want somebody to help. We can help. But we help you finish your own project well. We do not sell you one to submit as yours.',
+    intro: [
+      'Many people who promise to write your whole project send the same copied work to several students. You find out when the similarity report comes back, or when the panel asks you a simple question about your own Chapter Three.',
+      'The help that lasts is different. You bring your topic, your data and your draft. We guide the structure, review each chapter, run the analysis with you, fix the language and prepare you for the questions. The project stays yours, and you can defend it.',
+    ],
+    signs: [
+      'You do not know how to start, or you stopped at Chapter Two',
+      'Your supervisor keeps returning your work and you do not understand the comments',
+      'You paid somebody before and received copied work',
+      'Your defence is coming and you cannot explain parts of your project',
+    ],
+    workHeading: 'How our academic researchers support you',
+    work: [
+      { title: 'Topic and proposal', desc: 'Checking that the topic is clear, that the data exists and that your objectives agree.' },
+      { title: 'Chapter reviews', desc: 'Detailed comments on your draft, with the reason behind each one, so you can improve it.' },
+      { title: 'Literature guidance', desc: 'How to search, what to read, and how to arrange the conceptual, theoretical and empirical review.' },
+      { title: 'Data analysis', desc: 'The right test for each objective, proper tables and a clear explanation of the results.' },
+      { title: 'Editing and referencing', desc: 'Grammar, flow, formatting and references that match the citations.' },
+      { title: 'Corrections and defence', desc: 'What each supervisor comment means, and a practice defence before the real one.' },
+    ],
+    deliverables: [
+      'Your draft back with clear comments and tracked changes',
+      'Analysis files and an explanation, if your project has data',
+      'A list of corrections and what was done about each one',
+      'Likely defence questions from your own project',
+    ],
+    sendUs: [
+      'Your topic and department',
+      'Anything you have written, even if it is rough',
+      'Your department’s project guideline',
+      'Your supervisor’s comments and your deadline',
+    ],
+    areas: AREAS,
+    faqs: [
+      { q: 'Where can I get a trusted project writer?', a: 'Be careful with anyone who offers to write everything for you to submit. Look for support that reviews your own work, explains every change, agrees the scope and price in writing and has real reviews. That protects your money and your degree.' },
+      { q: 'Will you write my project for me?', a: 'No. Submitting work somebody else wrote can be treated as misconduct, and you are the one who will face the panel. We review, edit, analyse data, explain and coach, so that the work you submit is yours.' },
+      { q: 'Who is the best academic project researcher?', a: 'Nobody can prove that they are the best, so ask for proof of quality instead. Ask for an explanation of one of your own results or comments. The person who makes it clear to you is the one who can help you.' },
+      { q: 'Do you support students outside Ibadan?', a: 'Yes. We support students in Lagos, Abuja, Port Harcourt and other cities online, through WhatsApp, calls and email. In Ibadan we can also meet you by appointment.' },
+      { q: 'I have only two weeks left. Can you still help?', a: 'Send us what you have and the deadline. We will tell you honestly what can be done well in that time. It may be one or two chapters and the analysis, not everything.' },
+    ],
+    priceService: 'bsc-project-writing-undergraduate',
+    testimonials: ['Thesis or Dissertation', 'Data Analysis'],
+    related: ['chapter-4-data-analysis', 'supervisor-corrections', 'project-defence-preparation', 'data-analyst-nigeria'],
+    services: [{ slug: 'bsc-project-writing-undergraduate', label: 'Undergraduate project support' }, { slug: 'msc-project-dissertation-writing-postgraduate', label: 'MSc dissertation support' }],
+  },
+  {
+    slug: 'phd-research-support',
+    kind: 'hire',
+    path: '/hire/phd-research-support',
+    name: 'PhD research support',
+    metaTitle: 'PhD Research Support: Experts for Thesis and Analysis',
+    metaDescription:
+      'Find a trusted PhD researcher to support your thesis: design, SEM, econometrics, chapter reviews, corrections and viva preparation. Nigeria and abroad.',
+    eyebrow: 'Hire · PhD support',
+    h1: 'Trusted PhD research support, from design to viva',
+    lead: 'You are doing the hardest degree there is, often with a job and a family. We work beside you on the parts that stop you: the method, the analysis, the corrections and the viva.',
+    intro: [
+      'At PhD level, the problem is rarely grammar. It is a design that does not answer the question, a model nobody can explain, or a supervisor who has travelled and left you with one line of feedback.',
+      'We support the thinking, not only the typing. We question your design the way an examiner will, run or check your analysis, read your chapters for the argument and help you answer corrections point by point. You stay the author, and the contribution stays yours.',
+    ],
+    signs: [
+      'You have been on the same chapter for months',
+      'Your examiner or supervisor says the method does not fit the question',
+      'You need SEM, panel data, time series or qualitative analysis you can defend',
+      'Your viva is booked, or you were given major corrections',
+    ],
+    workHeading: 'Where an expert makes the difference',
+    work: [
+      { title: 'Research design', desc: 'Matching your questions, theory, sample and method before you collect data you cannot use.' },
+      { title: 'Advanced analysis', desc: 'SmartPLS, AMOS, Stata, EViews, R, Python, SPSS and NVivo, with assumptions checked and reported.' },
+      { title: 'Chapter reviews', desc: 'Comments on argument, structure and evidence, not only on commas.' },
+      { title: 'Corrections', desc: 'A correction table that answers every comment and shows where each change was made.' },
+      { title: 'Viva preparation', desc: 'Likely questions from your own thesis and a mock viva.' },
+      { title: 'From thesis to paper', desc: 'Help with turning a chapter into a journal article and choosing where to send it.' },
+    ],
+    deliverables: [
+      'A written review of the chapter or the design',
+      'Analysis files, output and a plain explanation',
+      'A completed correction table, where there are corrections',
+      'A question bank from your own thesis before your viva',
+    ],
+    sendUs: [
+      'Your title, research questions and current stage',
+      'The chapter, data or comments you want help with',
+      'Your university’s guideline on third-party support',
+      'Your next deadline',
+    ],
+    areas: [
+      ...AREAS!,
+      { name: 'Outside Nigeria', how: 'Online', detail: 'We support researchers in the UK, the US, Canada, the Gulf and other places. We agree meeting times across time zones.' },
+    ],
+    faqs: [
+      { q: 'Where can I get a trusted PhD researcher to help me?', a: 'Ask three things: which methods they have worked with, how they will show you the analysis, and how they protect your unpublished work. Then give them one small task, such as reviewing your research questions, before you agree to more.' },
+      { q: 'Do you write PhD theses?', a: 'No. A PhD is awarded for your own original work, and you must defend it. We support the design, the analysis, the editing, the corrections and the viva. Many universities ask you to declare such help, so check your rules first.' },
+      { q: 'Can you work with my supervisor’s comments?', a: 'Yes. Send the comments and the chapter. We explain what each one is asking, suggest how to fix it and help you build a response that your supervisor can check quickly.' },
+      { q: 'Will my research stay confidential?', a: 'Yes. We use your files only for your work and do not share your data, ideas or drafts with other clients. Tell us if your ethics approval limits who may see the data, so that we can agree how to handle it.' },
+    ],
+    priceService: 'phd-thesis-writing-doctoral',
+    testimonials: ['Thesis or Dissertation', 'Data Analysis'],
+    related: ['data-analyst-nigeria', 'supervisor-corrections', 'project-defence-preparation', 'smartpls'],
+    services: [{ slug: 'phd-thesis-writing-doctoral', label: 'PhD thesis support' }, { slug: 'data-analysis', label: 'Data Analysis service' }],
+  },
+  {
+    slug: 'professional-writers-nigeria',
+    kind: 'hire',
+    path: '/hire/professional-writers-nigeria',
+    name: 'hiring a professional writer',
+    metaTitle: 'Professional Writers for Hire in Nigeria | Cee Writing',
+    metaDescription:
+      'Professional writers for hire in Nigeria for CVs, cover letters, LinkedIn profiles, statements of purpose and editing. Clear price, free consultation.',
+    eyebrow: 'Hire · Professional writers',
+    h1: 'Professional writers for hire in Nigeria',
+    lead: 'One page can decide whether you get the interview, the admission or the client. We ask about your real story, then help you say it clearly.',
+    intro: [
+      'Good writing is not big grammar. It is knowing what the reader needs to see first. A recruiter wants to know what you did and what changed because of it. An admissions officer wants to know who you are and why this course.',
+      'So we start with questions, not with a template. Everything we write about you must be true, because you are the one who will sit in the interview.',
+    ],
+    signs: [
+      'You have the experience, but your CV does not show it',
+      'You apply and nobody replies',
+      'Your statement of purpose could belong to anybody',
+      'Your document is written, but you know it needs a professional eye',
+    ],
+    workHeading: 'What you can hire a writer for',
+    work: [
+      { title: 'CVs and résumés', desc: 'For jobs in Nigeria and abroad, arranged around what the role asks for.' },
+      { title: 'Cover letters', desc: 'A letter that answers the advert instead of repeating your CV.' },
+      { title: 'LinkedIn profiles', desc: 'A headline and summary that help recruiters understand you quickly.' },
+      { title: 'Statements of purpose', desc: 'Your own story, better structured. You supply the facts, and we help you shape them.' },
+      { title: 'Scholarship essays', desc: 'Feedback and coaching on your own draft, within the rules of the scholarship.' },
+      { title: 'Editing and proofreading', desc: 'Grammar, flow and clarity for reports, articles and academic work.' },
+    ],
+    deliverables: [
+      'Your document in an editable file, and a PDF where you need one',
+      'The reason for the main changes, so you can update it later',
+      'Corrections as agreed before the work starts',
+    ],
+    sendUs: [
+      'Your current document, or your details in a voice note',
+      'The job advert, course or scholarship page',
+      'Your deadline and any word limit',
+    ],
+    areas: AREAS,
+    faqs: [
+      { q: 'Where can I find professional writers near me?', a: 'If you are in Ibadan, we can meet by appointment. In Lagos, Abuja, Port Harcourt and other cities, we interview you by call, chat or voice note and send the document online. For most writing work, distance does not affect the quality.' },
+      { q: 'Will my CV or statement be written by AI?', a: 'Your document is built from your own answers and checked by a person. A general AI draft often sounds like everybody else, and some scholarships do not allow AI-written answers. If a programme has such a rule, we coach you and you write.' },
+      { q: 'Can you add experience I do not have?', a: 'No. We help you find and explain the experience you do have, including volunteer work, NYSC and personal projects. A false line on a CV can cost you the job later.' },
+      { q: 'How long does a CV or letter take?', a: 'It depends on how quickly you can answer our questions and on the writer’s schedule. Tell us your deadline first, and we will confirm whether we can meet it before you pay.' },
+    ],
+    priceNote: 'Price depends on the document. See the prices page',
+    testimonials: ['CV Writing', 'Statement of Purpose'],
+    related: ['project-research-support-nigeria', 'phd-research-support', 'data-analyst-nigeria'],
+    services: [
+      { slug: 'cv-resume-writing', label: 'CV writing' },
+      { slug: 'cover-letter-writing', label: 'Cover letters' },
+      { slug: 'linkedin-optimization', label: 'LinkedIn optimisation' },
+      { slug: 'statement-of-purpose', label: 'Statement of purpose' },
+      { slug: 'scholarship-essay', label: 'Scholarship essays' },
+    ],
+  },
+];

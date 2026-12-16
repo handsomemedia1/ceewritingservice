@@ -16,6 +16,10 @@ const SERVICES = [
   { name: 'Defence Preparation', href: '/help/project-defence-preparation' },
   { name: 'Statement of Purpose', href: '/services/statement-of-purpose' },
   { name: 'CV Writing', href: '/services/cv-resume-writing' },
+  { name: 'Hire a Data Analyst', href: '/hire/data-analyst-nigeria' },
+  { name: 'PhD Research Support', href: '/hire/phd-research-support' },
+  { name: 'Professional Writers for Hire', href: '/hire/professional-writers-nigeria' },
+  { name: 'Writing Services in Ibadan', href: '/writing-services-ibadan' },
   { name: 'All Services', href: '/services' },
   { name: 'Prices', href: '/pricing' },
 ];
