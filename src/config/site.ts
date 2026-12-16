@@ -4,6 +4,11 @@ export const SITE_EMAIL = 'ceewritingservices@gmail.com';
 export const SITE_PHONE = '+2349056752549';
 export const WHATSAPP_URL = 'https://wa.me/2349056752549';
 export const TELEGRAM_CHANNEL_URL = 'https://t.me/ceewritingservice';
+/** The business's Google profile: the share link people open, and the permanent ID search engines use. */
+export const GOOGLE_PROFILE_URL = 'https://share.google/ZLmQmhB3IZdn6lOEv';
+export const GOOGLE_PROFILE_ENTITY_URL = 'https://www.google.com/search?kgmid=/g/11nb6xtvdx';
+/** Where we meet clients in person, by appointment. All in Ibadan. */
+export const MEETING_AREAS = ['University of Ibadan', 'Gate', 'Bodija', 'Ojoo', 'Iwo Road'];
 export const DEFAULT_OG_IMAGE = '/images/og-default.png';
 
 /** Public pages are cached and refreshed on this interval (seconds). */

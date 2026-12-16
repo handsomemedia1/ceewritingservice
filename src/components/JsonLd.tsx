@@ -1,3 +1,5 @@
+import { GOOGLE_PROFILE_ENTITY_URL, GOOGLE_PROFILE_URL } from '@/config/site';
+
 /**
  * Global JSON-LD structured data — single authoritative organization entity.
  *
@@ -28,9 +30,13 @@ export default function JsonLd() {
     'email': 'ceewritingservices@gmail.com',
     'address': {
       '@type': 'PostalAddress',
+      'addressLocality': 'Ibadan',
+      'addressRegion': 'Oyo State',
       'addressCountry': 'NG',
     },
+    'hasMap': GOOGLE_PROFILE_URL,
     'areaServed': [
+      'Ibadan',
       'United States',
       'United Kingdom',
       'Canada',
@@ -39,6 +45,7 @@ export default function JsonLd() {
       'Nigeria',
     ],
     'sameAs': [
+      GOOGLE_PROFILE_ENTITY_URL,
       'https://www.linkedin.com/company/cee-writing-service/',
       'https://t.me/ceewritingservice',
     ],

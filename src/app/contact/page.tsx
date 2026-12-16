@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { SITE_EMAIL, TELEGRAM_CHANNEL_URL, WHATSAPP_URL } from '@/config/site';
+import { GOOGLE_PROFILE_URL, MEETING_AREAS, SITE_EMAIL, TELEGRAM_CHANNEL_URL, WHATSAPP_URL } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
 
 export const metadata: Metadata = {
@@ -98,6 +98,20 @@ export default function ContactPage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+
+        <h2 className="mt-16 font-space text-2xl font-bold text-text-primary">Meet us in Ibadan</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed text-text-muted">
+          We are based in Ibadan, Oyo State. If you prefer to talk face to face or need to hand over printed questionnaires, we
+          can meet you by appointment. Message us first to agree a day, time and place.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {MEETING_AREAS.map((area) => (
+            <li key={area} className="rounded-full border border-gold/25 px-4 py-2 text-sm text-text-primary">{area}</li>
+          ))}
+        </ul>
+        <p className="mt-5 text-text-muted">
+          <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-gold underline">See Cee Writing Service on Google</a>
+        </p>
 
         <h2 className="mt-16 font-space text-2xl font-bold text-text-primary">What we can help with</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

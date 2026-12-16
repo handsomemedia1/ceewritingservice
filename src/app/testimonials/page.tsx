@@ -1,5 +1,5 @@
 import React from 'react';
-import { DEFAULT_OG_IMAGE } from '@/config/site';
+import { DEFAULT_OG_IMAGE, GOOGLE_PROFILE_URL } from '@/config/site';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -118,6 +118,13 @@ export default async function TestimonialsPage() {
 
       {/* Screenshot gallery + text testimonials */}
       <TestimonialsClient />
+
+      <p className="font-inter" style={{ textAlign: 'center', padding: '0 24px 72px', fontSize: '16px', lineHeight: 1.7, color: '#AAAAAA' }}>
+        Want to see reviews we do not control?{' '}
+        <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#C5A059', textDecoration: 'underline' }}>
+          Read our reviews on Google
+        </a>
+      </p>
 
       {/* Submit testimonial section */}
       <section

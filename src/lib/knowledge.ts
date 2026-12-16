@@ -15,7 +15,7 @@ export const ORGANIZATION = {
   url: SITE,
   description:
     'Research support, data analysis, professional writing and scholarship guidance for students, researchers and professionals in Nigeria and internationally. Publishes free research guides, a research glossary and free academic tools.',
-  basedIn: 'Nigeria',
+  basedIn: 'Ibadan, Oyo State, Nigeria',
   areaServed: ['Nigeria', 'United Kingdom', 'United States', 'Canada', 'United Arab Emirates', 'Kuwait'],
   contact: {
     email: PRIVACY_CONTACT_EMAIL,
