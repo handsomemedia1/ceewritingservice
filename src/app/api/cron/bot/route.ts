@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 import crypto from 'crypto';
 import { createAdminClient } from '@/utils/supabase/admin';
+import { publishDuePosts } from '@/lib/serverPublishPosts';
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -30,6 +31,21 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Service unavailable' }, { status: 503 });
   }
 
+  let origin: string | null = null;
+  try {
+    origin = new URL(request.url).origin;
+  } catch {
+    origin = null;
+  }
+
+  let blogRollout: Awaited<ReturnType<typeof publishDuePosts>> | { error: string };
+  try {
+    blogRollout = await publishDuePosts(supabase, origin);
+  } catch (err) {
+    console.error('Blog rollout error:', err);
+    blogRollout = { error: err instanceof Error ? err.message : 'unknown error' };
+  }
+
   try {
     // 2. Fetch Writing Jobs from Remotive API (Free, JSON)
     console.log("Fetching writing jobs from Remotive...");
@@ -38,7 +54,7 @@ export async function GET(request: Request) {
     const jobs = data.jobs || [];
 
     if (jobs.length === 0) {
-      return NextResponse.json({ message: 'No jobs found from API.' });
+      return NextResponse.json({ message: 'No jobs found from API.', blogRollout });
     }
 
     // 3. Find the first UNPOSTED job by checking the database
@@ -62,7 +78,7 @@ export async function GET(request: Request) {
     }
 
     if (!selectedJob) {
-      return NextResponse.json({ message: 'No new jobs to post at this time. All recent jobs are already processed.' });
+      return NextResponse.json({ message: 'No new jobs to post at this time. All recent jobs are already processed.', blogRollout });
     }
 
     console.log(`Selected new job: ${selectedJob.title} at ${selectedJob.company_name}`);
@@ -137,11 +153,12 @@ export async function GET(request: Request) {
     return NextResponse.json({ 
       success: true, 
       message: 'Successfully posted new job to Telegram!',
-      job: selectedJob.title
+      job: selectedJob.title,
+      blogRollout,
     });
 
   } catch (error) {
     console.error('Bot Error:', error);
-    return NextResponse.json({ error: 'Failed to execute bot cron' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to execute bot cron', blogRollout }, { status: 500 });
   }
 }
