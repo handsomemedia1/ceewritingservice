@@ -16,6 +16,7 @@ import Providers from '@/components/Providers';
 import TelegramBanner from '@/components/TelegramBanner';
 import FloatingActions from '@/components/FloatingActions';
 import SmoothScroller from '@/components/SmoothScroller';
+import FestiveGate from '@/features/festive/FestiveGate';
 import ConsentManager from '@/components/ConsentManager';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -65,6 +66,7 @@ export default function RootLayout({
             {children}
             <TelegramBanner />
             <FloatingActions />
+            <FestiveGate />
           </Providers>
         </SmoothScroller>
         
