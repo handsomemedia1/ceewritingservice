@@ -9,6 +9,8 @@ export type PublishPostItem = {
   tags: string[];
   featured_image: string;
   content: string;
+  /** Set for urgent batches: due on this day instead of joining the daily rollout. */
+  publish_on?: string;
 };
 
 export type ScheduledPost = PublishPostItem & {
@@ -59,8 +61,14 @@ function daysBetweenYmd(startYmd: string, endYmd: string): number {
 /**
  * Spreads posts from REWRITTEN_ON (2026-12-16) through ROLLOUT_END_DATE (2027-01-11):
  * 4 posts on Day 0 (inside the 3-5 launch window), then evenly across the remaining days.
+ * Posts with publish_on (urgent batches) skip the rollout, are due on that day and are listed first.
  */
-export function buildRolloutSchedule(posts: PublishPostItem[]): ScheduledPost[] {
+export function buildRolloutSchedule(all: PublishPostItem[]): ScheduledPost[] {
+  const urgent = all.filter((p) => p.publish_on).map((p) => ({ ...p, scheduledDate: p.publish_on as string }));
+  return [...urgent, ...spreadOverRollout(all.filter((p) => !p.publish_on))];
+}
+
+function spreadOverRollout(posts: PublishPostItem[]): ScheduledPost[] {
   const totalDays = Math.max(1, daysBetweenYmd(REWRITTEN_ON, ROLLOUT_END_DATE) + 1);
   if (posts.length === 0) return [];
 
