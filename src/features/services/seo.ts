@@ -36,6 +36,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     title: 'Data Analysis Help for Research in Nigeria | Cee Writing',
     description: 'Data analysis for projects, theses and papers in SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS and EViews. We run it, report it and explain every result.',
     h1: 'Data Analysis Help for Projects, Theses and Papers',
+    intro: 'We run the analysis, check it and explain every result, so you can write about it and defend it.',
   },
   'statement-of-purpose': {
     title: 'Statement of Purpose Help in Nigeria From {from}',
@@ -46,10 +47,14 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'scholarship-essay': {
     title: 'Scholarship Essay Review and Coaching | Cee Writing',
     description: 'Honest feedback and coaching on your own scholarship essays for Chevening, Commonwealth, DAAD and more: structure, evidence and clarity. See our prices.',
+    h1: 'Scholarship Essay Review and Coaching',
+    intro: 'Your story, your words. We question it, strengthen the evidence and help you answer what the panel is asking.',
   },
   'personal-statement': {
     title: 'Personal Statement Help for Admission | Cee Writing',
     description: 'Personal statement support for university admission. We help you choose the right stories, structure them well and edit for clarity. See what is included.',
+    h1: 'Personal Statement Help for University Admission',
+    intro: 'We help you choose the right moments, put them in order and connect them to the course you want.',
   },
   'cv-resume-writing': {
     title: 'CV Writing Services in Nigeria From {from} | Cee Writing',
@@ -60,15 +65,20 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'cover-letter-writing': {
     title: 'Cover Letter Writing Service in Nigeria From {from}',
     description: 'Cover letters that answer the job advert and sound like you. From {from}, with 7 days of revisions. Send us the advert and your CV to begin.',
+    h1: 'Cover Letter Writing Service in Nigeria',
+    intro: 'One page that answers the advert and shows why you are worth calling.',
   },
   'linkedin-optimization': {
     title: 'LinkedIn Profile Optimisation in Nigeria | Cee Writing',
     description: 'Get found by recruiters. We rewrite your LinkedIn headline, About section, experience and skills so employers see what you can do. See what is included.',
+    h1: 'LinkedIn Profile Optimisation in Nigeria',
+    intro: 'A profile with the right words, so recruiters and clients can find you and understand what you do.',
   },
   'plagiarism-ai-detection': {
     title: 'Plagiarism Checker in Nigeria: Report From {from}',
     description: 'Check your project or paper before you submit. Get a similarity report, a plain explanation of the matches and advice on fixing them properly. See prices.',
     h1: 'Plagiarism and AI Check With a Report',
+    intro: 'Get the report, understand it and know what to fix before you submit.',
   },
   'business-proposal': {
     title: 'Business Proposal Writing in Nigeria From {from}',
@@ -85,14 +95,20 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'company-profile': {
     title: 'Company Profile Writing in Nigeria From {from}',
     description: 'A company profile that tells clients and partners what you do, who you have done it for and why it matters. From {from}. Message us to see how it works.',
+    h1: 'Company Profile Writing in Nigeria',
+    intro: 'Tell clients, banks and partners what you do, who you do it for and why they can rely on you.',
   },
   'grant-proposal': {
     title: 'Grant Proposal Writing in Nigeria From {from}',
     description: 'Grant proposal help for NGOs, startups and researchers, matched to the call you are answering. From {from}. Send us the call and your deadline to begin.',
+    h1: 'Grant Proposal Writing in Nigeria',
+    intro: 'We match your project to the call, then make the problem, the activities, the budget and the results agree.',
   },
   'paraphrasing-rewriting': {
     title: 'Paraphrasing and Rewriting Service: {from} per 1,000 Words',
     description: 'We rewrite unclear or closely copied passages in plain words, with the source still cited. {from} per 1,000 words. Send us a page to begin.',
+    h1: 'Paraphrasing and Rewriting Service',
+    intro: 'Close or unclear passages written again in plain words, with the meaning and the citation kept.',
   },
   'ai-content-humanizing': {
     title: 'AI Content Editing by a Human: {from} per 1,000 Words',
@@ -103,22 +119,32 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'recommendation-letter-writing': {
     title: 'Recommendation Letter Drafts for Referees From {from}',
     description: 'A recommendation letter draft your referee can check, change and approve before signing. From {from}. Send us the instructions and your achievements.',
+    h1: 'Recommendation Letter Drafts for Your Referee',
+    intro: 'A draft built from facts your referee can confirm, for them to change, approve and submit.',
   },
   'appeal-letter': {
     title: 'Appeal Letter Writing in Nigeria From {from}',
     description: 'Appeal letters for academic decisions, visa refusals and workplace disputes, with your facts and evidence in order. From {from}. Tell us what happened.',
+    h1: 'Appeal Letter Writing in Nigeria',
+    intro: 'Say what happened, show the proof and ask for one clear thing.',
   },
   'formal-letter': {
     title: 'Formal Letter Writing in Nigeria From {from}',
     description: 'Resignation, introduction, request and other official letters in the right format and tone. From {from}. Tell us who will read the letter to begin.',
+    h1: 'Formal Letter Writing in Nigeria',
+    intro: 'Resignation, request, introduction or notice: the right words, in the right tone, for the person who will read them.',
   },
   'professional-email': {
     title: 'Professional Email Writing Help From {from} | Cee Writing',
     description: 'Clear emails for job applications, follow-ups, complaints and clients. From {from}. Tell us who you are writing to and what you want them to do.',
+    h1: 'Professional Email Writing Help',
+    intro: 'Emails that a busy person can understand and answer quickly.',
   },
   'speech-writing': {
     title: 'Speech Writing Service in Nigeria From {from}',
     description: 'Speeches for weddings, graduations, conferences and companies, written to be spoken in your own voice. From {from}. Tell us the event and the time you have.',
+    h1: 'Speech Writing Service in Nigeria',
+    intro: 'Words that fit your voice, your audience and your minutes.',
   },
 };
 
