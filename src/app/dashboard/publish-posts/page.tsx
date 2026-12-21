@@ -55,6 +55,14 @@ export default function PublishPosts() {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- state changes only after the database answers
   useEffect(() => { void loadLive(); }, [loadLive]);
 
+  // A link such as ?select=slug-one,slug-two opens the page with those posts ticked. Nothing is published until the button is clicked.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('select')?.split(',') ?? [];
+    const known = wanted.filter((slug) => posts.some((p) => p.slug === slug));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable in the browser
+    if (known.length) setChosen(new Set(known));
+  }, []);
+
   const run = async (selected: Post[]) => {
     setBusy(true);
     const log: string[] = [];
@@ -143,6 +151,18 @@ export default function PublishPosts() {
 
   const selectDue = () => setChosen(new Set(duePosts.map((p) => p.slug)));
 
+  const publishButton = (
+    <button type="button" onClick={() => run(posts.filter((p) => chosen.has(p.slug)))} disabled={busy || chosen.size === 0}
+      style={{ padding: '14px 24px', backgroundColor: '#C5A059', color: '#0A0A0A', border: 'none', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px', opacity: busy || chosen.size === 0 ? 0.6 : 1 }}>
+      {busy ? 'Working...' : `Publish ${chosen.size || ''} selected`}
+    </button>
+  );
+  const messages = (
+    <div aria-live="polite" style={{ margin: '24px 0', color: '#C5A059', lineHeight: 1.8, overflowWrap: 'anywhere' }}>
+      {lines.map((line, i) => <p key={i}>{line}</p>)}
+    </div>
+  );
+
   const batches = [...new Set(posts.map((p) => p.batch))];
 
   return (
@@ -173,6 +193,16 @@ export default function PublishPosts() {
             </button>
           )}
         </div>
+        {chosen.size > 0 && (
+          <div style={{ border: '1px solid #C5A059', padding: '16px', marginBottom: '24px' }}>
+            <p style={{ marginBottom: '10px', fontWeight: 700 }}>Ready to publish ({chosen.size})</p>
+            <ul style={{ margin: '0 0 16px', paddingLeft: '20px', listStyle: 'disc', lineHeight: 1.7 }}>
+              {posts.filter((p) => chosen.has(p.slug)).map((p) => <li key={p.slug}>{p.title}</li>)}
+            </ul>
+            {publishButton}
+          </div>
+        )}
+        {messages}
         {batches.map((batch) => (
           <fieldset key={batch} disabled={busy} style={{ border: '1px solid #2A2A2A', padding: '12px 16px', marginBottom: '20px', minWidth: 0 }}>
             <legend style={{ padding: '0 8px', color: '#C5A059', fontWeight: 700 }}>
@@ -196,13 +226,7 @@ export default function PublishPosts() {
             })}
           </fieldset>
         ))}
-        <button onClick={() => run(posts.filter((p) => chosen.has(p.slug)))} disabled={busy || chosen.size === 0}
-          style={{ padding: '14px 24px', backgroundColor: '#C5A059', color: '#0A0A0A', border: 'none', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px', opacity: busy || chosen.size === 0 ? 0.6 : 1 }}>
-          {busy ? 'Working...' : `Publish ${chosen.size || ''} selected`}
-        </button>
-        <div aria-live="polite" style={{ marginTop: '24px', color: '#C5A059', lineHeight: 1.8, overflowWrap: 'anywhere' }}>
-          {lines.map((line, i) => <p key={i}>{line}</p>)}
-        </div>
+        {publishButton}
       </div>
     </div>
   );
