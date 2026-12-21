@@ -13,6 +13,7 @@ import { createClient } from '@/utils/supabase/public';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { getServicePrice, priceOffer } from '@/lib/servicePricing';
 import TopServices from '@/features/services/components/TopServices';
+import { withSiteServices } from '@/features/services/catalog';
 import { sortServicesByValue } from '@/features/services/priority';
 
 export const revalidate = 1800;
@@ -59,7 +60,7 @@ export default async function ServicesPage() {
 
   const categories = catRes.data || [];
   // Highest-value services first, everywhere on this page (spotlight, list and structured data).
-  const services = sortServicesByValue(srvRes.data || []);
+  const services = sortServicesByValue(withSiteServices(srvRes.data || []));
   const packages = pkgRes.data || [];
 
   // Every service with its price, so search engines and AI assistants can quote it.

@@ -24,25 +24,30 @@ import ServiceFAQs from '@/features/services/components/ServiceFAQs';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
 import { SERVICE_PAGE_TESTIMONIALS } from '@/features/testimonials/config';
 import ServiceHelpLinks from '@/features/buyer/ServiceHelpLinks';
-import { SERVICE_SEO } from '@/features/services/seo';
+import { SERVICE_SEO, fillPrice } from '@/features/services/seo';
+import { SERVICE_CONTENT } from '@/features/services/content';
+import { codeService, correctService, type ServiceRow } from '@/features/services/catalog';
+import { ClientQuoteCard, ServiceOverview, ServiceStart } from '@/features/services/components/ServiceSpecifics';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const supabase = await createClient();
-  const { data: service } = await supabase
+  const { data } = await supabase
     .from('services')
     .select('*')
     .eq('slug', slug)
-    .single();
+    .maybeSingle();
+  const service: ServiceRow | null = data ? correctService(data as ServiceRow) : codeService(slug);
 
   if (!service) return { title: 'Service Not Found | Cee Writing', robots: { index: false } };
 
   const seo = SERVICE_SEO[slug];
-  const title = seo?.title || service.meta_title || `${service.name} | Cee Writing`;
+  const livePrice = getServicePrice(service);
+  const title = (seo && fillPrice(seo.title, livePrice)) || service.meta_title || `${service.name} | Cee Writing`;
   const name = String(service.name).trim();
-  const base = String(seo?.description || service.meta_description || service.desc_text || '').trim();
+  const base = String((seo && fillPrice(seo.description, livePrice)) || service.meta_description || service.desc_text || '').trim();
   const sentence = base && !/[.!?]$/.test(base) ? `${base}.` : base;
   // Search results show about 155 characters; a one-line tagline wastes most of that space.
   const withName = `${sentence ? sentence + ' ' : ''}${name} by Cee Writing: what is included, our process and prices.`;
@@ -70,17 +75,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const ACADEMIC_DELIVERABLES = ['Comprehensive final document', 'Plagiarism report (Turnitin)', 'Quality assurance review', 'Confidentiality guarantee'];
+const GENERAL_DELIVERABLES = ['Your document in an editable file', 'A PDF copy where you need one', 'A check for grammar, clarity and layout', 'Revisions within 7 days of delivery'];
+const GENERAL_TRUST = [
+  { icon: 'lock', title: 'Private', desc: 'We use your details and documents only for your work.' },
+  { icon: 'eye', title: 'Written with a person', desc: 'We ask you questions, and a person writes and checks the document.' },
+  { icon: 'check', title: 'Only what is true', desc: 'We do not add facts, titles or results you cannot support.' },
+];
+
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
   const supabase = await createClient();
 
   // We select *, even if the DB hasn't been migrated yet, Supabase client will return what it can.
   // We handle potential missing JSON fields gracefully.
-  const { data: rawService } = await supabase
+  const { data: row } = await supabase
     .from('services')
     .select('*, categories(title)')
     .eq('slug', slug)
-    .single();
+    .maybeSingle();
+  const rawService: ServiceRow | null = row ? correctService(row as ServiceRow) : codeService(slug);
 
   if (!rawService) notFound();
 
@@ -90,28 +104,29 @@ export default async function ServiceDetailPage({ params }: Props) {
   const serviceName = String(rawService.name).trim();
   const pricingFaq = price ? [{ question: `How much does ${serviceName} cost?`, answer: priceAnswer(serviceName, price) }] : [];
 
+  // Text written for this service. Without it, fall back to short text that fits the type of service.
+  const content = SERVICE_CONTENT[slug];
+  const categoryTitle: string = rawService.categories?.title || 'Professional Service';
+  const isAcademic = /academic|AI services/i.test(categoryTitle);
+
   const service: ServiceDetail = {
     ...rawService,
-    category: (rawService.categories as any)?.title || 'Professional Service',
+    category: categoryTitle,
     price_label: price?.label,
-    target_audience: rawService.target_audience || ['Undergraduate Students', 'Master\'s Candidates', 'PhD Researchers', 'Professionals'],
-    deliverables: rawService.deliverables || [
-      'Comprehensive final document',
-      'Plagiarism report (Turnitin)',
-      'Quality assurance review',
-      'Confidentiality guarantee'
-    ],
-    process_steps: rawService.process_steps || [
+    target_audience: content?.audience || rawService.target_audience || (isAcademic ? ['Undergraduate Students', 'Master\'s Candidates', 'PhD Researchers', 'Professionals'] : []),
+    trust_indicators: content?.trust || rawService.trust_indicators || (isAcademic ? undefined : GENERAL_TRUST),
+    deliverables: content?.deliverables || rawService.deliverables || (isAcademic ? ACADEMIC_DELIVERABLES : GENERAL_DELIVERABLES),
+    process_steps: content?.process || rawService.process_steps || [
       { step: 1, title: 'Discovery & Consultation', desc: 'We discuss your requirements, timeline, and exact specifications.' },
       { step: 2, title: 'Expert Execution', desc: 'Our specialized team works on your project with rigorous attention to detail.' },
       { step: 3, title: 'Quality Assurance', desc: 'Multi-stage review including human checking and plagiarism scanning.' },
       { step: 4, title: 'Delivery & Review', desc: 'Final files delivered securely with an opportunity for feedback and revisions.' }
     ],
-    faqs: [...pricingFaq, ...(rawService.faqs || [
+    faqs: content ? [...(content.faqs.some((f) => /cost/i.test(f.question)) ? [] : pricingFaq), ...content.faqs] : [...pricingFaq, ...(rawService.faqs || ([
       { question: 'Is my document safe and confidential?', answer: 'Yes. We adhere to strict non-disclosure policies. Your data and documents are never shared with third parties.' },
-      { question: 'Do you use AI to write my paper?', answer: 'No. Our services are human-led. We may use AI tools for proofreading or formatting assistance, but the core writing and analysis is done by people.' },
+      { question: isAcademic ? 'Do you use AI to write my paper?' : 'Is the writing done by AI?', answer: 'No. Our services are human-led. We may use AI tools for proofreading or formatting assistance, but the core writing and analysis is done by people.' },
       { question: 'Can I request revisions?', answer: 'Yes, we offer complimentary revisions within 7 days of delivery to ensure the final output meets your initial requirements perfectly.' }
-    ])]
+    ]))]
   };
 
   // Generate JSON-LD — Service entity with stable @id referencing the org
@@ -119,7 +134,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `https://ceewriting.com/services/${slug}#service`,
-    name: service.name,
+    name: SERVICE_SEO[slug]?.h1 || service.name,
     description: service.desc_text,
     url: `https://ceewriting.com/services/${slug}`,
     provider: {
@@ -165,12 +180,20 @@ export default async function ServiceDetailPage({ params }: Props) {
       <Navbar />
 
       <ServiceDetailHero service={service} />
+      {content && <ServiceOverview content={content} />}
       <ServiceTargetAudience audiences={service.target_audience || []} />
       <ServiceDeliverables deliverables={service.deliverables || []} />
       <ServiceHelpLinks slug={slug} />
       <ServiceProcess steps={service.process_steps || []} />
       <ServiceTrust trustIndicators={service.trust_indicators || []} />
-      <TestimonialHighlights services={SERVICE_PAGE_TESTIMONIALS[slug]} serviceName={service.name} />
+      {content && <ServiceStart content={content} serviceName={service.name} />}
+      {content?.quote && <ClientQuoteCard quote={content.quote} />}
+      {/* Outside academic services, only show stories about this service: a data analysis review does not help someone buying a CV. */}
+      <TestimonialHighlights
+        services={SERVICE_PAGE_TESTIMONIALS[slug] ?? []}
+        serviceName={SERVICE_PAGE_TESTIMONIALS[slug]?.length === 1 ? service.name : undefined}
+        onlyMatching={!isAcademic || Boolean(content?.quote)}
+      />
       {service.pricing_tiers && <ServicePricing tiers={service.pricing_tiers} serviceName={service.name} />}
       <ServiceFAQs faqs={service.faqs || []} />
 

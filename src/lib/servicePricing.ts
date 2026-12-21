@@ -23,7 +23,7 @@ export interface ServicePrice {
 
 const SYMBOLS: Record<string, string> = { NGN: '₦', USD: '$', GBP: '£', EUR: '€' };
 
-function money(amount: number, currency: string): string {
+export function money(amount: number, currency: string): string {
   return `${SYMBOLS[currency] ?? `${currency} `}${amount.toLocaleString('en-US')}`;
 }
 

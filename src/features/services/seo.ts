@@ -1,29 +1,35 @@
+import { money, type ServicePrice } from '@/lib/servicePricing';
+
 /**
  * Search titles, descriptions and main headings for services, worded the way clients search.
  * These win over the generic text built from the service name. A `meta_title` or `hero_title` set in
  * the database still applies to services not listed here.
  *
- * Wording rule: we support, analyse, edit and coach. Never promise to write academic work for a student.
+ * Wording rules:
+ * - The search phrase comes first. Title 60 characters or fewer, description 158 or fewer.
+ * - One real number. Write {from} for the lowest price, so it always matches the live price.
+ * - We support, analyse, edit and coach. Never promise to write academic work for a student, and
+ *   never promise a job, an admission, a grant or a detector score.
  */
 type ServiceSeo = { title: string; description: string; h1?: string; intro?: string };
 
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'phd-thesis-writing-doctoral': {
-    title: 'PhD Thesis Help: Analysis, Editing, Viva | Cee Writing',
-    description: 'PhD thesis support in Nigeria and abroad: research design, SEM and econometrics, chapter reviews, supervisor corrections and viva preparation. See prices.',
-    h1: 'PhD Thesis Support, From Proposal to Viva',
-    intro: 'Expert help with design, analysis, chapter reviews, corrections and viva preparation. You stay the author; we help you get every part right.',
+    title: 'PhD Thesis Help in Nigeria: Proposal to Viva | Cee Writing',
+    description: 'PhD thesis help with design, SEM, econometrics, chapter reviews, corrections and viva. Prices start from {from}. Send us the part that is holding you.',
+    h1: 'PhD Thesis Help, From Proposal to Viva',
+    intro: 'Help with design, analysis, chapter reviews, corrections and viva preparation. You stay the author; we help you get every part right.',
   },
   'msc-project-dissertation-writing-postgraduate': {
-    title: "Master's Dissertation Help in Nigeria | Cee Writing",
-    description: "Master's dissertation support: methodology, literature review, data analysis, editing, supervisor corrections and defence preparation, with clear prices.",
-    h1: "Master's Dissertation and MSc Project Support",
+    title: "Master's Dissertation Help in Nigeria From {from}",
+    description: "Master's dissertation help with your research gap, method, data analysis, corrections and defence. From {from}. The first consultation is free.",
+    h1: "Master's Dissertation Help in Nigeria",
     intro: 'Help with methodology, data analysis, editing, supervisor corrections and defence preparation, explained so you can defend every page.',
   },
   'bsc-project-writing-undergraduate': {
-    title: 'Final Year Project Help in Nigeria | Cee Writing',
-    description: 'Final year project help for Nigerian students: topic, proposal, Chapter 4 data analysis, corrections, referencing and defence preparation. See prices.',
-    h1: 'Final Year Project Support for Undergraduates',
+    title: 'Final Year Project Help in Nigeria From {from}',
+    description: 'Final year project help in simple language: topic, Chapters 1 to 5, data analysis, corrections and defence practice. From {from}. Send us your topic to begin.',
+    h1: 'Final Year Project Help in Nigeria',
     intro: 'From topic and proposal to Chapter 4, corrections and defence. We guide you step by step, so you understand your own project.',
   },
   'data-analysis': {
@@ -32,8 +38,10 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     h1: 'Data Analysis Help for Projects, Theses and Papers',
   },
   'statement-of-purpose': {
-    title: 'Statement of Purpose Help for Nigerians | Cee Writing',
-    description: "Statement of purpose support for master's and PhD applicants. We work from your own story, sharpen the structure and edit until it sounds like you.",
+    title: 'Statement of Purpose Help in Nigeria From {from}',
+    description: "Statement of purpose help for master's and PhD applicants, built from your own story. From {from}, with 7 days of revisions. Send us your course link.",
+    h1: 'Statement of Purpose Help for Nigerian Applicants',
+    intro: 'Your story already has the answer. We help you find it, structure it and say it clearly for the course you want.',
   },
   'scholarship-essay': {
     title: 'Scholarship Essay Review and Coaching | Cee Writing',
@@ -44,15 +52,82 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     description: 'Personal statement support for university admission. We help you choose the right stories, structure them well and edit for clarity. See what is included.',
   },
   'cv-resume-writing': {
-    title: 'CV Writing Service in Nigeria | Cee Writing',
-    description: 'Professional CV writing in Nigeria for graduates, NYSC members and remote job seekers. Clear, honest and tailored to the role you want. See our prices.',
+    title: 'CV Writing Services in Nigeria From {from} | Cee Writing',
+    description: "CV writing services in Nigeria for graduates, NYSC members and remote job seekers. From {from}, with 7 days of revisions. Send us the job you want.",
+    h1: 'CV Writing Services in Nigeria',
+    intro: 'You did the work. Your CV should show it. We ask the right questions and turn your real experience into a clear CV for the job you want.',
+  },
+  'cover-letter-writing': {
+    title: 'Cover Letter Writing Service in Nigeria From {from}',
+    description: 'Cover letters that answer the job advert and sound like you. From {from}, with 7 days of revisions. Send us the advert and your CV to begin.',
   },
   'linkedin-optimization': {
     title: 'LinkedIn Profile Optimisation in Nigeria | Cee Writing',
     description: 'Get found by recruiters. We rewrite your LinkedIn headline, About section, experience and skills so employers see what you can do. See what is included.',
   },
   'plagiarism-ai-detection': {
-    title: 'Plagiarism Check With Report in Nigeria | Cee Writing',
+    title: 'Plagiarism Checker in Nigeria: Report From {from}',
     description: 'Check your project or paper before you submit. Get a similarity report, a plain explanation of the matches and advice on fixing them properly. See prices.',
+    h1: 'Plagiarism and AI Check With a Report',
+  },
+  'business-proposal': {
+    title: 'Business Proposal Writing in Nigeria From {from}',
+    description: 'Business proposal writing for tenders, partnerships, loans and new clients in Nigeria. From {from}, with 7 days of revisions. Send us the request to begin.',
+    h1: 'Business Proposal Writing in Nigeria',
+    intro: 'A proposal that puts your client’s problem first, then your solution, your price and your proof.',
+  },
+  'business-plan': {
+    title: 'Business Plan Writers in Nigeria From {from} | Cee Writing',
+    description: 'Business plan writers for small and large businesses in Nigeria. From {from} to ₦150,000, with 7 days of revisions. Tell us your idea for an exact price.',
+    h1: 'Business Plan Writers in Nigeria',
+    intro: 'A plan for a bank, an investor, a grant or yourself, built from your real numbers and written so that you can explain it.',
+  },
+  'company-profile': {
+    title: 'Company Profile Writing in Nigeria From {from}',
+    description: 'A company profile that tells clients and partners what you do, who you have done it for and why it matters. From {from}. Message us to see how it works.',
+  },
+  'grant-proposal': {
+    title: 'Grant Proposal Writing in Nigeria From {from}',
+    description: 'Grant proposal help for NGOs, startups and researchers, matched to the call you are answering. From {from}. Send us the call and your deadline to begin.',
+  },
+  'paraphrasing-rewriting': {
+    title: 'Paraphrasing and Rewriting Service: {from} per 1,000 Words',
+    description: 'We rewrite unclear or closely copied passages in plain words, with the source still cited. {from} per 1,000 words. Send us a page to begin.',
+  },
+  'ai-content-humanizing': {
+    title: 'AI Content Editing by a Human: {from} per 1,000 Words',
+    description: 'A person edits your AI-sounding draft so it reads clearly and says what you mean. {from} per 1,000 words. Check your school’s AI rule, then send us a page.',
+    h1: 'Human Editing for AI-Sounding Drafts',
+    intro: 'We edit stiff, general drafts by hand so they read clearly and carry your own meaning. No honest editor can promise a detector score, and you should follow your school’s or employer’s rule on AI.',
+  },
+  'recommendation-letter-writing': {
+    title: 'Recommendation Letter Drafts for Referees From {from}',
+    description: 'A recommendation letter draft your referee can check, change and approve before signing. From {from}. Send us the instructions and your achievements.',
+  },
+  'appeal-letter': {
+    title: 'Appeal Letter Writing in Nigeria From {from}',
+    description: 'Appeal letters for academic decisions, visa refusals and workplace disputes, with your facts and evidence in order. From {from}. Tell us what happened.',
+  },
+  'formal-letter': {
+    title: 'Formal Letter Writing in Nigeria From {from}',
+    description: 'Resignation, introduction, request and other official letters in the right format and tone. From {from}. Tell us who will read the letter to begin.',
+  },
+  'professional-email': {
+    title: 'Professional Email Writing Help From {from} | Cee Writing',
+    description: 'Clear emails for job applications, follow-ups, complaints and clients. From {from}. Tell us who you are writing to and what you want them to do.',
+  },
+  'speech-writing': {
+    title: 'Speech Writing Service in Nigeria From {from}',
+    description: 'Speeches for weddings, graduations, conferences and companies, written to be spoken in your own voice. From {from}. Tell us the event and the time you have.',
   },
 };
+
+/** Puts the live lowest price in place of {from}. Without a price, the phrase around it is removed. */
+export function fillPrice(text: string, price: ServicePrice | null): string {
+  if (price) return text.replaceAll('{from}', money(price.low, price.currency));
+  return text
+    .replace(/:? \{from\} per 1,000 Words/g, '')
+    .replace(/:? ?(Report )?From \{from\}( |$)/g, '$2')
+    .replace(/[^.]*\{from\}[^.]*\.\s?/g, '')
+    .trim();
+}

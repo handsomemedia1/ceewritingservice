@@ -7,6 +7,7 @@
  * understanding stay theirs. Never promise to invent data or to "beat" a checker.
  */
 
+import type { ClientQuote } from '@/features/services/content';
 import { HIRE_PAGES } from './hire';
 
 export { HIRE_PAGES };
@@ -40,6 +41,8 @@ export type BuyerPage = {
   priceService?: string;
   /** Shown instead of a price when there is no priceService. */
   priceNote?: string;
+  /** A published client quote that fits this page. When set, unrelated stories are not shown. */
+  quote?: ClientQuote;
   /** Matching testimonial services. */
   testimonials: string[];
   /** Slugs of other buyer pages to suggest. */

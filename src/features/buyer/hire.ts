@@ -3,7 +3,8 @@ import type { BuyerPage } from './content';
 /**
  * Pages for people searching for a person to hire ("hire a data analyst in Nigeria", "trusted
  * project writer"). One page per job, covering every city. Do not add a copy for each city:
- * near-identical city pages are treated as doorway pages by search engines.
+ * near-identical city pages are treated as doorway pages by search engines. The Lagos page is allowed
+ * because it covers one service people search for there, with its own text and a Lagos client.
  */
 
 const AREAS: BuyerPage['areas'] = [
@@ -74,11 +75,11 @@ export const HIRE_PAGES: BuyerPage[] = [
     kind: 'hire',
     path: '/hire/project-research-support-nigeria',
     name: 'project research support',
-    metaTitle: 'Trusted Project Writer or Research Support in Nigeria?',
+    metaTitle: 'Project Writers in Nigeria: Honest Help and Clear Prices',
     metaDescription:
       'Looking for a trusted project writer in Nigeria? Get honest research support: topic, chapter reviews, data analysis, corrections and defence practice.',
     eyebrow: 'Hire · Project support',
-    h1: 'Looking for a trusted project writer? Read this first',
+    h1: 'Project writers in Nigeria: get help you can defend',
     lead: 'You are tired, the deadline is close and you want somebody to help. We can help. But we help you finish your own project well. We do not sell you one to submit as yours.',
     intro: [
       'Many people who promise to write your whole project send the same copied work to several students. You find out when the similarity report comes back, or when the panel asks you a simple question about your own Chapter Three.',
@@ -186,7 +187,7 @@ export const HIRE_PAGES: BuyerPage[] = [
     kind: 'hire',
     path: '/hire/professional-writers-nigeria',
     name: 'hiring a professional writer',
-    metaTitle: 'Professional Writers for Hire in Nigeria | Cee Writing',
+    metaTitle: 'Professional Writers for Hire in Nigeria: 7-Day Revisions',
     metaDescription:
       'Professional writers for hire in Nigeria for CVs, cover letters, LinkedIn profiles, statements of purpose and editing. Clear price, free consultation.',
     eyebrow: 'Hire · Professional writers',
@@ -229,14 +230,74 @@ export const HIRE_PAGES: BuyerPage[] = [
       { q: 'How long does a CV or letter take?', a: 'It depends on how quickly you can answer our questions and on the writer’s schedule. Tell us your deadline first, and we will confirm whether we can meet it before you pay.' },
     ],
     priceNote: 'Price depends on the document. See the prices page',
-    testimonials: ['CV Writing', 'Statement of Purpose'],
-    related: ['project-research-support-nigeria', 'phd-research-support', 'data-analyst-nigeria'],
+    testimonials: ['CV or Cover Letter', 'SOP and Scholarship Application'],
+    related: ['cv-writers-lagos', 'project-research-support-nigeria', 'phd-research-support', 'data-analyst-nigeria'],
     services: [
       { slug: 'cv-resume-writing', label: 'CV writing' },
       { slug: 'cover-letter-writing', label: 'Cover letters' },
       { slug: 'linkedin-optimization', label: 'LinkedIn optimisation' },
       { slug: 'statement-of-purpose', label: 'Statement of purpose' },
       { slug: 'scholarship-essay', label: 'Scholarship essays' },
+      { slug: 'business-plan', label: 'Business plans' },
+      { slug: 'business-proposal', label: 'Business proposals' },
+    ],
+  },
+  {
+    slug: 'cv-writers-lagos',
+    kind: 'hire',
+    path: '/hire/cv-writers-lagos',
+    name: 'CV writing in Lagos',
+    metaTitle: 'Professional CV Writers in Lagos: Online, 7-Day Revisions',
+    metaDescription:
+      'Professional CV writers for Lagos job seekers. We work with you online, so there is no traffic and no office visit. Send your CV and one job advert to begin.',
+    eyebrow: 'Hire · CV writers for Lagos',
+    h1: 'Professional CV writers in Lagos',
+    lead: 'You should not cross Third Mainland Bridge to fix a CV. Send it from your phone, answer our questions by chat or voice note, and get it back ready for the job you want.',
+    intro: [
+      'Let us be clear first: our team is based in Ibadan and we serve Lagos online. We have worked with many clients in Lagos this way. For a CV, what matters is the conversation about your work, and that can happen on WhatsApp after office hours or at the weekend, at a time we agree with you.',
+      'Many Lagos roles attract a crowd of applicants. A recruiter may give each CV only a short look. So your best and most relevant evidence must appear early: what you handled, what you used and what changed because of your work.',
+    ],
+    signs: [
+      'You apply for jobs in Ikeja, Lekki or on the Island and hear nothing back',
+      'Your NYSC is ending and you want a Lagos job',
+      'You are moving to a new industry and your CV still speaks about the old one',
+      'You work in Lagos and want a remote role that pays in another currency',
+    ],
+    workHeading: 'How we fix your CV',
+    work: [
+      { title: 'Match the advert', desc: 'We read the job you want and choose the parts of your experience that answer it.' },
+      { title: 'Turn duties into evidence', desc: '"Handled customers" becomes the number, the tool and the result, when you can support it.' },
+      { title: 'Explain gaps honestly', desc: 'School, strike, illness, business or relocation. We help you say it in one calm line.' },
+      { title: 'Keep it readable', desc: 'Plain headings and a simple layout that people and hiring software can read.' },
+    ],
+    deliverables: [
+      'A CV in an editable Word file and a PDF',
+      'A version arranged for the job or field you chose',
+      'A short note on how to adjust it for the next advert',
+      'Revisions within 7 days of delivery',
+    ],
+    sendUs: [
+      'Your present CV, or your work history in a voice note',
+      'One or two job adverts you would like to apply for',
+      'Your certificates and dates of work',
+      'The closing date',
+    ],
+    faqs: [
+      { q: 'Do you have an office in Lagos?', a: 'No. We are based in Ibadan and serve Lagos clients online. We would rather tell you now than after you have entered a bus. You can meet us by appointment if you are in Ibadan.' },
+      { q: 'How do I know you are real if I cannot see an office?', a: 'Read our Google reviews and testimonials, talk to us before you pay, and ask us to explain what we would change on your CV. We agree the price, the scope and the date in writing on WhatsApp.' },
+      { q: 'How much do professional CV writers in Lagos charge?', a: 'Prices differ widely, and job sites and freelancers set their own. Our own range is at the top of this page. It is the same in Lagos as everywhere else, and we confirm your exact price before we start.' },
+      { q: 'Can you guarantee me a job in Lagos?', a: 'No. Please be careful with anybody who says so. A good CV helps the employer understand you. The employer still decides, and nobody should charge you for a guaranteed job.' },
+      { q: 'What else can you write for clients in Lagos?', a: 'Cover letters, LinkedIn profiles, statements of purpose, business plans and proposals. We also support student projects and theses, and analyse research data.' },
+    ],
+    priceService: 'cv-resume-writing',
+    testimonials: ['CV or Cover Letter'],
+    quote: { text: 'I needed a CV for a competitive internship. The CV they built for me was completely different from what I submitted before — professional, clean, and targeted. I got the role.', name: 'Emmanuel T.', detail: 'Undergraduate, Lagos · CV writing' },
+    related: ['professional-writers-nigeria', 'data-analyst-nigeria', 'project-research-support-nigeria'],
+    services: [
+      { slug: 'cv-resume-writing', label: 'CV writing' },
+      { slug: 'cover-letter-writing', label: 'Cover letters' },
+      { slug: 'linkedin-optimization', label: 'LinkedIn optimisation' },
+      { slug: 'business-plan', label: 'Business plans' },
     ],
   },
 ];

@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Loader2 } from '@/components/icons';
 import { createClient } from '@/utils/supabase/client';
+import { withSiteServices } from '../catalog';
 import ServiceCard from './ServiceCard';
 import { trackServicesEvent } from '../utils/servicesAnalytics';
 
@@ -27,7 +28,7 @@ export default function ServiceCatalog({ initialCategories, initialServices }: S
         supabase.from('services').select('*').order('created_at', { ascending: true }),
       ]);
       if (catRes.data) setCategories(catRes.data);
-      if (srvRes.data) setServices(srvRes.data);
+      if (srvRes.data) setServices(withSiteServices(srvRes.data));
       setLoading(false);
     })();
   }, [initialCategories, initialServices]);

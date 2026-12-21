@@ -1,3 +1,4 @@
+import { withSiteServices } from '@/features/services/catalog';
 import { isPriorityService } from '@/features/services/priority';
 import { ALL_BUYER_PAGES } from '@/features/buyer/content';
 import type { MetadataRoute } from 'next';
@@ -69,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     ...Object.keys(ROADMAPS).map((id) => ({ url: `${BASE_URL}/research/path/${id}`, priority: 0.8 })),
 
-    ...(services.data ?? []).map((service) => ({
+    ...withSiteServices(services.data ?? []).map((service) => ({
       url: `${BASE_URL}/services/${service.slug}`,
       lastModified: new Date(service.created_at),
       priority: isPriorityService(service.slug) ? 0.95 : 0.8,

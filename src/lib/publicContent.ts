@@ -1,3 +1,4 @@
+import { withSiteServices } from '@/features/services/catalog';
 import { LEGACY_LINKS } from '@/config/legacyLinks.mjs';
 import { absoluteUrl, processArticle, resolveArticleImage } from '@/lib/articleContent';
 import { createClient } from '@/utils/supabase/public';
@@ -65,7 +66,7 @@ export async function getPublicServices(): Promise<PublicService[]> {
     .not('slug', 'is', null)
     .order('name');
 
-  return (data ?? []).map((service) => {
+  return withSiteServices(data ?? []).map((service) => {
     const price = getServicePrice(service);
     return {
       slug: service.slug,

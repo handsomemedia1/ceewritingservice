@@ -10,17 +10,20 @@ type Props = {
   /** Shown when testimonials match `services`, e.g. "Data Analysis". */
   serviceName?: string;
   limit?: number;
+  /** Show nothing instead of filling the row with stories about other services. */
+  onlyMatching?: boolean;
 };
 
 /** The strongest approved testimonials, for the home page and service pages. */
-export default async function TestimonialHighlights({ services, serviceName, limit = 3 }: Props) {
+export default async function TestimonialHighlights({ services, serviceName, limit = 3, onlyMatching = false }: Props) {
   const all = rankTestimonials(await getPublishedTestimonials());
   if (all.length === 0) return null;
 
   const matching = services?.length ? all.filter((t) => services.includes(t.service)) : [];
   const matched = matching.length > 0;
+  if (onlyMatching && !matched) return null;
   // Fill up with the best others so a service with one story still shows a full row.
-  const picks = [...matching, ...all.filter((t) => !matching.includes(t))].slice(0, limit);
+  const picks = (onlyMatching ? matching : [...matching, ...all.filter((t) => !matching.includes(t))]).slice(0, limit);
   const verified = all.filter((t) => t.verified).length;
 
   return (

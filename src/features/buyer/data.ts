@@ -1,4 +1,5 @@
 import { createClient } from '@/utils/supabase/public';
+import { withSiteServices } from '@/features/services/catalog';
 import { getServicePrice, type ServicePrice } from '@/lib/servicePricing';
 
 export type PricedServiceRow = {
@@ -18,7 +19,7 @@ export async function getPricedServices(): Promise<PricedServiceRow[]> {
     .not('slug', 'is', null)
     .order('name');
   if (error || !data) return [];
-  return data.map((s: any) => ({
+  return withSiteServices(data).map((s: any) => ({
     slug: s.slug,
     name: String(s.name).trim(),
     desc_text: s.desc_text,

@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
+import { ClientQuoteCard } from '@/features/services/components/ServiceSpecifics';
 import { WHATSAPP_CTA_NOTE } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import { priceOffer } from '@/lib/servicePricing';
@@ -230,7 +231,8 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
         </div>
       </section>
 
-      <TestimonialHighlights services={page.testimonials} serviceName={page.kind === 'hire' ? undefined : page.name} />
+      {page.quote && <ClientQuoteCard quote={page.quote} />}
+      <TestimonialHighlights services={page.testimonials} serviceName={page.kind === 'hire' ? undefined : page.name} onlyMatching={Boolean(page.quote)} />
 
       {/* FAQ */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
