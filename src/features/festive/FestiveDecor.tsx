@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import FestiveSnow, { dispatchFestiveBurst } from './FestiveSnow';
 import { playBellNote, playCrackerPop, playGiftChime } from './festiveAudio';
-import { CRACKER_FORTUNES, rankForGifts } from './season';
+import { CRACKER_FORTUNES, NEW_YEAR_FORTUNES, rankForGifts } from './season';
 import './festive.css';
 
 type LightMode = 'gold' | 'merry' | 'chase';
@@ -98,7 +98,18 @@ function Bauble({
   );
 }
 
-export default function FestiveDecor({ greeting, home, onClose }: { greeting: string; home: boolean; onClose: () => void }) {
+type Props = {
+  greeting: string;
+  /** From 1 January: no Santa, and the wording moves on from Christmas. */
+  newYear: boolean;
+  home: boolean;
+  onClose: () => void;
+  /** Present only on days that have a greeting card. */
+  onReadMessage?: () => void;
+};
+
+export default function FestiveDecor({ greeting, newYear, home, onClose, onReadMessage }: Props) {
+  const fortunes = newYear ? NEW_YEAR_FORTUNES : CRACKER_FORTUNES;
   const [panelOpen, setPanelOpen] = useState(false);
   const [muted, setMuted] = useState(false);
   const [lightMode, setLightMode] = useState<LightMode>('gold');
@@ -223,8 +234,8 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
         type="button"
         onClick={handleGarlandClick}
         className="festive-garland festive-garland-btn"
-        title="Click fairy lights to switch Christmas light style"
-        aria-label={`Switch Christmas fairy lights style (currently ${LIGHT_LABELS[lightMode]})`}
+        title="Click fairy lights to change their style"
+        aria-label={`Switch fairy lights style (currently ${LIGHT_LABELS[lightMode]})`}
       >
         {SWAGS.map((s) => (
           <svg key={s} viewBox="0 0 196 44" aria-hidden="true">
@@ -248,7 +259,7 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
       </button>
 
       {/* Gold Santa Sleigh flyby */}
-      {sleighRunId > 0 && (
+      {sleighRunId > 0 && !newYear && (
         <button
           key={`sleigh-${sleighRunId}`}
           type="button"
@@ -278,7 +289,7 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
           onClick={(e) => catchGift(gift, e)}
           className="festive-gift"
           style={{ left: `${gift.leftPct}%`, animationDelay: `${gift.delayMs}ms` }}
-          aria-label="Catch falling Christmas present"
+          aria-label="Catch falling present"
           title="Tap to unwrap gift!"
         >
           <svg width="36" height="44" viewBox="0 0 36 44" aria-hidden="true">
@@ -295,15 +306,15 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
       {/* Clickable swinging baubles (desktop Hero) */}
       {home && (
         <div className="festive-ornaments">
-          <Bauble id="fb1" label="Ring gold Christmas bauble" light="#FFEBB8" mid="#C5A059" dark="#5E4517" size={58} thread={96} left="0%" jiggleTick={jiggles[0]} onTap={(e) => handleBaubleTap(0, e)} />
-          <Bauble id="fb2" label="Ring crimson Christmas bauble" light="#F08A80" mid="#A3231F" dark="#3F0909" size={76} thread={188} left="30%" jiggleTick={jiggles[1]} onTap={(e) => handleBaubleTap(1, e)} />
-          <Bauble id="fb3" label="Ring emerald Christmas bauble" light="#8FCBA4" mid="#1F6B45" dark="#07291A" size={50} thread={58} left="70%" jiggleTick={jiggles[2]} onTap={(e) => handleBaubleTap(2, e)} />
+          <Bauble id="fb1" label="Ring gold bauble" light="#FFEBB8" mid="#C5A059" dark="#5E4517" size={58} thread={96} left="0%" jiggleTick={jiggles[0]} onTap={(e) => handleBaubleTap(0, e)} />
+          <Bauble id="fb2" label="Ring crimson bauble" light="#F08A80" mid="#A3231F" dark="#3F0909" size={76} thread={188} left="30%" jiggleTick={jiggles[1]} onTap={(e) => handleBaubleTap(1, e)} />
+          <Bauble id="fb3" label="Ring emerald bauble" light="#8FCBA4" mid="#1F6B45" dark="#07291A" size={50} thread={58} left="70%" jiggleTick={jiggles[2]} onTap={(e) => handleBaubleTap(2, e)} />
         </div>
       )}
 
       {/* Interactive Festive Pill + Expandable Shenanigans Box */}
       <div className="festive-hub">
-        <div className="festive-tag font-space" role="region" aria-label="Christmas shenanigans controls">
+        <div className="festive-tag font-space" role="region" aria-label="Holiday shenanigans controls">
           <button
             type="button"
             className="festive-pill-toggle"
@@ -314,7 +325,7 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
             aria-expanded={panelOpen}
             aria-controls="festive-shenanigans-panel"
           >
-            <span aria-hidden="true">🎄</span>
+            <span aria-hidden="true">{newYear ? '🎆' : '🎄'}</span>
             <span><strong>{greeting}</strong></span>
             <span className="festive-gift-badge" aria-label={`${giftsCaught} gifts caught`}>🎁 {giftsCaught}</span>
             <span className="festive-play-chip">{panelOpen ? 'Close' : 'Play'}</span>
@@ -347,20 +358,26 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
           <div id="festive-shenanigans-panel" className="festive-panel font-sans" role="dialog" aria-label="Holiday Shenanigans">
             <div className="festive-panel-head">
               <span className="font-space festive-panel-eyebrow">Cee Writing · Holiday Shenanigans</span>
-              <span className="festive-rank">{rankForGifts(giftsCaught)}</span>
+              <span className="festive-rank">{rankForGifts(giftsCaught, newYear)}</span>
             </div>
+
+            {onReadMessage && (
+              <button type="button" onClick={() => { setPanelOpen(false); onReadMessage(); }} className="festive-message-btn">
+                💌 Read our message to you
+              </button>
+            )}
 
             <button
               type="button"
               onClick={snapCracker}
               className={`festive-cracker-btn${crackerSnaps > 0 ? ' is-snapped' : ''}`}
             >
-              <span>🧨 {crackerSnaps > 0 ? 'Snap Another Cracker' : 'Pull Christmas Cracker'}</span>
+              <span>🧨 {crackerSnaps > 0 ? 'Snap Another Cracker' : newYear ? 'Pull New Year Cracker' : 'Pull Christmas Cracker'}</span>
             </button>
 
             {fortuneIdx !== null && (
               <p className="festive-fortune" role="status">
-                “{CRACKER_FORTUNES[fortuneIdx]}”
+                “{fortunes[fortuneIdx]}”
               </p>
             )}
 
@@ -369,7 +386,7 @@ export default function FestiveDecor({ greeting, home, onClose }: { greeting: st
                 {inBlizzard ? '❄️ Snowing!' : '❄️ Blizzard'}
               </button>
               <button type="button" onClick={triggerSantaNow} className="festive-action-btn">
-                🛷 Fly Santa
+                {newYear ? '🎁 Drop Gifts' : '🛷 Fly Santa'}
               </button>
               <button type="button" onClick={handleGarlandClick} className="festive-action-btn">
                 💡 {LIGHT_LABELS[lightMode]}

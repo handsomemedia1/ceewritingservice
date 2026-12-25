@@ -1,4 +1,4 @@
-/* Interactive Christmas decorations & shenanigans. Zero layout impact when shown or after 2 January expiry. */
+/* Interactive Christmas decorations & shenanigans. Zero layout impact when shown or after 7 January expiry. */
 .festive {
   position: fixed;
   inset: 0;
@@ -227,6 +227,20 @@
   color: #7FB98A;
   font-weight: 600;
 }
+
+.festive-message-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #E7CB8E;
+  color: #1B150A;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.festive-message-btn:hover { background: #FFEBB8; }
 
 .festive-cracker-btn {
   width: 100%;

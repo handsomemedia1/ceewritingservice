@@ -1,14 +1,16 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { festiveGreeting } from './season';
+import { festiveGreeting, festiveMessageId, isNewYear, type FestiveMessageId } from './season';
 
-// Loaded only during the season, so after 2 January visitors do not download the decorations at all.
+// Loaded only during the season, so after 7 January visitors do not download the decorations at all.
 const FestiveDecor = dynamic(() => import('./FestiveDecor'), { ssr: false });
+const FestiveMessage = dynamic(() => import('./FestiveMessage'), { ssr: false });
 
 const CLOSED_KEY = 'cee-festive-closed';
+const SEEN_KEY = 'cee-festive-message-seen';
 const CHANGED = 'cee-festive-change';
 const WORK_AREAS = /^\/(dashboard|admin|login|auth|writers)(\/|$)/;
 
@@ -31,9 +33,47 @@ function close() {
   window.dispatchEvent(new Event(CHANGED));
 }
 
+const currentMessage = () => festiveMessageId(Date.now());
+const currentNewYear = () => isNewYear(Date.now());
+
+let seen: string | null = null;
+function seenMessage(): string | null {
+  try { seen = sessionStorage.getItem(SEEN_KEY) ?? seen; } catch { /* storage blocked */ }
+  return seen;
+}
+
+function markSeen(id: FestiveMessageId) {
+  seen = id;
+  try { sessionStorage.setItem(SEEN_KEY, id); } catch { /* storage blocked */ }
+  window.dispatchEvent(new Event(CHANGED));
+}
+
 export default function FestiveGate() {
   const pathname = usePathname();
   const greeting = useSyncExternalStore(subscribe, currentGreeting, () => null);
-  if (!greeting || WORK_AREAS.test(pathname ?? '')) return null;
-  return <FestiveDecor greeting={greeting} home={pathname === '/'} onClose={close} />;
+  const messageId = useSyncExternalStore(subscribe, currentMessage, () => null);
+  const newYear = useSyncExternalStore(subscribe, currentNewYear, () => false);
+  const seenId = useSyncExternalStore(subscribe, seenMessage, () => null);
+  const [reopened, setReopened] = useState(false);
+  if (WORK_AREAS.test(pathname ?? '')) return null;
+
+  const home = pathname === '/';
+  // Opens by itself once per visit, on the home page only: a card over an article would block readers coming from Google.
+  const showMessage = messageId !== null && (reopened || (home && seenId !== messageId));
+  return (
+    <>
+      {greeting && (
+        <FestiveDecor
+          greeting={greeting}
+          newYear={newYear}
+          home={home}
+          onClose={close}
+          onReadMessage={messageId ? () => setReopened(true) : undefined}
+        />
+      )}
+      {showMessage && (
+        <FestiveMessage key={messageId} id={messageId} onClose={() => { setReopened(false); markSeen(messageId); }} />
+      )}
+    </>
+  );
 }
