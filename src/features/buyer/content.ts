@@ -39,12 +39,18 @@ export type BuyerPage = {
   faqs: Faq[];
   /** Service whose live price is shown. Omit when the price depends on the job. */
   priceService?: string;
+  /** Asks the price in the words people search. Answered with the live price of priceService. */
+  priceQuestion?: string;
+  /** Shows the sample analysis. */
+  showSample?: boolean;
   /** Shown instead of a price when there is no priceService. */
   priceNote?: string;
   /** A published client quote that fits this page. When set, unrelated stories are not shown. */
   quote?: ClientQuote;
   /** Matching testimonial services. */
   testimonials: string[];
+  /** Only show stories from clients at these levels. */
+  testimonialLevels?: string[];
   /** Slugs of other buyer pages to suggest. */
   related: string[];
   /** Existing services to link. */
@@ -66,11 +72,11 @@ export const SOFTWARE_PAGES: BuyerPage[] = [
     kind: 'software',
     path: '/services/data-analysis/spss',
     name: 'SPSS data analysis',
-    metaTitle: 'SPSS Data Analysis Help for Students in Nigeria | Cee Writing',
+    metaTitle: 'SPSS Data Analysis Services in Nigeria: Prices and Sample',
     metaDescription:
-      'SPSS analysis help for your project or thesis: data cleaning, the right tests, APA tables and a plain explanation of every result. Free consultation.',
+      'SPSS data analysis for your project or thesis: clean data, the right tests, APA tables and every result explained. See a sample and the price in naira.',
     eyebrow: 'Data analysis · SPSS',
-    h1: 'SPSS data analysis help',
+    h1: 'SPSS data analysis services in Nigeria',
     lead: 'Send us your data and your research questions. We run the right tests in SPSS, build the tables your chapter needs and explain every result so you can write about it and defend it.',
     intro: [
       'SPSS is the package most Nigerian departments expect for questionnaire-based projects, from final-year BSc work to MSc dissertations. The software is easy to open and easy to get wrong: a test that does not match the hypothesis, Likert items that were never reverse-coded, or pages of output with no idea which numbers to report.',
@@ -109,6 +115,8 @@ export const SOFTWARE_PAGES: BuyerPage[] = [
       { q: 'Which SPSS test should I use for my hypotheses?', a: 'It depends on what each variable measures (categories, ranks or scores) and how many groups you compare. Our free statistical test selector gives a first answer; in the consultation we confirm it against your actual data.' },
       { q: 'Will you change my data to get significant results?', a: 'No. We never invent, delete or alter responses to change a result. A non-significant finding is still a finding, and we show you how to report and discuss it properly.' },
     ],
+    priceQuestion: 'How much does SPSS data analysis cost in Nigeria?',
+    showSample: true,
     priceService: 'data-analysis',
     testimonials: ['Data Analysis'],
     related: ['chapter-4-data-analysis', 'questionnaire-design-and-analysis', 'amos', 'stata'],

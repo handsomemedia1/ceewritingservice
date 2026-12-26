@@ -7,6 +7,8 @@ import { money, type ServicePrice } from '@/lib/servicePricing';
  *
  * Wording rules:
  * - The search phrase comes first. Title 60 characters or fewer, description 158 or fewer.
+ * - Use the words buyers type. Google suggests "thesis writing services in nigeria" and "project writers in
+ *   nigeria" far more than "thesis help", so write "writing support": the phrase people search, and still true.
  * - One real number. Write {from} for the lowest price, so it always matches the live price.
  * - We support, analyse, edit and coach. Never promise to write academic work for a student, and
  *   never promise a job, an admission, a grant or a detector score.
@@ -15,33 +17,33 @@ type ServiceSeo = { title: string; description: string; h1?: string; intro?: str
 
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'phd-thesis-writing-doctoral': {
-    title: 'PhD Thesis Help in Nigeria: Proposal to Viva | Cee Writing',
-    description: 'PhD thesis help with design, SEM, econometrics, chapter reviews, corrections and viva. Prices start from {from}. Send us the part that is holding you.',
-    h1: 'PhD Thesis Help, From Proposal to Viva',
+    title: 'PhD Thesis Writing Support in Nigeria: Proposal to Viva',
+    description: 'PhD thesis writing support: design, SEM, econometrics, chapter reviews, corrections and viva. Prices start from {from}. Send us the part that is holding you.',
+    h1: 'PhD Thesis Writing Support in Nigeria',
     intro: 'Help with design, analysis, chapter reviews, corrections and viva preparation. You stay the author; we help you get every part right.',
   },
   'msc-project-dissertation-writing-postgraduate': {
-    title: "Master's Dissertation Help in Nigeria From {from}",
-    description: "Master's dissertation help with your research gap, method, data analysis, corrections and defence. From {from}. The first consultation is free.",
-    h1: "Master's Dissertation Help in Nigeria",
+    title: "Master's Thesis Writing Support in Nigeria From {from}",
+    description: "Master's thesis and dissertation writing support: research gap, method, data analysis, corrections and defence. From {from}. The first consultation is free.",
+    h1: "Master's Thesis and Dissertation Writing Support",
     intro: 'Help with methodology, data analysis, editing, supervisor corrections and defence preparation, explained so you can defend every page.',
   },
   'bsc-project-writing-undergraduate': {
-    title: 'Final Year Project Help in Nigeria From {from}',
-    description: 'Final year project help in simple language: topic, Chapters 1 to 5, data analysis, corrections and defence practice. From {from}. Send us your topic to begin.',
-    h1: 'Final Year Project Help in Nigeria',
-    intro: 'From topic and proposal to Chapter 4, corrections and defence. We guide you step by step, so you understand your own project.',
+    title: 'Final Year Project Writing Support in Nigeria From {from}',
+    description: 'Final year project writing support in simple language: topic, Chapters 1 to 5, data analysis, corrections and defence practice. From {from}. Send us your topic to begin.',
+    h1: 'Final Year Project Writing Support in Nigeria',
+    intro: 'You write your project, and we guide, correct and explain, from topic and proposal to Chapter 4 and defence. You will understand every page you submit.',
   },
   'data-analysis': {
-    title: 'Data Analysis Help for Research in Nigeria | Cee Writing',
+    title: 'Data Analysis Services for Projects and Theses in Nigeria',
     description: 'Data analysis for projects, theses and papers in SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS and EViews. We run it, report it and explain every result.',
-    h1: 'Data Analysis Help for Projects, Theses and Papers',
+    h1: 'Data Analysis Services for Projects and Theses',
     intro: 'We run the analysis, check it and explain every result, so you can write about it and defend it.',
   },
   'statement-of-purpose': {
-    title: 'Statement of Purpose Help in Nigeria From {from}',
+    title: 'Statement of Purpose Writing Help in Nigeria From {from}',
     description: "Statement of purpose help for master's and PhD applicants, built from your own story. From {from}, with 7 days of revisions. Send us your course link.",
-    h1: 'Statement of Purpose Help for Nigerian Applicants',
+    h1: 'Statement of Purpose Writing Help for Nigerian Applicants',
     intro: 'Your story already has the answer. We help you find it, structure it and say it clearly for the course you want.',
   },
   'scholarship-essay': {
@@ -51,9 +53,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     intro: 'Your story, your words. We question it, strengthen the evidence and help you answer what the panel is asking.',
   },
   'personal-statement': {
-    title: 'Personal Statement Help for Admission | Cee Writing',
+    title: 'Personal Statement Writing Help for Admission | Cee Writing',
     description: 'Personal statement support for university admission. We help you choose the right stories, structure them well and edit for clarity. See what is included.',
-    h1: 'Personal Statement Help for University Admission',
+    h1: 'Personal Statement Writing Help for University Admission',
     intro: 'We help you choose the right moments, put them in order and connect them to the course you want.',
   },
   'cv-resume-writing': {

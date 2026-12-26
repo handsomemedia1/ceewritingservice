@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { memberByName, personJsonLd } from '@/config/team';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ArticleHeader from '@/features/blog/components/ArticleHeader';
@@ -108,6 +109,8 @@ export default async function BlogPost({ params }: Props) {
     ? 'Mercy Ogunwale'
     : (post.profiles?.full_name || 'Cee Writing Hub');
 
+  const author = memberByName(authorName);
+
   // --- Roadmap awareness ---
   const roadmapMemberships = getRoadmapsForArticle(slug);
   const primaryMembership = roadmapMemberships[0] || null;
@@ -170,7 +173,7 @@ export default async function BlogPost({ params }: Props) {
     url: `https://ceewriting.com/blog/${slug}`,
     about: (post.tags || []).map((name: string) => ({ '@type': 'Thing', name })),
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.article-brief', 'h1'] },
-    author: {
+    author: author ? personJsonLd(author) : {
       '@type': authorName === 'Cee Writing Hub' ? 'Organization' : 'Person',
       name: authorName,
       url: 'https://ceewriting.com/about',

@@ -60,7 +60,7 @@ export default function TermsOfServicePage() {
               <li style={{ marginBottom: '8px' }}>Cover Letter Writing</li>
               <li style={{ marginBottom: '8px' }}>LinkedIn Profile Optimization</li>
               <li style={{ marginBottom: '8px' }}>Plagiarism Checking and Reduction</li>
-              <li style={{ marginBottom: '8px' }}>AI Content Humanizing</li>
+              <li style={{ marginBottom: '8px' }}>Human editing of AI drafts</li>
               <li style={{ marginBottom: '8px' }}>Proofreading and Editing</li>
               <li style={{ marginBottom: '8px' }}>Scholarship Application Assistance</li>
             </ul>

@@ -7,7 +7,6 @@ import HeroSection from '@/features/home/components/HeroSection';
 import Credibility from '@/features/home/components/Credibility';
 import HowWeHelp from '@/features/home/components/HowWeHelp';
 import ProofOfExpertise from '@/features/home/components/ProofOfExpertise';
-import SuccessStories from '@/features/home/components/SuccessStories';
 import HomepageTestimonials from '@/features/home/components/HomepageTestimonials';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
 import FeaturedServices from '@/features/home/components/FeaturedServices';
@@ -19,12 +18,12 @@ import Newsletter from '@/features/home/components/Newsletter';
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: 'Cee Writing | Research, Data Analysis & Academic Support',
-  description: 'Research methodology, data analysis in R, Python and SPSS, CVs, SOPs and scholarship support for students and researchers in Nigeria and worldwide.',
+  title: 'Cee Writing: Research and Writing Services in Nigeria',
+  description: 'Project and thesis support, data analysis, CVs, statements of purpose and business plans in Nigeria. Clear prices, 7 days of revisions, free consultation.',
   alternates: { canonical: 'https://ceewriting.com' },
   openGraph: {
-    title: 'Cee Writing | Research Support and Data Analysis',
-    description: 'Expert PhD research methodology, advanced statistical modeling (R, Python, SPSS), and scholarship intelligence for researchers worldwide.',
+    title: 'Cee Writing: Research and Writing Services in Nigeria',
+    description: 'Project and thesis support, data analysis, CVs, statements of purpose and business plans, with clear prices in naira.',
     url: 'https://ceewriting.com',
     siteName: 'Cee Writing',
     images: [
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
         height: 630,
       }
     ],
-    locale: 'en_US',
+    locale: 'en_NG',
     type: 'website',
   }
 };
@@ -74,7 +73,6 @@ export default function Home() {
       <EcosystemHubs />
       
       <ProofOfExpertise />
-      <SuccessStories />
       <TestimonialHighlights />
       <HomepageTestimonials />
       

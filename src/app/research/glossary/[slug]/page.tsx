@@ -2,6 +2,7 @@ import React from 'react';
 import { DEFAULT_OG_IMAGE } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { glossaryData, type GlossaryTerm } from '@/features/research/data/glossary';
+import { GLOSSARY_MORE, type GlossarySection } from '@/features/research/data/glossaryMore';
 import { serializeJsonLd } from '@/lib/jsonLd';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -17,6 +18,15 @@ function entryTitle(term: string): string {
 function entryDescription(term: GlossaryTerm): string {
   const text = `${term.term}: ${term.shortDefinition}`;
   return text.length <= 158 ? text : `${text.slice(0, 155).replace(/\s+\S*$/, '')}...`;
+}
+
+/** The section as plain text, for the FAQ data. */
+function sectionText(section: GlossarySection): string {
+  return [
+    ...(section.paragraphs ?? []),
+    ...(section.list ?? []),
+    ...(section.table?.rows.map((row) => row.map((cell, i) => (section.table!.columns[i] ? `${section.table!.columns[i]}: ${cell}` : cell)).join('; ') + '.') ?? []),
+  ].join(' ');
 }
 
 interface PageProps {
@@ -38,8 +48,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: entryTitle(termData.term),
-    description: entryDescription(termData),
+    title: GLOSSARY_MORE[slug]?.title ?? entryTitle(termData.term),
+    description: GLOSSARY_MORE[slug]?.description ?? entryDescription(termData),
     alternates: {
       canonical: `https://ceewriting.com/research/glossary/${termData.slug}`,
     },
@@ -59,6 +69,8 @@ export default async function GlossaryTermPage({ params }: PageProps) {
   if (!termData) {
     notFound();
   }
+
+  const more = GLOSSARY_MORE[slug];
 
   // Structured Data (DefinedTerm)
   const jsonLd = {
@@ -87,10 +99,11 @@ export default async function GlossaryTermPage({ params }: PageProps) {
     mainEntity: [
       { '@type': 'Question', name: `What is ${termData.term}?`, acceptedAnswer: { '@type': 'Answer', text: termData.definition } },
       ...(termData.whyItMatters ? [{ '@type': 'Question', name: `Why does ${termData.term} matter in research?`, acceptedAnswer: { '@type': 'Answer', text: termData.whyItMatters } }] : []),
+      ...(more?.sections ?? []).filter((s) => s.heading.endsWith('?')).map((s) => ({ '@type': 'Question', name: s.heading, acceptedAnswer: { '@type': 'Answer', text: sectionText(s) } })),
     ],
   };
 
-  const relatedTerms = (termData.relatedTerms ?? [])
+  const relatedTerms = (more?.relatedTerms ?? termData.relatedTerms ?? [])
     .map((slug) => glossaryData.find((candidate) => candidate.slug === slug))
     .filter((candidate): candidate is GlossaryTerm => Boolean(candidate));
 
@@ -183,6 +196,40 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                   &ldquo;{termData.example}&rdquo;
                 </div>
               </section>
+            )}
+
+            {more?.sections.map((section) => (
+              <section key={section.heading}>
+                <h2 className="font-space text-xl font-bold text-white">{section.heading}</h2>
+                {section.paragraphs?.map((p) => (
+                  <p key={p.slice(0, 40)} className="mt-3 text-base leading-relaxed text-[#AAAAAA] font-inter">{p}</p>
+                ))}
+                {section.list && (
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-relaxed text-[#AAAAAA] font-inter marker:text-[#C5A059]">
+                    {section.list.map((item) => <li key={item}>{item}</li>)}
+                  </ol>
+                )}
+                {section.table && (
+                  <div className="mt-4 overflow-x-auto">
+                    <table className="w-full min-w-[480px] border-collapse text-left text-sm sm:text-base font-inter">
+                      <thead>
+                        <tr>{section.table.columns.map((c, i) => <th key={i} scope="col" className="border-b border-[rgba(197,160,89,0.4)] py-2.5 pr-4 font-semibold text-[#C5A059]">{c}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row[0]}>{row.map((cell, i) => <td key={i} className={`border-b border-white/[0.07] py-3 pr-4 align-top leading-relaxed ${i === 0 ? 'text-white' : 'text-[#AAAAAA]'}`}>{cell}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            ))}
+
+            {more && (
+              <ul className="space-y-2 text-base font-inter">
+                {more.links.map((l) => <li key={l.href}><Link href={l.href} className="text-[#C5A059] underline">{l.label}</Link></li>)}
+              </ul>
             )}
 
             {/* Common Mistakes */}

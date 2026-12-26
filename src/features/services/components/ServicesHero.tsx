@@ -72,7 +72,7 @@ export default function ServicesHero() {
           <h1
             className="font-space animate-fade-in-up"
             style={{
-              fontSize: 'clamp(42px, 6vw, 84px)',
+              fontSize: 'clamp(36px, 5vw, 68px)',
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: '-0.02em',
@@ -81,8 +81,7 @@ export default function ServicesHero() {
               animationDelay: '0.1s',
             }}
           >
-            Research support and data analysis,<br />
-            <span style={{ color: '#C5A059' }}>from proposal to defence.</span>
+            Academic and professional <span style={{ color: '#C5A059' }}>writing services in Nigeria</span>
           </h1>
 
           <p
@@ -97,7 +96,7 @@ export default function ServicesHero() {
               animationDelay: '0.2s',
             }}
           >
-            Help for PhD, master's and final-year students, and for professionals who need a strong CV, proposal or application. We explain every step, so you can stand behind the work.
+            Thesis and project support, data analysis, CVs, statements of purpose and business plans. Every price is on the page, and we explain every step, so you can stand behind the work.
           </p>
 
           <div
@@ -152,7 +151,7 @@ export default function ServicesHero() {
                 lineHeight: 1.6,
               }}
             >
-              {['500+ Projects', 'Turnitin Verified', 'Confidential', '48hr Delivery'].join(' · ')}
+              {['500+ clients', 'Prices in naira', 'Confidential', '7 days of revisions'].join(' · ')}
             </p>
           </div>
 

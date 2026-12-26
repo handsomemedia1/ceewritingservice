@@ -3,12 +3,12 @@ import Image from 'next/image';
 
 const pillars = [
   {
-    title: 'Advanced Degree Holders',
-    desc: 'Our team holds masters and doctoral qualifications across disciplines — not simply writers but active researchers.',
+    title: 'Matched to the right person',
+    desc: 'A structural model, an interview study and a CV are different jobs. We match yours to the person who does that kind of work.',
   },
   {
-    title: 'Human Reviewed, Always',
-    desc: 'Every deliverable is reviewed by a senior expert before it leaves our desk. Automated outputs never reach you.',
+    title: 'Checked by a person',
+    desc: 'A person checks every piece of work before it is delivered. We may use software for checking and formatting, but people make the decisions.',
   },
   {
     title: 'Full Confidentiality',

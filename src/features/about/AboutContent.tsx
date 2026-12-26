@@ -5,7 +5,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
-import { SITE_EMAIL, WHATSAPP_CTA_NOTE } from '@/config/site';
+import { GOOGLE_PROFILE_URL, SITE_EMAIL, WHATSAPP_CTA_NOTE } from '@/config/site';
+import { TEAM } from '@/config/team';
 
 /*
  * About page. Written in the first person plural ("we"): Cee Writing is presented as a team, not one person.
@@ -22,7 +23,7 @@ const body: React.CSSProperties = { fontSize: '17px', lineHeight: 1.85, color: '
 
 const STATS = [
   { num: '500+', label: 'Clients supported' },
-  { num: '2,000+', label: 'Documents delivered' },
+  { num: '7 days', label: 'Revisions included' },
   { num: '6+', label: 'Countries served' },
   { num: '2023', label: 'Founded' },
 ];
@@ -121,6 +122,27 @@ export default function AboutContent() {
               We work as a team of researchers, data analysts and editors. Each project is matched to the right person, whether that is structural equation modelling, panel econometrics, qualitative analysis or a careful academic edit, and every piece of work is checked before it is delivered.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* People */}
+      <section style={{ padding: `0 ${PAD_X} ${SECTION_Y}` }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <p className="font-space" style={eyebrow}>The people</p>
+          <h2 className="font-space" style={h2}>Names you can ask for</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '16px', marginTop: '36px' }}>
+            {TEAM.map((m) => (
+              <article key={m.id} id={m.id} style={{ border: '1px solid rgba(197,160,89,0.25)', backgroundColor: '#111', padding: 'clamp(22px, 3vw, 32px)', scrollMarginTop: '110px' }}>
+                {m.photo && <Image src={m.photo} alt={m.name} width={96} height={96} style={{ width: '96px', height: '96px', objectFit: 'cover', borderRadius: '50%', marginBottom: '20px' }} />}
+                <h3 className="font-space" style={{ fontSize: '21px', fontWeight: 700, margin: 0 }}>{m.name}</h3>
+                <p className="font-space" style={{ fontSize: '13px', fontWeight: 700, color: GOLD, margin: '8px 0 0' }}>{m.role}</p>
+                <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.75, color: '#A8A8A8', margin: '14px 0 0' }}>{m.bio}</p>
+              </article>
+            ))}
+          </div>
+          <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.75, color: '#A8A8A8', margin: '24px 0 0' }}>
+            Want to check us first? <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" style={{ color: GOLD }}>Read our Google reviews</a>, or <Link href="/writing-services-ibadan" style={{ color: GOLD }}>meet us in Ibadan</Link> by appointment.
+          </p>
         </div>
       </section>
 

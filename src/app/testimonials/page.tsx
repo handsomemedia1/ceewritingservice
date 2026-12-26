@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ceewriting.com/testimonials' },
   openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Real Client Results | Cee Writing Hub Testimonials',
-    description: '500+ delivered projects. See what clients say about our writing, plagiarism, CV, and scholarship services.',
+    description: 'Read what clients say about our data analysis, editing, CV and research support, and see our reviews on Google.',
     type: 'website',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1 } },
@@ -27,6 +27,8 @@ export const revalidate = 3600;
 
 export default async function TestimonialsPage() {
   const published = await getPublishedTestimonials();
+  const rated = published.filter((t) => t.verified && t.rating);
+  const average = rated.length ? rated.reduce((sum, t) => sum + t.rating, 0) / rated.length : 0;
   return (
     <main style={{ backgroundColor: '#0A0A0A', minHeight: '100vh' }}>
       <Navbar />
@@ -92,11 +94,11 @@ export default async function TestimonialsPage() {
           }}
         >
           {[
-            { num: '500+', label: 'Projects Delivered' },
-            { num: '100%', label: 'Human-Written Work' },
-            { num: '4.9/5', label: 'Average Rating' },
-            { num: '0%', label: 'Plagiarism Rate' },
-          ].map((stat, i) => (
+            { num: '500+', label: 'Clients since 2023' },
+            // Worked out from the verified stories on this page, never typed in.
+            ...(rated.length ? [{ num: `${average.toFixed(1)}/5`, label: `Average of ${rated.length} verified stories below` }] : []),
+            { num: '7 days', label: 'Of revisions included' },
+          ].map((stat, i, all) => (
             <div
               key={stat.label}
               style={{
@@ -104,11 +106,11 @@ export default async function TestimonialsPage() {
                 paddingTop: '40px',
                 paddingBottom: '24px',
                 paddingRight: '40px',
-                borderRight: i < 3 ? '1px solid rgba(197,160,89,0.08)' : 'none',
+                borderRight: i < all.length - 1 ? '1px solid rgba(197,160,89,0.08)' : 'none',
               }}
             >
               <div className="font-space" style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, color: '#C5A059', marginBottom: '8px' }}>{stat.num}</div>
-              <div className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#555555' }}>{stat.label}</div>
+              <div className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A8A8A' }}>{stat.label}</div>
             </div>
           ))}
         </div>
@@ -144,7 +146,7 @@ export default async function TestimonialsPage() {
                 Your Turn
               </p>
               <h2 className="font-space" style={{ fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#EAEAEA', marginBottom: '20px' }}>
-                Worked with us before?<br />We'd love to hear from you.
+                Worked with us before?<br />We&apos;d love to hear from you.
               </h2>
               <p className="font-inter" style={{ fontSize: '17px', lineHeight: 1.8, color: '#888888', fontWeight: 300 }}>
                 Tell us how it went. You choose whether we show your full name, just your initial, or nothing at all. Your contact details are only used to verify you.

@@ -5,6 +5,7 @@ import { createClient } from '@/utils/supabase/public';
 import { resolveArticleImage } from '@/lib/articleContent';
 import { displayTopic } from '@/config/articleTopics';
 import { LEGACY_LINKS } from '@/config/legacyLinks.mjs';
+import { memberByName } from '@/config/team';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 interface RelatedPost {
@@ -73,6 +74,7 @@ function formatDate(dateStr: string) {
 export default async function ArticleFooter({
   authorName, currentPostId, tags, topicPillar, referencesText, prevPost, nextPost,
 }: ArticleFooterProps) {
+  const author = memberByName(authorName);
   const relatedPosts = tags && tags.length > 0
     ? await getRelatedPosts(currentPostId, tags)
     : [];
@@ -128,10 +130,10 @@ export default async function ArticleFooter({
             Written by
           </p>
           <p className="font-space" style={{ fontSize: '20px', fontWeight: 700, color: '#EAEAEA', marginBottom: '12px' }}>
-            {authorName}
+            {author ? <Link href={`/about#${author.id}`} style={{ color: 'inherit' }}>{authorName}</Link> : authorName}
           </p>
           <p className="font-inter" style={{ fontSize: '15px', lineHeight: 1.7, color: '#888888', fontWeight: 300 }}>
-            Expert consultant at Cee Writing Hub specialising in academic writing, research methodology, and scholarship strategy.
+            {author?.bio ?? 'Writes for the Cee Writing Knowledge Hub.'}
           </p>
         </div>
       </div>

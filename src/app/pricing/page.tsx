@@ -6,13 +6,13 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { DEFAULT_OG_IMAGE, WHATSAPP_CTA_NOTE } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
-import { priceOffer } from '@/lib/servicePricing';
+import { priceAnswer, priceOffer } from '@/lib/servicePricing';
 import { getPricedServices } from '@/features/buyer/data';
 import { PRIORITY_SERVICE_SLUGS } from '@/features/services/priority';
 
 export const revalidate = 1800;
 
-const TITLE = 'Project, Thesis and Data Analysis Prices | Cee Writing';
+const TITLE = 'Project Writing, Thesis and Data Analysis Prices in Nigeria';
 const DESCRIPTION = "See what it costs: PhD, master's and final year project support, data analysis, CVs and statements of purpose. Clear price ranges and a free consultation.";
 
 export const metadata: Metadata = {
@@ -32,6 +32,8 @@ const FAQS = [
   { q: 'Why is the price a range?', a: 'The final price depends on the length of the work, how complex it is and how soon you need it. We confirm the exact amount with you before any work starts, so there are no surprises.' },
   { q: 'Is the consultation free?', a: 'Yes. Send us your requirements on WhatsApp and we tell you what is needed, the timeline and the exact price, with no obligation.' },
   { q: 'Do revisions cost extra?', a: 'Revisions within 7 days of delivery that relate to your original requirements are included.' },
+  { q: 'When do I pay?', a: 'We agree the scope, the date and the price first. Payment is then made before work starts, unless we have agreed another arrangement with you. You can pay by bank transfer, or ask us for other methods.' },
+  { q: 'Can I get a refund?', a: 'You can ask for a refund within 14 days of delivery. We review each case. Reasons include work delivered after the agreed date without notice, work that is fundamentally different from what you asked for, or a payment made twice. We do not refund work you have already accepted after revisions or submitted. The full rule is in our terms.' },
   { q: 'Do you work with clients outside Nigeria?', a: 'Yes. Prices are listed in naira; if you are paying from abroad, ask us for the amount in your currency during the consultation.' },
 ];
 
@@ -50,6 +52,20 @@ export default async function PricingPage() {
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
   });
 
+  // Answers the price questions people type, always with the live price.
+  const PRICE_QUESTIONS: [string, string][] = [
+    ['bsc-project-writing-undergraduate', 'How much does final year project support cost in Nigeria?'],
+    ['data-analysis', 'How much does data analysis cost in Nigeria?'],
+    ['cv-resume-writing', 'How much does CV writing cost in Nigeria?'],
+  ];
+  const faqs = [
+    ...PRICE_QUESTIONS.flatMap(([slug, q]) => {
+      const s = services.find((x) => x.slug === slug);
+      return s?.price ? [{ q, a: priceAnswer(s.name, s.price) }] : [];
+    }),
+    ...FAQS,
+  ];
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -65,7 +81,7 @@ export default async function PricingPage() {
       },
       {
         '@type': 'FAQPage',
-        mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
     ],
   };
@@ -77,8 +93,8 @@ export default async function PricingPage() {
       <section style={{ padding: `clamp(120px, 16vw, 170px) ${PAD_X} clamp(40px, 6vw, 70px)` }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: GOLD }}>Pricing</p>
-          <h1 className="font-space" style={{ fontSize: 'clamp(34px, 6vw, 60px)', fontWeight: 700, lineHeight: 1.1, margin: '18px 0 0' }}>
-            Clear prices. <span style={{ color: GOLD }}>No surprises.</span>
+          <h1 className="font-space" style={{ fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: 700, lineHeight: 1.1, margin: '18px 0 0' }}>
+            Project, thesis, data analysis and CV <span style={{ color: GOLD }}>prices in Nigeria</span>
           </h1>
           <p className="font-inter" style={{ fontSize: 'clamp(17px, 2vw, 20px)', lineHeight: 1.7, color: '#B5B5B5', fontWeight: 300, margin: '22px 0 0', maxWidth: '760px' }}>
             Every service and its price range in one place. Your exact price depends on length, complexity and deadline, and is confirmed with you before any work starts.
@@ -114,7 +130,7 @@ export default async function PricingPage() {
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <h2 className="font-space" style={{ fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: 700, margin: 0 }}>Questions about pricing</h2>
           <div style={{ marginTop: '28px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            {FAQS.map((f) => (
+            {faqs.map((f) => (
               <details key={f.q} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '22px 0' }}>
                 <summary className="font-space" style={{ cursor: 'pointer', fontSize: '18px', fontWeight: 600, lineHeight: 1.45 }}>{f.q}</summary>
                 <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.8, color: '#A8A8A8', margin: '14px 0 0' }}>{f.a}</p>
@@ -122,7 +138,7 @@ export default async function PricingPage() {
             ))}
           </div>
           <p className="font-inter" style={{ marginTop: '36px', fontSize: '16px', color: '#9A9A9A', lineHeight: 1.8 }}>
-            Not sure which service you need? <Link href="/help" style={{ color: GOLD, textDecoration: 'none' }}>Find help by situation or software</Link>.
+            Not sure which service you need? <Link href="/help" style={{ color: GOLD, textDecoration: 'none' }}>Find help by situation or software</Link>. Read our <Link href="/terms" style={{ color: GOLD, textDecoration: 'none' }}>payment, revision and refund terms</Link>.
           </p>
         </div>
       </section>

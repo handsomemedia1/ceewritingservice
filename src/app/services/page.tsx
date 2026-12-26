@@ -19,8 +19,8 @@ import { sortServicesByValue } from '@/features/services/priority';
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: 'PhD, Master\'s & Project Support, Data Analysis | Cee Writing',
-  description: 'PhD thesis and MSc dissertation support, data analysis in SPSS, Stata, R and Python, final-year projects, plus CVs, SOPs and proposals. Prices in naira.',
+  title: 'Academic and Professional Writing Services in Nigeria',
+  description: 'Writing services in Nigeria for students and professionals: thesis and project support, data analysis, CVs, SOPs and business plans. All prices in naira.',
   alternates: { canonical: 'https://ceewriting.com/services' },
   openGraph: {
     title: 'Professional Writing, Research & Data Analysis | Cee Writing',

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGE } from '@/config/site';
+import { TEAM, personJsonLd } from '@/config/team';
 import AboutContent from '@/features/about/AboutContent';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { serializeJsonLd } from '@/lib/jsonLd';
@@ -18,13 +19,18 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  '@id': 'https://ceewriting.com/about#page',
-  url: 'https://ceewriting.com/about',
-  name: TITLE,
-  description: DESCRIPTION,
-  about: { '@id': 'https://ceewriting.com/#organization' },
-  mainEntity: { '@id': 'https://ceewriting.com/#organization' },
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': 'https://ceewriting.com/about#page',
+      url: 'https://ceewriting.com/about',
+      name: TITLE,
+      description: DESCRIPTION,
+      about: { '@id': 'https://ceewriting.com/#organization' },
+      mainEntity: { '@id': 'https://ceewriting.com/#organization' },
+    },
+    ...TEAM.map(personJsonLd),
+  ],
 };
 
 export default function AboutPage() {

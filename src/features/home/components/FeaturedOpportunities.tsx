@@ -14,9 +14,9 @@ export default async function FeaturedOpportunities() {
   const opportunities = [];
 
   opportunities.push({
-    type: 'Scholarship Track',
-    title: scholarshipRes.data?.name || 'Chevening Scholarship 2026',
-    tag: scholarshipRes.data ? 'New' : 'Open Now',
+    type: 'Free readiness check',
+    title: scholarshipRes.data?.name || 'Are you ready for that scholarship?',
+    tag: 'Free tool',
     href: scholarshipRes.data ? `/scholarship-check/${scholarshipRes.data.slug}` : '/scholarship-check',
     index: '01',
   });
@@ -50,7 +50,7 @@ export default async function FeaturedOpportunities() {
   } else {
     opportunities.push({
       type: 'Professional Service',
-      title: 'Premium Data Analysis for PhD Researchers',
+      title: 'Data analysis for projects and theses',
       tag: 'Featured',
       href: '/services',
       index: '03',

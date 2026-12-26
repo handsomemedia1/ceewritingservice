@@ -14,7 +14,7 @@ const STEPS = [
   {
     number: '03',
     title: 'Quality Assurance',
-    desc: 'Every deliverable undergoes plagiarism checks, grammar review, and senior expert sign-off before it reaches you. No exceptions.',
+    desc: 'A person checks the work for accuracy, sources and grammar before it reaches you.',
   },
   {
     number: '04',

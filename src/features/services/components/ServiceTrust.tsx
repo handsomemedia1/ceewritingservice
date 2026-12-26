@@ -16,9 +16,9 @@ function trustGlyph(value: string): IconName {
 export default function ServiceTrust({ trustIndicators }: ServiceTrustProps) {
   // Fallback default trust indicators if none provided
   const items = trustIndicators && trustIndicators.length > 0 ? trustIndicators : [
-    { icon: 'lock', title: '100% Confidential', desc: 'Strict non-disclosure agreements for all client data and documents.' },
+    { icon: 'lock', title: 'Your files stay private', desc: 'We use your data and documents only for your work.' },
     { icon: 'eye', title: 'Human Review', desc: 'Every document undergoes rigorous multi-stage human review.' },
-    { icon: 'shield', title: 'Plagiarism Free', desc: 'Verified with genuine Turnitin similarity reports.' }
+    { icon: 'shield', title: 'Real reports only', desc: 'Similarity reports come from genuine tools, and we explain what they show.' }
   ];
 
   return (

@@ -21,6 +21,19 @@ const DESCRIPTIONS: Record<string, string> = {
   'phd-thesis-writing-doctoral': 'Support with design, analysis, chapter reviews, corrections and viva for doctoral researchers.',
 };
 
+/**
+ * Names that replace the stored one, so the price list promises what the service pages promise:
+ * support, analysis and editing, not work written for a student to submit.
+ */
+const NAMES: Record<string, string> = {
+  'phd-thesis-writing-doctoral': 'PhD Thesis Support',
+  'msc-project-dissertation-writing-postgraduate': 'Master’s Thesis and Dissertation Support',
+  'bsc-project-writing-undergraduate': 'Final Year Project Support',
+  'ai-content-humanizing': 'Human Editing of AI Drafts',
+  'plagiarism-ai-detection': 'Plagiarism and AI Check',
+  'recommendation-letter-writing': 'Recommendation Letter Draft',
+};
+
 /** Sold but not yet a row in the database. A database row with the same slug wins. */
 const CODE_SERVICES = [
   {
@@ -39,7 +52,7 @@ const CODE_SERVICES = [
 /** The new service joins the same category as this one. */
 const BUSINESS_SIBLING = 'business-proposal';
 
-type Row = { slug?: string | null; desc_text?: string | null };
+type Row = { slug?: string | null; name?: string | null; desc_text?: string | null };
 
 /** One row of the services table, read with select('*'). The rich columns do not exist yet, so all are optional. */
 export type ServiceRow = Partial<ServiceDetail> & Pick<ServiceDetail, 'id' | 'name' | 'slug' | 'desc_text'> & {
@@ -50,7 +63,8 @@ export type ServiceRow = Partial<ServiceDetail> & Pick<ServiceDetail, 'id' | 'na
 
 export function correctService<T extends Row>(service: T): T {
   const text = service.slug ? DESCRIPTIONS[service.slug] : undefined;
-  return text ? { ...service, desc_text: text } : service;
+  const name = service.slug ? NAMES[service.slug] : undefined;
+  return { ...service, ...(text ? { desc_text: text } : {}), ...(name ? { name } : {}) };
 }
 
 /** All services for a public list: stored rows with corrected text, plus the ones kept in code. */

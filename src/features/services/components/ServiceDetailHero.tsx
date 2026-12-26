@@ -74,7 +74,7 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
             )}
             <div className="flex items-center gap-2">
               <span className="w-1 h-1 bg-gold rounded-full" />
-              100% Confidential
+              Your files stay private
             </div>
           </div>
         </div>

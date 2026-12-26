@@ -3,7 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-// 3 real screenshot excerpts for the homepage strip
+// Real screenshot excerpts for the homepage strip
 const SNAPSHOTS = [
   {
     src: '/testimonials/media_1786058442462.png',
@@ -12,10 +12,10 @@ const SNAPSHOTS = [
     quote: 'Very good work. Keep my contact for future work and referring.',
   },
   {
-    src: '/testimonials/media_1786061186325.png',
-    alt: 'Client: The 0% AI is shocking them.',
-    service: 'AI Humanizing',
-    quote: 'The AI check you did for me... The 0% AI is shocking them.',
+    src: '/testimonials/media_1786058478205.png',
+    alt: 'Client: You are a lifesaver. I truly appreciate this.',
+    service: 'Academic Support',
+    quote: "You're a lifesaver... I truly appreciate this and I'll reach out later when I have more questions.",
   },
   {
     src: '/testimonials/media_1786058465056.png',
@@ -72,7 +72,7 @@ export default function HomepageTestimonials() {
                 lineHeight: 1.08, letterSpacing: '-0.02em', color: '#EAEAEA',
               }}
             >
-              Don't take our word for it.<br />
+              Don&apos;t take our word for it.<br />
               <span style={{ color: '#C5A059' }}>Take theirs.</span>
             </h2>
           </div>
@@ -152,7 +152,7 @@ export default function HomepageTestimonials() {
                   color: '#AAAAAA', fontWeight: 300, fontStyle: 'italic',
                 }}
               >
-                "{s.quote}"
+                &ldquo;{s.quote}&rdquo;
               </p>
             </div>
           ))}
@@ -189,7 +189,7 @@ export default function HomepageTestimonials() {
             className="font-space"
             style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555555' }}
           >
-            500+ satisfied clients
+            500+ clients since 2023
           </span>
         </div>
       </div>

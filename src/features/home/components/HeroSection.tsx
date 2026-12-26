@@ -90,9 +90,7 @@ export default function HeroSection() {
               animationDelay: '0.4s',
             }}
           >
-            Advanced Research.<br />
-            <span className="text-gradient-gold">Data Analysis.</span><br />
-            Academic Excellence.
+            Research, <span className="text-gradient-gold">data analysis</span> and writing services in Nigeria
           </h1>
 
           {/* Sub */}
@@ -108,7 +106,7 @@ export default function HeroSection() {
               animationDelay: '0.6s',
             }}
           >
-            Elevate your academic journey with expert PhD research methodology, advanced statistical modeling (R, Python, SPSS, EViews), and strategic scholarship intelligence.
+            Stuck on a project, thesis or Chapter 4? Need a CV, a statement of purpose or a business plan? Tell us where you are. We explain what it needs, how long it takes and the exact price before any work starts.
           </p>
 
           {/* CTAs */}
@@ -118,12 +116,12 @@ export default function HeroSection() {
           >
             <WhatsAppButton placement="hero" style={{ padding: '18px 28px', fontSize: '14px' }} />
             <Link
-              href="/research"
+              href="/services"
               onClick={() => trackEvent('explore_research_support_clicked')}
               className="btn-secondary group"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
             >
-              <span>Explore Research Support</span>
+              <span>See services and prices</span>
               <svg
                 style={{ width: '16px', height: '16px' }}
                 fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}

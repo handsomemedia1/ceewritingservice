@@ -30,6 +30,7 @@ const EXPLORE = [
   { name: 'Researchers Community', href: '/researchers-hub' },
   { name: 'Academic Glossary', href: '/research/glossary' },
   { name: 'Tools Workspace', href: '/tools' },
+  { name: 'Which Statistical Test?', href: '/tools/statistical-test-selector' },
   { name: 'Knowledge Hub', href: '/blog' },
   { name: 'Scholarship Readiness', href: '/scholarship-check' },
   { name: 'Research Repository', href: '/repository' },
@@ -80,7 +81,7 @@ export default function Footer() {
               className="font-inter"
               style={{ fontSize: '14px', lineHeight: 1.8, color: '#666666', fontWeight: 300, maxWidth: '260px', marginBottom: '32px' }}
             >
-              Nigeria's trusted academic writing, editing, and plagiarism service — serving students and professionals globally.
+              Research support, data analysis and writing services in Nigeria. Based in Ibadan, online everywhere.
             </p>
             {/* Contact strip */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

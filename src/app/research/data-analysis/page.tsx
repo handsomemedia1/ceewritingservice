@@ -7,8 +7,8 @@ import FAQClient from '@/components/FAQ';
 import ArticleGrid from '@/features/blog/components/ArticleGrid';
 
 export const metadata: Metadata = {
-  title: 'Data Analysis Hub | SPSS, R, Python, Stata',
-  description: 'Master quantitative and qualitative data analysis. Software-specific methodologies, tutorials, and interpretation guides.',
+  title: 'Data Analysis Guides: SPSS, R, Python and Excel',
+  description: 'Free data analysis guides for students and researchers. Learn to clean data, choose a test and explain results in SPSS, R, Python and Excel.',
   alternates: { canonical: 'https://ceewriting.com/research/data-analysis' },
 };
 
@@ -46,10 +46,13 @@ export default async function DataAnalysisHubPage({
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-text-primary mb-6">
-             Software-Specific Methodologies
+             Data analysis guides: SPSS, R, Python and Excel
           </h1>
           <p className="text-lg text-muted max-w-2xl mx-auto mb-10">
-            Select your statistical package to view tailored tutorials, data preparation guides, and result interpretation frameworks.
+            Free guides you can follow with your own data. Not sure what to use? Read{' '}
+            <Link href="/blog/spss-vs-r-vs-python-for-phd-research" className="text-gold underline">which software to choose</Link>, or{' '}
+            <Link href="/tools/statistical-test-selector" className="text-gold underline">find your statistical test</Link>. If you want us to run it with you, see our{' '}
+            <Link href="/services/data-analysis" className="text-gold underline">data analysis service and prices</Link>.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">

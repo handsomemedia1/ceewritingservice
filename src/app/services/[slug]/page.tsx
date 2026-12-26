@@ -23,6 +23,7 @@ import ServicePricing from '@/features/services/components/ServicePricing';
 import ServiceFAQs from '@/features/services/components/ServiceFAQs';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
 import { SERVICE_PAGE_TESTIMONIALS } from '@/features/testimonials/config';
+import SampleAnalysis from '@/features/services/components/SampleAnalysis';
 import ServiceHelpLinks from '@/features/buyer/ServiceHelpLinks';
 import { SERVICE_SEO, fillPrice } from '@/features/services/seo';
 import { SERVICE_CONTENT } from '@/features/services/content';
@@ -181,6 +182,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <ServiceDetailHero service={service} />
       {content && <ServiceOverview content={content} />}
+      {slug === 'data-analysis' && <SampleAnalysis />}
       <ServiceTargetAudience audiences={service.target_audience || []} />
       <ServiceDeliverables deliverables={service.deliverables || []} />
       <ServiceHelpLinks slug={slug} />
@@ -192,7 +194,9 @@ export default async function ServiceDetailPage({ params }: Props) {
       <TestimonialHighlights
         services={SERVICE_PAGE_TESTIMONIALS[slug] ?? []}
         serviceName={SERVICE_PAGE_TESTIMONIALS[slug]?.length === 1 ? service.name : undefined}
-        onlyMatching={!isAcademic || Boolean(content?.quote)}
+        // An undergraduate's review does not help a PhD candidate decide.
+        levels={slug === 'phd-thesis-writing-doctoral' ? ['masters', 'phd'] : undefined}
+        onlyMatching={!isAcademic || Boolean(content?.quote) || slug === 'phd-thesis-writing-doctoral'}
       />
       {service.pricing_tiers && <ServicePricing tiers={service.pricing_tiers} serviceName={service.name} />}
       <ServiceFAQs faqs={service.faqs || []} />

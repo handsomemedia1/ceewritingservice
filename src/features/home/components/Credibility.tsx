@@ -2,13 +2,13 @@ import React from 'react';
 
 export default function Credibility() {
   const pillars = [
-    { value: "500+", label: "Projects Delivered", sub: "Nigeria, UK & diaspora" },
-    { value: "100%", label: "Human-Written", sub: "Zero AI in final copy" },
-    { value: "0%", label: "Plagiarism Rate", sub: "Turnitin-verified" },
-    { value: "48hr", label: "Turnaround", sub: "Standard engagements" },
+    { value: "500+", label: "Clients", sub: "In Nigeria and abroad, since 2023" },
+    { value: "8", label: "Analysis packages", sub: "From SPSS and Stata to NVivo" },
+    { value: "7 days", label: "Of revisions", sub: "Included after delivery" },
+    { value: "Free", label: "Consultation", sub: "Exact price before work starts" },
   ];
 
-  const tools = ['SPSS', 'Stata', 'R Studio', 'Python', 'EViews', 'NVivo', 'Excel'];
+  const tools = ['SPSS', 'Stata', 'R', 'Python', 'EViews', 'NVivo', 'SmartPLS', 'AMOS'];
 
   return (
     <section
@@ -58,8 +58,8 @@ export default function Credibility() {
               color: '#EAEAEA',
             }}
           >
-            World-class expertise.<br />
-            <span style={{ color: '#C5A059' }}>Absolute integrity.</span>
+            Work you can explain.<br />
+            <span style={{ color: '#C5A059' }}>Prices you can see.</span>
           </h2>
         </div>
         <p
@@ -74,7 +74,7 @@ export default function Credibility() {
             paddingBottom: '8px',
           }}
         >
-          We combine post-graduate academic rigour with responsible methodology to deliver work that meets the highest global standards — every single time.
+          A good result is no use if you cannot explain it to your supervisor, a recruiter or a bank. We show you what we did and why, and we never invent data, experience or results.
         </p>
       </div>
 

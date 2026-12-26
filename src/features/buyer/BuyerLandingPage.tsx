@@ -4,10 +4,11 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights';
+import SampleAnalysis from '@/features/services/components/SampleAnalysis';
 import { ClientQuoteCard } from '@/features/services/components/ServiceSpecifics';
 import { WHATSAPP_CTA_NOTE } from '@/config/site';
 import { serializeJsonLd } from '@/lib/jsonLd';
-import { priceOffer } from '@/lib/servicePricing';
+import { priceAnswer, priceOffer } from '@/lib/servicePricing';
 import { buyerPageBySlug, type BuyerPage } from './content';
 import { getPricedServices } from './data';
 
@@ -51,6 +52,9 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
   const priceService = page.priceService ? services.find((s) => s.slug === page.priceService) : undefined;
   const price = priceService?.price ?? null;
   const priceText = price ? `${price.label}` : page.priceNote;
+  const faqs = page.priceQuestion && price
+    ? [{ q: page.priceQuestion, a: priceAnswer(priceService!.name, price) }, ...page.faqs]
+    : page.faqs;
   const url = `${BASE}${page.path}`;
   const crumbs = breadcrumb(page);
   const related = page.related.map(buyerPageBySlug).filter((p): p is BuyerPage => Boolean(p));
@@ -75,7 +79,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,
-        mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
       {
         '@type': 'BreadcrumbList',
@@ -173,6 +177,8 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
         </div>
       </section>
 
+      {page.showSample && <SampleAnalysis />}
+
       {/* Deliverables + what to send */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
         <div className="grid grid-cols-1 md:grid-cols-2" style={{ maxWidth: '1100px', margin: '0 auto', gap: 'clamp(40px, 6vw, 80px)' }}>
@@ -232,7 +238,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       </section>
 
       {page.quote && <ClientQuoteCard quote={page.quote} />}
-      <TestimonialHighlights services={page.testimonials} serviceName={page.kind === 'hire' ? undefined : page.name} onlyMatching={Boolean(page.quote)} />
+      <TestimonialHighlights services={page.testimonials} levels={page.testimonialLevels} serviceName={page.kind === 'hire' ? undefined : page.name} onlyMatching={Boolean(page.quote || page.testimonialLevels)} />
 
       {/* FAQ */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
@@ -240,7 +246,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
           <p className="font-space" style={eyebrowStyle}>Questions</p>
           <h2 className="font-space" style={h2Style}>Frequently asked questions</h2>
           <div style={{ marginTop: '36px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            {page.faqs.map((f) => (
+            {faqs.map((f) => (
               <details key={f.q} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '22px 0' }}>
                 <summary className="font-space" style={{ cursor: 'pointer', fontSize: '18px', fontWeight: 600, color: '#EAEAEA', lineHeight: 1.45 }}>{f.q}</summary>
                 <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.8, color: '#A8A8A8', margin: '14px 0 0' }}>{f.a}</p>
