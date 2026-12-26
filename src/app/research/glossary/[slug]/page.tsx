@@ -16,7 +16,8 @@ function entryTitle(term: string): string {
 }
 
 function entryDescription(term: GlossaryTerm): string {
-  const text = `${term.term}: ${term.shortDefinition}`;
+  const base = `${term.term}: ${term.shortDefinition}`;
+  const text = base.length < 90 ? `${base} See a simple example and the mistakes students make.` : base;
   return text.length <= 158 ? text : `${text.slice(0, 155).replace(/\s+\S*$/, '')}...`;
 }
 
@@ -123,14 +124,14 @@ export default async function GlossaryTermPage({ params }: PageProps) {
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#777777] font-space"
+            className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9A9A9A] font-space"
           >
             <Link href="/" className="hover:text-[#C5A059] transition-colors">Home</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <Link href="/research" className="hover:text-[#C5A059] transition-colors">Research</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <Link href="/research/glossary" className="hover:text-[#C5A059] transition-colors">Glossary</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <span className="text-[#C5A059]">{termData.term}</span>
           </nav>
 
@@ -210,7 +211,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                   </ol>
                 )}
                 {section.table && (
-                  <div className="mt-4 overflow-x-auto">
+                  <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Comparison table">
                     <table className="w-full min-w-[480px] border-collapse text-left text-sm sm:text-base font-inter">
                       <thead>
                         <tr>{section.table.columns.map((c, i) => <th key={i} scope="col" className="border-b border-[rgba(197,160,89,0.4)] py-2.5 pr-4 font-semibold text-[#C5A059]">{c}</th>)}</tr>

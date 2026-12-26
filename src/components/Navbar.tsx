@@ -100,6 +100,7 @@ export default function Navbar() {
         }}
       >
         <nav
+          aria-label="Main"
           style={{
             pointerEvents: 'auto',
             display: 'flex',
@@ -120,9 +121,9 @@ export default function Navbar() {
           }}
         >
           {/* Logo */}
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
+          <Link href="/" aria-label="Cee Writing home" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
             <Image
-              src="/logo.png" alt="Cee Writing"
+              src="/logo.png" alt=""
               width={36}
               height={36}
               priority
@@ -280,11 +281,13 @@ export default function Navbar() {
           paddingBottom: '48px',
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? 'auto' : 'none',
-          transition: 'opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+          // Hidden, not only transparent, so keyboards and screen readers skip a closed menu.
+          visibility: menuOpen ? 'visible' : 'hidden',
+          transition: 'opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s',
           overflowY: 'auto',
         }}
       >
-        <nav style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <nav aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
           {allLinks.map((link, i) => {
             const isActive = pathname === link.href;
             return (

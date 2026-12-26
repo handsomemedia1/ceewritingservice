@@ -26,7 +26,7 @@ export default function ShareTestimonialPage() {
       <section style={{ paddingTop: '150px', paddingBottom: '100px', paddingLeft: 'clamp(20px, 6vw, 100px)', paddingRight: 'clamp(20px, 6vw, 100px)' }}>
         <div style={{ maxWidth: '880px', margin: '0 auto' }}>
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Testimonials', href: '/testimonials' }, { label: 'Share yours', href: '/testimonials/share' }]} />
-          <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.7)', margin: '24px 0 20px' }}>
+          <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', margin: '24px 0 20px' }}>
             Share your experience
           </p>
           <h1 className="font-space" style={{ fontSize: 'clamp(34px, 5.5vw, 64px)', fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.02em', color: '#EAEAEA', marginBottom: '20px' }}>

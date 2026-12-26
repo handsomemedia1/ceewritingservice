@@ -293,7 +293,7 @@ export default function GlossaryExplorer({ initialTerms }: { initialTerms: Gloss
               <section key={letter} aria-label={`Terms starting with ${letter}`} className="space-y-3">
                 <h2 className="flex items-center gap-2 border-b border-[rgba(197,160,89,0.15)] pb-2 font-space text-xl font-bold text-[#C5A059]">
                   {letter}
-                  <span className="text-xs font-semibold text-[#777777]">{terms.length}</span>
+                  <span className="text-xs font-semibold text-[#9A9A9A]">{terms.length}</span>
                 </h2>
                 {terms.map((term) => (
                   <TermCard

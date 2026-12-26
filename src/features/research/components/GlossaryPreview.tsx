@@ -26,7 +26,7 @@ export default function GlossaryPreview() {
         }}>
           The Research Glossary
         </h2>
-        <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.5)', lineHeight: 1.7, marginBottom: '40px', maxWidth: '640px', marginInline: 'auto' }}>
+        <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.7, marginBottom: '40px', maxWidth: '640px', marginInline: 'auto' }}>
           Demystify concepts like &ldquo;heteroscedasticity,&rdquo; &ldquo;p-value,&rdquo; or &ldquo;epistemology.&rdquo; Explore 156 peer-reviewed academic definitions with real-world research examples.
         </p>
 

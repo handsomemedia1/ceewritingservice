@@ -5,9 +5,7 @@ interface ResourcesHeroProps {
 }
 
 const STATS = [
-  { num: '830+', label: 'Downloads' },
   { num: '100%', label: 'Free, always' },
-  { num: '4.8', label: 'Avg Rating' },
 ];
 
 export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
@@ -38,7 +36,7 @@ export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '32px',
             }}
           >
@@ -48,7 +46,7 @@ export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
           <h1
             className="font-space"
             style={{
-              fontSize: 'clamp(44px, 7vw, 92px)',
+              fontSize: 'clamp(38px, 6vw, 72px)',
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: '-0.02em',
@@ -56,8 +54,7 @@ export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
               marginBottom: '40px',
             }}
           >
-            Free Tools &amp;<br />
-            <span style={{ color: '#C5A059' }}>Resources.</span>
+            Free thesis checklists <span style={{ color: '#C5A059' }}>and study guides</span>
           </h1>
 
           <p
@@ -70,7 +67,7 @@ export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
               maxWidth: '640px',
             }}
           >
-            Premium templates, guides, and checklists to level up your writing and research. Completely free — no payment, no email, no catch.
+            Checklists and guides for your project or thesis. They are free, with no payment and no email needed.
           </p>
 
         </div>
@@ -104,7 +101,7 @@ export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
                   fontWeight: 700,
                   letterSpacing: '0.2em',
                   textTransform: 'uppercase',
-                  color: '#666666',
+                  color: '#9A9A9A',
                 }}
               >
                 {stat.label}
@@ -132,7 +129,7 @@ export default function ResourcesHero({ totalCount }: ResourcesHeroProps) {
                     fontWeight: 700,
                     letterSpacing: '0.2em',
                     textTransform: 'uppercase',
-                    color: '#666666',
+                    color: '#9A9A9A',
                   }}
                 >
                   Resources

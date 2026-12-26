@@ -97,12 +97,12 @@ export default function TableOfContents({ contentId }: TableOfContentsProps) {
                     onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.color = '#EAEAEA'; }}
                     onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = '#888888'; }}
                   >
-                    {item.level === 3 && <span style={{ color: 'rgba(197,160,89,0.4)', marginRight: '8px' }}>—</span>}
+                    {item.level === 3 && <span style={{ color: 'rgba(197,160,89,0.9)', marginRight: '8px' }}>—</span>}
                     {item.text}
                   </button>
                   <button
                     onClick={() => copyLink(item.id)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', color: '#555555', marginTop: '2px' }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', color: '#9A9A9A', marginTop: '2px' }}
                     title="Copy link to section"
                     onMouseEnter={(e) => { e.currentTarget.style.color = '#C5A059'; }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = '#555555'; }}

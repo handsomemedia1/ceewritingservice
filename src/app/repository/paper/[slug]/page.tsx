@@ -177,7 +177,7 @@ export default async function PaperDetailPage({ params }: Props) {
             <div className="bg-bg-card rounded-3xl p-6 shadow-xl border-2 border-border/20/30 text-center lg:sticky lg:top-28">
               <h3 className="font-bold text-text-primary mb-4">Access Full Paper</h3>
               {paper.pdf_url && <PaperDownloadButton version={paper.version_string || '1.0'} pdfUrl={paper.pdf_url} />}
-              <p className="text-xs text-text-primary/50 font-medium">
+              <p className="text-xs text-text-primary/70 font-medium">
                 Version {paper.version_string} • {paper.language}
               </p>
             </div>
@@ -200,12 +200,12 @@ export default async function PaperDetailPage({ params }: Props) {
               <h3 className="font-bold text-text-primary mb-4 text-sm uppercase tracking-widest">Details</h3>
               <dl className="space-y-4 text-sm">
                 <div>
-                  <dt className="text-text-primary/50 font-medium mb-1">Published</dt>
+                  <dt className="text-text-primary/70 font-medium mb-1">Published</dt>
                   <dd className="font-bold text-text-primary">{new Date(paper.publication_date).toLocaleDateString()}</dd>
                 </div>
                 {paper.doi && (
                   <div>
-                    <dt className="text-text-primary/50 font-medium mb-1">DOI</dt>
+                    <dt className="text-text-primary/70 font-medium mb-1">DOI</dt>
                     <dd className="font-bold text-text-primary hover:text-text-primary/70 transition-colors break-all">
                       <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer">{paper.doi}</a>
                     </dd>
@@ -213,13 +213,13 @@ export default async function PaperDetailPage({ params }: Props) {
                 )}
                 {paper.institution && (
                   <div>
-                    <dt className="text-text-primary/50 font-medium mb-1">Institution</dt>
+                    <dt className="text-text-primary/70 font-medium mb-1">Institution</dt>
                     <dd className="font-bold text-text-primary">{paper.institution}</dd>
                   </div>
                 )}
                 {paper.license && (
                   <div className="pt-4 mt-4 border-t border-border/5">
-                    <dt className="text-text-primary/50 font-medium mb-1 flex items-center gap-2">
+                    <dt className="text-text-primary/70 font-medium mb-1 flex items-center gap-2">
                       <Icon name="scale" size={16} /> License
                     </dt>
                     <dd className="text-text-primary text-xs leading-relaxed">{paper.license}</dd>

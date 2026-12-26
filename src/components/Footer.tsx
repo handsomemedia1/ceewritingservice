@@ -79,7 +79,7 @@ export default function Footer() {
             </div>
             <p
               className="font-inter"
-              style={{ fontSize: '14px', lineHeight: 1.8, color: '#666666', fontWeight: 300, maxWidth: '260px', marginBottom: '32px' }}
+              style={{ fontSize: '14px', lineHeight: 1.8, color: '#9A9A9A', fontWeight: 300, maxWidth: '260px', marginBottom: '32px' }}
             >
               Research support, data analysis and writing services in Nigeria. Based in Ibadan, online everywhere.
             </p>
@@ -133,7 +133,7 @@ export default function Footer() {
           <div>
             <p
               className="font-space"
-              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}
+              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '24px' }}
             >
               Services
             </p>
@@ -143,7 +143,7 @@ export default function Footer() {
                   <Link
                     href={item.href}
                     className="font-inter"
-                    style={{ fontSize: '14px', color: '#666666', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
+                    style={{ fontSize: '14px', color: '#9A9A9A', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
                     onMouseEnter={e => (e.currentTarget.style.color = '#EAEAEA')}
                     onMouseLeave={e => (e.currentTarget.style.color = '#666666')}
                   >
@@ -158,7 +158,7 @@ export default function Footer() {
           <div>
             <p
               className="font-space"
-              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}
+              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '24px' }}
             >
               Explore
             </p>
@@ -168,7 +168,7 @@ export default function Footer() {
                   <Link
                     href={item.href}
                     className="font-inter"
-                    style={{ fontSize: '14px', color: '#666666', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
+                    style={{ fontSize: '14px', color: '#9A9A9A', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
                     onMouseEnter={e => (e.currentTarget.style.color = '#EAEAEA')}
                     onMouseLeave={e => (e.currentTarget.style.color = '#666666')}
                   >
@@ -183,13 +183,13 @@ export default function Footer() {
           <div>
             <p
               className="font-space"
-              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}
+              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '24px' }}
             >
               Stay Updated
             </p>
             <p
               className="font-inter"
-              style={{ fontSize: '14px', lineHeight: 1.7, color: '#666666', fontWeight: 300, marginBottom: '24px' }}
+              style={{ fontSize: '14px', lineHeight: 1.7, color: '#9A9A9A', fontWeight: 300, marginBottom: '24px' }}
             >
               Free job and scholarship alerts on our Telegram channel. Nigerian, NYSC and remote jobs, plus funded scholarships.
             </p>
@@ -204,7 +204,7 @@ export default function Footer() {
                 fontWeight: 700,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: 'rgba(197,160,89,0.7)',
+                color: 'rgba(197,160,89,0.9)',
                 textDecoration: 'none',
                 transition: 'color 0.2s ease',
               }}
@@ -238,21 +238,21 @@ export default function Footer() {
       >
         <span
           className="font-inter"
-          style={{ fontSize: '12px', color: '#444444', fontWeight: 300 }}
+          style={{ fontSize: '12px', color: '#9A9A9A', fontWeight: 300 }}
         >
           © {new Date().getFullYear()} Cee Writing · All rights reserved
         </span>
         <div style={{ display: 'flex', gap: '32px', alignItems: 'center' }}>
-          <Link href="/privacy" className="font-inter" style={{ fontSize: '12px', color: '#444444', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
+          <Link href="/privacy" className="font-inter" style={{ fontSize: '12px', color: '#9A9A9A', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#EAEAEA')}
             onMouseLeave={e => (e.currentTarget.style.color = '#444444')}
           >Privacy Policy</Link>
-          <Link href="/terms" className="font-inter" style={{ fontSize: '12px', color: '#444444', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
+          <Link href="/terms" className="font-inter" style={{ fontSize: '12px', color: '#9A9A9A', textDecoration: 'none', fontWeight: 300, transition: 'color 0.2s ease' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#EAEAEA')}
             onMouseLeave={e => (e.currentTarget.style.color = '#444444')}
           >Terms of Service</Link>
-          <Link href="/data-requests" className="font-inter" style={{ fontSize: '12px', color: '#777777', textDecoration: 'none', fontWeight: 300 }}>Your Data Rights</Link>
-          <CookieSettingsButton className="font-inter" style={{ fontSize: '12px', color: '#777777', fontWeight: 300 }} />
+          <Link href="/data-requests" className="font-inter" style={{ fontSize: '12px', color: '#9A9A9A', textDecoration: 'none', fontWeight: 300 }}>Your Data Rights</Link>
+          <CookieSettingsButton className="font-inter" style={{ fontSize: '12px', color: '#9A9A9A', fontWeight: 300 }} />
         </div>
       </div>
     </footer>

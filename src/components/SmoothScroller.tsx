@@ -1,30 +1,32 @@
 "use client";
 import { useEffect } from 'react';
-import Lenis from 'lenis';
 
 export default function SmoothScroller({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // It only smooths a mouse wheel, so phones and tablets do not load or run it.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // standard ease-out curve
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
+    let frame = 0;
+    let stop: (() => void) | undefined;
+    let left = false;
+    const start = async () => {
+      const { default: Lenis } = await import('lenis');
+      if (left) return;
+      const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      const raf = (time: number) => {
+        lenis.raf(time);
+        frame = requestAnimationFrame(raf);
+      };
+      frame = requestAnimationFrame(raf);
+      stop = () => lenis.destroy();
+    };
+    window.addEventListener('wheel', start, { once: true, passive: true });
 
     return () => {
-      lenis.destroy();
+      left = true;
+      window.removeEventListener('wheel', start);
+      cancelAnimationFrame(frame);
+      stop?.();
     };
   }, []);
 

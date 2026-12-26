@@ -10,10 +10,10 @@ import { ADVERT_ENQUIRY_MESSAGE, ADVERT_FAQ, COMMUNITY_NAME, COMMUNITY_RULES, CO
 import { serializeJsonLd } from '@/lib/jsonLd';
 
 const DESCRIPTION =
-  'Find co-authors and research collaborators in Nigeria. Post the skill you need, offer your expertise, and learn to choose a journal and avoid predatory ones.';
+  'Free WhatsApp group to find co-authors and research collaborators, in Nigeria and other countries. Post the skill you need and learn to choose a journal.';
 
 export const metadata: Metadata = {
-  title: 'Find Research Collaborators and Co-Authors | Cee Researchers Hub',
+  title: 'Find Research Collaborators and Co-Authors: Free Group',
   description: DESCRIPTION,
   alternates: { canonical: PUBLISHING_PAGE_URL },
   openGraph: { images: [DEFAULT_OG_IMAGE],

@@ -61,7 +61,7 @@ export default function EcosystemHubs() {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '20px',
             }}
           >
@@ -171,7 +171,7 @@ export default function EcosystemHubs() {
                     fontWeight: 700,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: 'rgba(197,160,89,0.6)',
+                    color: 'rgba(197,160,89,0.9)',
                     transition: 'color 0.3s ease',
                   }}
                 >

@@ -25,14 +25,16 @@ const DATA_ANALYSIS_FAQS = [
   }
 ];
 
-export default async function DataAnalysisHubPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ software?: string }>
-}) {
-  const params = await searchParams;
-  const selectedSoftware = params?.software || 'all';
+const START_HERE = [
+  ['SPSS', '/blog/how-to-interpret-spss-regression-output-without-mistakes'],
+  ['R', '/blog/multiple-regression-r'],
+  ['Python', '/blog/analyse-survey-data-python-likert-scale'],
+  ['Excel', '/research/glossary/excel'],
+];
 
+export const revalidate = 1800;
+
+export default function DataAnalysisHubPage() {
   return (
     <main className="min-h-screen bg-bg-main overflow-x-hidden">
       <Navbar />
@@ -56,17 +58,9 @@ export default async function DataAnalysisHubPage({
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
-             {['all', 'spss', 'r', 'python', 'excel'].map((software) => (
-               <Link 
-                  key={software}
-                  href={`/research/data-analysis${software !== 'all' ? `?software=${software}` : ''}`}
-                  className={`px-5 py-2 rounded-full text-sm font-bold transition-all border ${
-                    selectedSoftware === software 
-                      ? 'bg-bg-main text-gold border-border' 
-                      : 'bg-transparent text-text-primary border-border/20 hover:border-border/50'
-                  }`}
-               >
-                 {software.toUpperCase()}
+             {START_HERE.map(([name, href]) => (
+               <Link key={name} href={href} className="px-5 py-2 rounded-full text-sm font-bold border border-border text-text-primary hover:border-gold">
+                 Start with {name}
                </Link>
              ))}
           </div>
@@ -76,15 +70,7 @@ export default async function DataAnalysisHubPage({
       {/* Feed Section */}
       <section className="py-24">
         <div className="container mx-auto px-6 max-w-[1280px]">
-           <ArticleGrid 
-             topicFilter="Data Analysis" 
-             subtopicFilter={
-               selectedSoftware === 'python' ? 'Python' :
-               selectedSoftware === 'spss' ? 'SPSS' :
-               selectedSoftware === 'r' ? 'R' :
-               selectedSoftware === 'excel' ? 'Excel' : undefined
-             }
-           />
+           <ArticleGrid topicFilter="Data Analysis" showViewAll={false} limit={60} />
         </div>
       </section>
 

@@ -1,9 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { createClient } from '@/utils/supabase/public';
 import { resolveArticleImage } from '@/lib/articleContent';
 import { displayTopic, tagsForTopic } from '@/config/articleTopics';
 import { LEGACY_LINKS } from '@/config/legacyLinks.mjs';
+
+/** Our own files and Supabase uploads can be served as small copies; any other host is shown as it is. */
+function canShrink(src: string): boolean {
+  return src.startsWith('/') || src.startsWith('https://tsyiylazielwbelfzsqo.supabase.co/storage/v1/object/public/') || src.startsWith('https://images.unsplash.com/');
+}
 
 interface Post {
   id: string;
@@ -229,7 +235,7 @@ export default async function ArticleGrid({
                 </span>
                 <span
                   className="font-space"
-                  style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666' }}
+                  style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A' }}
                 >
                   {formatDate(featured.published_at || featured.created_at)}
                 </span>
@@ -248,7 +254,13 @@ export default async function ArticleGrid({
                   overflow: 'hidden',
                 }}
               >
-                <img 
+                <Image
+                  fetchPriority="high"
+                  loading="eager"
+                  width={800}
+                  height={500}
+                  sizes="(max-width: 900px) 100vw, 560px"
+                  unoptimized={!canShrink(resolveArticleImage(featured.featured_image, featured.slug))}
                   src={resolveArticleImage(featured.featured_image, featured.slug)}
                   alt={featured.title} 
                   style={{
@@ -298,7 +310,10 @@ export default async function ArticleGrid({
                         flexShrink: 0,
                       }}
                     >
-                      <img
+                      <Image
+                        unoptimized={!canShrink(resolveArticleImage(post.featured_image, post.slug))}
+                        width={120}
+                        height={80}
                         src={resolveArticleImage(post.featured_image, post.slug)}
                         alt={post.title}
                         style={{
@@ -323,7 +338,7 @@ export default async function ArticleGrid({
                         fontWeight: 700,
                         letterSpacing: '0.15em',
                         textTransform: 'uppercase',
-                        color: 'rgba(197,160,89,0.6)',
+                        color: 'rgba(197,160,89,0.9)',
                         marginBottom: '6px',
                       }}
                     >
@@ -331,7 +346,7 @@ export default async function ArticleGrid({
                     </span>
                     <span
                       className="font-space"
-                      style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#555555' }}
+                      style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#9A9A9A' }}
                     >
                       {displayTopic(post.tags)}
                     </span>
@@ -353,7 +368,7 @@ export default async function ArticleGrid({
                     </h3>
                     <span
                       className="font-space"
-                      style={{ fontSize: '11px', fontWeight: 700, color: '#666666', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 700, color: '#9A9A9A', letterSpacing: '0.05em' }}
                     >
                       By {author}
                     </span>
@@ -363,7 +378,7 @@ export default async function ArticleGrid({
                   <div style={{ flex: '0 1 100px', textAlign: 'right', flexShrink: 0 }}>
                     <span
                       className="font-space"
-                      style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666' }}
+                      style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A' }}
                     >
                       {calcReadTime(post.content)} MIN READ
                     </span>

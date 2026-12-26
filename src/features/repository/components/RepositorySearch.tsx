@@ -23,13 +23,13 @@ export default function RepositorySearch() {
       <div className="container mx-auto px-6 max-w-4xl">
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-0 border border-border/20 rounded-none bg-bg-card">
           <div className="flex-grow relative flex items-center">
-            <span className="absolute left-4 text-text-primary/40"><Icon name="search" size={18} /></span>
+            <span className="absolute left-4 text-text-primary/70"><Icon name="search" size={18} /></span>
             <input 
               type="text" 
               placeholder="Search papers, authors, or keywords..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 bg-transparent border-none outline-none text-text-primary placeholder:text-text-primary/40"
+              className="w-full pl-12 pr-4 py-4 bg-transparent border-none outline-none text-text-primary placeholder:text-text-primary/70"
             />
           </div>
           

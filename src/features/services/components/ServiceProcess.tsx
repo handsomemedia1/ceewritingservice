@@ -13,7 +13,7 @@ export default function ServiceProcess({ steps }: ServiceProcessProps) {
       <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
         
         <div className="text-center mb-24">
-          <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/60 block mb-6">
+          <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/90 block mb-6">
             Methodology
           </span>
           <h2 className="font-space font-bold text-text-primary leading-[1.06] tracking-tight mb-6" style={{ fontSize: 'clamp(34px, 4vw, 56px)' }}>

@@ -27,7 +27,7 @@ export default function ArticleSidebar({ topicPillar, subtopic }: ArticleSidebar
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '24px',
             }}
           >
@@ -85,7 +85,7 @@ export default function ArticleSidebar({ topicPillar, subtopic }: ArticleSidebar
             fontWeight: 700,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: 'rgba(197,160,89,0.6)',
+            color: 'rgba(197,160,89,0.9)',
             marginBottom: '16px',
           }}
         >
@@ -96,7 +96,7 @@ export default function ArticleSidebar({ topicPillar, subtopic }: ArticleSidebar
           style={{
             fontSize: '14px',
             lineHeight: 1.7,
-            color: '#777777',
+            color: '#9A9A9A',
             fontWeight: 300,
             marginBottom: '24px',
           }}
@@ -136,13 +136,13 @@ export default function ArticleSidebar({ topicPillar, subtopic }: ArticleSidebar
             fontWeight: 700,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: 'rgba(197,160,89,0.6)',
+            color: 'rgba(197,160,89,0.9)',
             marginBottom: '16px',
           }}
         >
           Research Insights
         </p>
-        <p className="font-inter" style={{ fontSize: '13px', lineHeight: 1.7, color: '#777777', marginBottom: '20px' }}>
+        <p className="font-inter" style={{ fontSize: '13px', lineHeight: 1.7, color: '#9A9A9A', marginBottom: '20px' }}>
           New research guides and scholarship alerts by email.
         </p>
         <NewsletterForm source="article_sidebar" />

@@ -1,6 +1,5 @@
 "use client";
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { createClient } from '@/utils/supabase/client';
 
 export type Currency = {
   id: string;
@@ -37,12 +36,14 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function initCurrency() {
       try {
-        const supabase = createClient();
         let dbCurrencies = FALLBACK_CURRENCIES;
         
         // 1. Fetch currencies from DB
-        const { data, error } = await supabase.from('currencies').select('*');
-        if (data && !error && data.length > 0) {
+        // A plain request: this runs on every page, and the database library is 68 KB.
+        const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+        const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/currencies?select=*`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+        const data: Currency[] | null = response.ok ? await response.json() : null;
+        if (data && data.length > 0) {
           dbCurrencies = data;
           setCurrencies(data);
         }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { festiveGreeting, festiveMessageId, isNewYear, type FestiveMessageId } from './season';
@@ -55,7 +55,16 @@ export default function FestiveGate() {
   const newYear = useSyncExternalStore(subscribe, currentNewYear, () => false);
   const seenId = useSyncExternalStore(subscribe, seenMessage, () => null);
   const [reopened, setReopened] = useState(false);
-  if (WORK_AREAS.test(pathname ?? '')) return null;
+  // The page itself comes first: decorations wait until it has loaded and the browser is free.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const wait = () => { timer = window.setTimeout(() => setSettled(true), 2500); };
+    if (document.readyState === 'complete') wait();
+    else window.addEventListener('load', wait, { once: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener('load', wait); };
+  }, []);
+  if (!settled || WORK_AREAS.test(pathname ?? '')) return null;
 
   const home = pathname === '/';
   // Opens by itself once per visit, on the home page only: a card over an article would block readers coming from Google.

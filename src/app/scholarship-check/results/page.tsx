@@ -18,7 +18,7 @@ const eyebrow: React.CSSProperties = {
   fontWeight: 700,
   letterSpacing: '0.2em',
   textTransform: 'uppercase',
-  color: 'rgba(197,160,89,0.7)',
+  color: 'rgba(197,160,89,0.9)',
   marginBottom: '20px',
 };
 const sectionTitle: React.CSSProperties = {
@@ -119,7 +119,7 @@ function ResultsContent() {
             </svg>
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
               <span className="font-space" style={{ fontSize: '52px', fontWeight: 700, color, lineHeight: 1 }}>{score}</span>
-              <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', color: '#777777' }}>/ 100</span>
+              <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', color: '#9A9A9A' }}>/ 100</span>
             </div>
           </div>
           <span className="font-space" style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color }}>
@@ -153,7 +153,7 @@ function ResultsContent() {
               {result.categoryScores.map((c) => (
                 <div key={c.category}>
                   <div className="font-inter" style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '14px', color: '#CCCCCC', marginBottom: '8px' }}>
-                    <span>{titleCase(c.category)} <span style={{ color: '#666666' }}>· {Math.round(c.weight * 100)}% of score</span></span>
+                    <span>{titleCase(c.category)} <span style={{ color: '#9A9A9A' }}>· {Math.round(c.weight * 100)}% of score</span></span>
                     <span className="font-space" style={{ fontWeight: 700, color: '#EAEAEA' }}>{c.rawScore}</span>
                   </div>
                   <div style={{ height: '6px', backgroundColor: 'rgba(197,160,89,0.1)' }}>
@@ -250,10 +250,10 @@ export default function ResultsPage() {
         <Link href="/scholarship-check" style={{ textDecoration: 'none' }}>
           <span className="font-space" style={{ fontSize: '13px', fontWeight: 700, color: '#EAEAEA' }}>Cee Writing</span>
         </Link>
-        <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)' }}>
+        <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)' }}>
           Your results
         </span>
-        <Link href="/scholarship-check" className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#777777', textDecoration: 'none' }}>
+        <Link href="/scholarship-check" className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A', textDecoration: 'none' }}>
           Done
         </Link>
       </header>
@@ -261,7 +261,7 @@ export default function ResultsPage() {
       <div style={{ flex: 1, paddingTop: '120px', paddingBottom: '80px' }}>
         <Suspense
           fallback={
-            <p className="font-space" style={{ textAlign: 'center', padding: '120px 0', color: '#666666', fontSize: '13px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <p className="font-space" style={{ textAlign: 'center', padding: '120px 0', color: '#9A9A9A', fontSize: '13px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
               Calculating your results...
             </p>
           }

@@ -65,7 +65,7 @@ export default function NewsletterCTA() {
                 fontWeight: 700,
                 letterSpacing: '0.25em',
                 textTransform: 'uppercase',
-                color: 'rgba(197,160,89,0.7)',
+                color: 'rgba(197,160,89,0.9)',
                 marginBottom: '24px',
               }}
             >
@@ -159,7 +159,7 @@ export default function NewsletterCTA() {
                 className="font-inter"
                 style={{
                   fontSize: '11px',
-                  color: '#666666',
+                  color: '#9A9A9A',
                   marginTop: '16px',
                   textAlign: 'center',
                 }}

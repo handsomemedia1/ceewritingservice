@@ -8,7 +8,7 @@ import ScholarshipTestimonials from '@/features/scholarship/components/Scholarsh
 import FAQClient from '@/components/FAQ';
 
 export const metadata: Metadata = {
-  title: 'Scholarship Readiness Checker | Cee Writing',
+  title: 'Scholarship Eligibility Checker for Nigerians | Cee Writing',
   description: 'Check your profile against real selection criteria for DAAD, Chevening, Erasmus and Fulbright. Free personalised score and action plan in under 15 minutes.',
   alternates: { canonical: 'https://ceewriting.com/scholarship-check' },
   openGraph: {

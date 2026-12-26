@@ -2,23 +2,17 @@
 import React from 'react';
 import Link from 'next/link';
 
-function ToolTile({ active, href, children }: { active: boolean; href: string; children: React.ReactNode }) {
-  // Tools still in development are shown, but must not look or behave like links.
-  if (!active) return <div>{children}</div>;
-  return <Link href={href} style={{ textDecoration: 'none' }}>{children}</Link>;
-}
-
 export default function DataAnalysisMatrix() {
   const tools = [
-    { name: 'SPSS',     category: 'Quantitative', active: true  },
-    { name: 'R',        category: 'Quantitative', active: true  },
-    { name: 'Python',   category: 'Quantitative', active: true  },
-    { name: 'Stata',    category: 'Quantitative', active: false },
-    { name: 'EViews',   category: 'Quantitative', active: false },
-    { name: 'GenStat',  category: 'Quantitative', active: false },
-    { name: 'Excel',    category: 'Quantitative', active: true  },
-    { name: 'NVivo',    category: 'Qualitative',  active: false },
-    { name: 'ATLAS.ti', category: 'Qualitative',  active: false },
+    { name: 'SPSS', category: 'Surveys', href: '/services/data-analysis/spss' },
+    { name: 'R', category: 'Statistics', href: '/services/data-analysis/r' },
+    { name: 'Python', category: 'Statistics', href: '/services/data-analysis/python' },
+    { name: 'Stata', category: 'Economics', href: '/services/data-analysis/stata' },
+    { name: 'EViews', category: 'Time series', href: '/services/data-analysis/eviews' },
+    { name: 'SmartPLS', category: 'Path models', href: '/services/data-analysis/smartpls' },
+    { name: 'AMOS', category: 'Path models', href: '/services/data-analysis/amos' },
+    { name: 'NVivo', category: 'Interviews', href: '/services/data-analysis/nvivo' },
+    { name: 'Guides', category: 'Learn it free', href: '/research/data-analysis' },
   ];
 
   return (
@@ -42,10 +36,10 @@ export default function DataAnalysisMatrix() {
               fontSize: 'clamp(24px, 4vw, 44px)', fontWeight: 800,
               color: 'white', letterSpacing: '-0.02em', marginBottom: '14px',
             }}>
-              Software-Specific Methodologies
+              Get help with your software
             </h2>
-            <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.4)', lineHeight: 1.7 }}>
-              Tutorials, interpretation guides, and troubleshooting steps tailored to your specific statistical package.
+            <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.7 }}>
+              Choose the program your department uses. Each page shows what we do, a price range and what to send us.
             </p>
           </div>
           <Link href="/research/data-analysis" style={{
@@ -53,48 +47,34 @@ export default function DataAnalysisMatrix() {
             color: '#C5A059', fontWeight: 700, fontSize: '13px',
             textTransform: 'uppercase', letterSpacing: '1px', textDecoration: 'none',
           }}>
-            Enter Data Analysis Hub →
+            Free data analysis guides →
           </Link>
         </div>
 
         {/* Tool tiles grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '12px' }}>
           {tools.map((tool) => (
-            <ToolTile
-              key={tool.name}
-              active={tool.active}
-              href={`/research/data-analysis?software=${tool.name.toLowerCase()}`}
-            >
+            <Link key={tool.name} href={tool.href} style={{ textDecoration: 'none' }}>
               <div style={{
                 padding: '24px 20px', textAlign: 'center', borderRadius: '16px',
-                background: tool.active ? 'rgba(255,255,255,0.03)' : 'transparent',
-                border: tool.active ? '1px solid rgba(197,160,89,0.15)' : '1px dashed rgba(197,160,89,0.08)',
-                opacity: tool.active ? 1 : 0.5,
+                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(197,160,89,0.15)',
                 transition: 'all 0.3s ease',
               }}
-                onMouseEnter={e => { if (tool.active) { (e.currentTarget as HTMLDivElement).style.background = 'rgba(197,160,89,0.07)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(197,160,89,0.35)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; } }}
-                onMouseLeave={e => { if (tool.active) { (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.03)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(197,160,89,0.15)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'; } }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(197,160,89,0.07)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(197,160,89,0.35)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.03)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(197,160,89,0.15)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'; }}
               >
                 <div style={{
-                  fontSize: '15px', fontWeight: 700, color: tool.active ? 'white' : 'rgba(234,234,234,0.4)',
+                  fontSize: '15px', fontWeight: 700, color: 'white',
                   marginBottom: '6px', fontFamily: "'Space Grotesk', sans-serif",
                 }}>
                   {tool.name}
                 </div>
-                <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'rgba(197,160,89,0.5)' }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)' }}>
                   {tool.category}
                 </div>
-                {!tool.active && (
-                  <div style={{
-                    marginTop: '10px', fontSize: '11px', fontWeight: 700,
-                    letterSpacing: '1.5px', textTransform: 'uppercase',
-                    color: 'rgba(197,160,89,0.4)',
-                  }}>
-                    Coming Soon
-                  </div>
-                )}
-              </div>
-            </ToolTile>
+                              </div>
+            </Link>
           ))}
 
           {/* CTA tile */}
@@ -107,11 +87,11 @@ export default function DataAnalysisMatrix() {
             <div style={{ fontSize: '13px', fontWeight: 700, color: 'white', fontFamily: "'Space Grotesk', sans-serif" }}>
               Need it done for you?
             </div>
-            <Link href="/services" style={{
+            <Link href="/hire/data-analyst-nigeria" style={{
               fontSize: '12px', color: '#C5A059', fontWeight: 600,
               textDecoration: 'underline', textUnderlineOffset: '3px',
             }}>
-              Hire a Data Analyst
+              Hire a data analyst
             </Link>
           </div>
         </div>

@@ -144,7 +144,7 @@ export default function ToolsCatalog() {
                 </p>
 
                 {/* Feature Pill */}
-                <div className="relative mt-4 border-t border-white/[0.06] pt-3 text-[11px] font-medium text-[#777777]">
+                <div className="relative mt-4 border-t border-white/[0.06] pt-3 text-[11px] font-medium text-[#9A9A9A]">
                   <span className="text-[#C5A059]/80 font-semibold">Includes:</span> {tool.feature}
                 </div>
 

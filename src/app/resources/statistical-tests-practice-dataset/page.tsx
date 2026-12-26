@@ -8,14 +8,14 @@ import { serializeJsonLd } from '@/lib/jsonLd';
 import { Download, BarChart3, BookOpen, ArrowRight } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'Statistical Tests Practice Dataset (CSV, n = 150) | Cee Writing',
+  title: 'SPSS Practice Dataset: Free Survey Data (CSV, n = 150)',
   description:
     'Download the free simulated customer-satisfaction survey CSV (n = 150) used across Cee Writing’s statistical tests guides for Python (Google Colab) and SPSS.',
   alternates: {
     canonical: 'https://ceewriting.com/resources/statistical-tests-practice-dataset',
   },
   openGraph: { images: [DEFAULT_OG_IMAGE],
-    title: 'Statistical Tests Practice Dataset (CSV, n = 150) | Cee Writing',
+    title: 'SPSS Practice Dataset: Free Survey Data (CSV, n = 150)',
     description:
       'Free simulated Likert and numeric survey dataset (n = 150) for practising correlation, Welch t-tests, chi-square, and linear regression in Python and SPSS.',
     url: 'https://ceewriting.com/resources/statistical-tests-practice-dataset',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Statistical Tests Practice Dataset (CSV, n = 150) | Cee Writing',
+    title: 'SPSS Practice Dataset: Free Survey Data (CSV, n = 150)',
     description:
       'Practice correlation, Welch t-tests, chi-square and regression with our free n = 150 survey CSV.',
   },
@@ -137,12 +137,12 @@ export default function StatisticalTestsPracticeDatasetPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-12">
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#777777] font-space"
+            className="mb-8 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#9A9A9A] font-space"
           >
             <Link href="/" className="hover:text-[#C5A059] transition-colors">Home</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <Link href="/resources" className="hover:text-[#C5A059] transition-colors">Resources</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <span className="text-[#C5A059]">Practice Dataset</span>
           </nav>
 
@@ -174,7 +174,7 @@ export default function StatisticalTestsPracticeDatasetPage() {
               Open Statistical Test Selector
             </Link>
           </div>
-          <p className="font-inter text-xs text-[#777777] mt-4">
+          <p className="font-inter text-xs text-[#9A9A9A] mt-4">
             Note: This dataset is simulated for teaching purposes so students can reproduce every code block and SPSS table safely.
           </p>
         </div>

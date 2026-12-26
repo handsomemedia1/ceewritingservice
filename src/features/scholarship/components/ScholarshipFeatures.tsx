@@ -57,7 +57,7 @@ export default function ScholarshipFeatures() {
                 fontWeight: 700,
                 letterSpacing: '0.25em',
                 textTransform: 'uppercase',
-                color: 'rgba(197,160,89,0.6)',
+                color: 'rgba(197,160,89,0.9)',
                 marginBottom: '24px',
               }}
             >
@@ -115,7 +115,7 @@ export default function ScholarshipFeatures() {
                     fontSize: '12px',
                     fontWeight: 700,
                     letterSpacing: '0.1em',
-                    color: 'rgba(197,160,89,0.3)',
+                    color: 'rgba(197,160,89,0.8)',
                   }}
                 >
                   {f.index}

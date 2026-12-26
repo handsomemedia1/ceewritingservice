@@ -74,7 +74,7 @@ export default async function AuthorProfilePage({ params }: Props) {
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="flex justify-between items-end mb-8 border-b border-border/10 pb-4">
             <h2 className="text-2xl font-serif font-bold text-text-primary">Published Research</h2>
-            <div className="text-sm font-bold text-text-primary/60 bg-bg-card px-3 py-1 rounded-full border border-border/10">
+            <div className="text-sm font-bold text-text-primary/70 bg-bg-card px-3 py-1 rounded-full border border-border/10">
               {papers.length} {papers.length === 1 ? 'Paper' : 'Papers'}
             </div>
           </div>

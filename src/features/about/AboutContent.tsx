@@ -141,7 +141,7 @@ export default function AboutContent() {
             ))}
           </div>
           <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.75, color: '#A8A8A8', margin: '24px 0 0' }}>
-            Want to check us first? <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" style={{ color: GOLD }}>Read our Google reviews</a>, or <Link href="/writing-services-ibadan" style={{ color: GOLD }}>meet us in Ibadan</Link> by appointment.
+            Want to check us first? <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" style={{ color: GOLD, textDecoration: 'underline' }}>Read our Google reviews</a>, or <Link href="/writing-services-ibadan" style={{ color: GOLD, textDecoration: 'underline' }}>meet us in Ibadan</Link> by appointment.
           </p>
         </div>
       </section>
@@ -157,7 +157,7 @@ export default function AboutContent() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', gap: '1px', backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.06)', marginTop: '40px' }}>
             {PHD_SUPPORT.map((p, i) => (
               <div key={p.title} style={{ backgroundColor: '#0E0E0E', padding: 'clamp(22px, 3vw, 30px)' }}>
-                <p className="font-space" style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(197,160,89,0.6)', margin: 0 }}>{String(i + 1).padStart(2, '0')}</p>
+                <p className="font-space" style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(197,160,89,0.9)', margin: 0 }}>{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="font-space" style={{ fontSize: '18px', fontWeight: 700, margin: '12px 0 0', color: '#EAEAEA' }}>{p.title}</h3>
                 <p className="font-inter" style={{ fontSize: '15px', lineHeight: 1.75, color: '#9A9A9A', margin: '10px 0 0' }}>{p.desc}</p>
               </div>

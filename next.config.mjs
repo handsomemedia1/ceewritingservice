@@ -29,6 +29,7 @@ const nextConfig = {
     ];
   },
   images: {
+    qualities: [60, 75],
     remotePatterns: [
       {
         protocol: 'https',
@@ -49,6 +50,13 @@ const nextConfig = {
         source: '/:path((?!api/).*)',
         has: [{ type: 'host', value: host }],
         destination: 'https://ceewriting.com/:path',
+        permanent: true,
+      })),
+      // The blog topic filter now has its own cached pages.
+      ...['Research', 'Methodology', 'Data Analysis', 'Scholarships', 'Academic Writing', 'Career'].map((topic) => ({
+        source: '/blog',
+        has: [{ type: 'query', key: 'topic', value: topic }],
+        destination: `/blog/topic/${topic.toLowerCase().replace(/ /g, '-')}`,
         permanent: true,
       })),
       ...Object.entries(LEGACY_LINKS).map(([source, destination]) => ({ source, destination, permanent: true })),

@@ -1,7 +1,6 @@
 'use client';
 import React, { useState } from 'react';
 import { FileText, PenTool, Search, BarChart3, BookOpen, Download } from '@/components/icons';
-import { createClient } from '@/utils/supabase/client';
 import { trackEvent } from '@/lib/analytics';
 import Link from 'next/link';
 import { consultationMessage, whatsappLink } from '@/config/site';
@@ -70,7 +69,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
                 fontWeight: 700,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: activeCategory === cat ? '#C5A059' : '#666666',
+                color: activeCategory === cat ? '#C5A059' : '#9A9A9A',
                 backgroundColor: 'transparent',
                 border: 'none',
                 padding: '0 0 8px 0',
@@ -112,7 +111,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
                     fontSize: '11px',
                     fontWeight: 700,
                     letterSpacing: '0.1em',
-                    color: 'rgba(197,160,89,0.3)',
+                    color: 'rgba(197,160,89,0.8)',
                   }}
                 >
                   {String(i + 1).padStart(2, '0')}
@@ -132,7 +131,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
                     fontWeight: 700,
                     letterSpacing: '0.2em',
                     textTransform: 'uppercase',
-                    color: '#666666',
+                    color: '#9A9A9A',
                   }}
                 >
                   {r.subtitle || r.category}
@@ -141,7 +140,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
 
               {/* Title & Description */}
               <div style={{ flex: '3 1 400px' }}>
-                <h3
+                <h2
                   className="font-space text-[#EAEAEA] group-hover:text-[#C5A059]"
                   style={{
                     fontSize: 'clamp(24px, 3vw, 32px)',
@@ -152,7 +151,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
                   }}
                 >
                   {r.title}
-                </h3>
+                </h2>
                 <p
                   className="font-inter"
                   style={{
@@ -177,7 +176,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
                           fontWeight: 700,
                           letterSpacing: '0.1em',
                           textTransform: 'uppercase',
-                          color: '#555555',
+                          color: '#9A9A9A',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
@@ -199,8 +198,8 @@ export default function ResourcesClient({ initialResources }: { initialResources
                   rel="noreferrer"
                   onClick={() => {
                     trackEvent('resource_download', { title: r.title });
-                    const supabase = createClient();
-                    supabase.rpc('increment_resource_download', { row_id: r.id }).then();
+                    
+                    void import('@/utils/supabase/client').then(({ createClient }) => createClient().rpc('increment_resource_download', { row_id: r.id }));
                     setResources(prev => prev.map(res =>
                       res.id === r.id ? { ...res, downloads: (res.downloads || 0) + 1 } : res
                     ));
@@ -232,21 +231,6 @@ export default function ResourcesClient({ initialResources }: { initialResources
                   <Download size={12} />
                   Download
                 </a>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span
-                    className="font-space"
-                    style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666' }}
-                  >
-                    {r.rating} Rating
-                  </span>
-                  <span style={{ width: '1px', height: '12px', backgroundColor: 'rgba(197,160,89,0.3)' }} />
-                  <span
-                    className="font-space"
-                    style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666' }}
-                  >
-                    {r.downloads || 0} DL
-                  </span>
-                </div>
               </div>
             </div>
           ))}
@@ -270,7 +254,7 @@ export default function ResourcesClient({ initialResources }: { initialResources
                   fontWeight: 700,
                   letterSpacing: '0.25em',
                   textTransform: 'uppercase',
-                  color: 'rgba(197,160,89,0.7)',
+                  color: 'rgba(197,160,89,0.9)',
                   marginBottom: '24px',
                 }}
               >

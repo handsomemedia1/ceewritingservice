@@ -95,7 +95,7 @@ export default async function FeaturedOpportunities() {
                 fontWeight: 700,
                 letterSpacing: '0.25em',
                 textTransform: 'uppercase',
-                color: 'rgba(197,160,89,0.7)',
+                color: 'rgba(197,160,89,0.9)',
                 marginBottom: '20px',
               }}
             >
@@ -163,7 +163,7 @@ export default async function FeaturedOpportunities() {
                   style={{
                     fontSize: '12px',
                     fontWeight: 700,
-                    color: 'rgba(197,160,89,0.4)',
+                    color: 'rgba(197,160,89,0.9)',
                     letterSpacing: '0.1em',
                     flexShrink: 0,
                   }}
@@ -178,7 +178,7 @@ export default async function FeaturedOpportunities() {
                       fontWeight: 700,
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
-                      color: 'rgba(197,160,89,0.6)',
+                      color: 'rgba(197,160,89,0.9)',
                       display: 'block',
                       marginBottom: '8px',
                     }}
@@ -220,7 +220,7 @@ export default async function FeaturedOpportunities() {
                 <span
                   className="group-hover:translate-x-2"
                   style={{
-                    color: 'rgba(197,160,89,0.5)',
+                    color: 'rgba(197,160,89,0.9)',
                     transition: 'transform 0.3s ease, color 0.3s ease',
                   }}
                 >

@@ -9,7 +9,7 @@ export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: 'Knowledge Catalog: Everything on Cee Writing',
-  description: 'A complete index of Cee Writing: services and prices, policies, free tools, learning paths, research guides, glossary terms and FAQ, with machine-readable feeds.',
+  description: 'A complete index of Cee Writing: services and prices, policies, free tools, learning paths, research guides, glossary terms and FAQ.',
   alternates: { canonical: 'https://ceewriting.com/knowledge' },
 };
 

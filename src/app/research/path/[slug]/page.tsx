@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const roadmap = getRoadmapBySlug(slug);
   if (!roadmap) return { title: 'Roadmap Not Found | Cee Writing', robots: { index: false } };
   return {
-    title: `${roadmap.title} Roadmap | Cee Writing Research Hub`,
+    title: `${roadmap.title} Roadmap | Cee Writing`,
     description: roadmap.description,
     alternates: { canonical: `https://ceewriting.com/research/path/${slug}` },
     openGraph: { images: [DEFAULT_OG_IMAGE],
@@ -108,10 +108,10 @@ export default async function LearningPathPage({ params }: Props) {
       }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px' }}>
-            <Link href="/research" style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(197,160,89,0.6)', textDecoration: 'none', letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <Link href="/research" style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(197,160,89,0.9)', textDecoration: 'none', letterSpacing: '1px', textTransform: 'uppercase' }}>
               Research Hub
             </Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>›</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>›</span>
             <span style={{ fontSize: '12px', fontWeight: 700, color: '#C5A059', letterSpacing: '1px', textTransform: 'uppercase' }}>{roadmap.title}</span>
           </div>
 
@@ -127,12 +127,12 @@ export default async function LearningPathPage({ params }: Props) {
             </h1>
           </div>
 
-          <p style={{ fontSize: 'clamp(16px, 2vw, 18px)', color: 'rgba(234,234,234,0.55)', lineHeight: 1.75, marginBottom: '28px', maxWidth: '600px' }}>
+          <p style={{ fontSize: 'clamp(16px, 2vw, 18px)', color: 'rgba(234,234,234,0.65)', lineHeight: 1.75, marginBottom: '28px', maxWidth: '600px' }}>
             {roadmap.description}
           </p>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', borderRadius: '8px', background: 'rgba(197,160,89,0.08)', border: '1px solid rgba(197,160,89,0.2)' }}>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(234,234,234,0.4)', letterSpacing: '1px', textTransform: 'uppercase' }}>For:</span>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(234,234,234,0.65)', letterSpacing: '1px', textTransform: 'uppercase' }}>For:</span>
             <span style={{ fontSize: '13px', fontWeight: 600, color: 'rgba(234,234,234,0.75)' }}>{roadmap.audience}</span>
           </div>
         </div>
@@ -180,13 +180,13 @@ export default async function LearningPathPage({ params }: Props) {
                         background: 'rgba(197,160,89,0.04)',
                         border: '1px solid rgba(197,160,89,0.12)',
                       }}>
-                        <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(197,160,89,0.55)', marginBottom: '8px' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '8px' }}>
                           Step {step.step}
                         </div>
                         <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(16px, 2vw, 20px)', fontWeight: 700, color: 'white', margin: '0 0 10px 0', lineHeight: 1.3 }}>
                           {article.title}
                         </h2>
-                        <p style={{ fontSize: '14px', color: 'rgba(234,234,234,0.45)', lineHeight: 1.7, margin: 0 }}>
+                        <p style={{ fontSize: '14px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.7, margin: 0 }}>
                           {step.short_description}
                         </p>
                         <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -194,7 +194,7 @@ export default async function LearningPathPage({ params }: Props) {
                             Read Step {step.step} →
                           </span>
                           {rt && (
-                            <span style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(197,160,89,0.4)', letterSpacing: '1px', textTransform: 'uppercase' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(197,160,89,0.9)', letterSpacing: '1px', textTransform: 'uppercase' }}>
                               {rt} min read
                             </span>
                           )}
@@ -210,7 +210,7 @@ export default async function LearningPathPage({ params }: Props) {
                       <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(234,234,234,0.18)', marginBottom: '8px' }}>
                         Step {step.step} · Coming Soon
                       </div>
-                      <p style={{ fontSize: '15px', fontWeight: 600, color: 'rgba(234,234,234,0.25)', margin: 0 }}>
+                      <p style={{ fontSize: '15px', fontWeight: 600, color: 'rgba(234,234,234,0.65)', margin: 0 }}>
                         {step.short_description}
                       </p>
                     </div>
@@ -233,7 +233,7 @@ export default async function LearningPathPage({ params }: Props) {
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: 800, color: 'white', marginBottom: '20px' }}>
             Specialized Knowledge Clusters
           </h2>
-          <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.45)', lineHeight: 1.8, marginBottom: '32px', maxWidth: '520px' }}>
+          <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.8, marginBottom: '32px', maxWidth: '520px' }}>
             Each step connects to deeper clusters in statistics, software, and methodology.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>

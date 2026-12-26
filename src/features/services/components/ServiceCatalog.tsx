@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useMemo, useEffect } from 'react';
 import { Loader2 } from '@/components/icons';
-import { createClient } from '@/utils/supabase/client';
 import { withSiteServices } from '../catalog';
 import ServiceCard from './ServiceCard';
 import { trackServicesEvent } from '../utils/servicesAnalytics';
@@ -22,6 +21,7 @@ export default function ServiceCatalog({ initialCategories, initialServices }: S
   useEffect(() => {
     if (initialCategories && initialServices) return;
     (async () => {
+      const { createClient } = await import('@/utils/supabase/client');
       const supabase = createClient();
       const [catRes, srvRes] = await Promise.all([
         supabase.from('categories').select('*').order('display_order', { ascending: true }).order('created_at', { ascending: true }),
@@ -98,7 +98,7 @@ export default function ServiceCatalog({ initialCategories, initialServices }: S
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '24px',
             }}
           >

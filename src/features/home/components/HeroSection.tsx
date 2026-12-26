@@ -23,8 +23,8 @@ export default function HeroSection() {
     >
       {/* Full-bleed image — right 60% */}
       <div
-        className="absolute top-0 right-0 h-full z-0 animate-fade-in-up"
-        style={{ width: '60%', animationDuration: '1.5s', opacity: 0 }}
+        className="absolute top-0 right-0 h-full z-0"
+        style={{ width: '60%' }}
       >
         <Image
           src="/images/home/hero_student.jpg"
@@ -32,6 +32,9 @@ export default function HeroSection() {
           fill
           className="object-cover object-center"
           priority
+          fetchPriority="high"
+          sizes="60vw"
+          quality={60}
         />
         {/* Dark fade from left */}
         <div
@@ -71,7 +74,7 @@ export default function HeroSection() {
               alignItems: 'center',
               gap: '16px',
               opacity: 0,
-              animationDelay: '0.2s',
+              animationDelay: '0s',
             }}
           >
             <span style={{ width: '32px', height: '1px', background: 'rgba(197,160,89,0.5)', display: 'block', flexShrink: 0 }} />
@@ -80,14 +83,12 @@ export default function HeroSection() {
 
           {/* Headline */}
           <h1
-            className="font-space font-bold text-text-primary animate-fade-in-up"
+            className="font-space font-bold text-text-primary"
             style={{
               fontSize: 'clamp(34px, 4vw, 56px)',
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
               marginBottom: '24px',
-              opacity: 0,
-              animationDelay: '0.4s',
             }}
           >
             Research, <span className="text-gradient-gold">data analysis</span> and writing services in Nigeria
@@ -103,7 +104,7 @@ export default function HeroSection() {
               marginBottom: '36px',
               maxWidth: '500px',
               opacity: 0,
-              animationDelay: '0.6s',
+              animationDelay: '0.05s',
             }}
           >
             Stuck on a project, thesis or Chapter 4? Need a CV, a statement of purpose or a business plan? Tell us where you are. We explain what it needs, how long it takes and the exact price before any work starts.
@@ -112,7 +113,7 @@ export default function HeroSection() {
           {/* CTAs */}
           <div
             className="animate-fade-in-up"
-            style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', opacity: 0, animationDelay: '0.8s' }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', opacity: 0, animationDelay: '0.1s' }}
           >
             <WhatsAppButton placement="hero" style={{ padding: '18px 28px', fontSize: '14px' }} />
             <Link
@@ -133,7 +134,7 @@ export default function HeroSection() {
           </div>
           <p
             className="font-inter animate-fade-in-up"
-            style={{ marginTop: '14px', fontSize: '13px', color: 'var(--text-muted)', opacity: 0, animationDelay: '0.9s' }}
+            style={{ marginTop: '14px', fontSize: '13px', color: 'var(--text-muted)', opacity: 0, animationDelay: '0.1s' }}
           >
             {WHATSAPP_CTA_NOTE}
             <span className="hidden sm:inline" style={{ margin: '0 8px', opacity: 0.4 }}>|</span>
@@ -150,7 +151,7 @@ export default function HeroSection() {
               paddingLeft: '16px',
               borderLeft: '2px solid rgba(197,160,89,0.4)',
               opacity: 0,
-              animationDelay: '1s',
+              animationDelay: '0.15s',
             }}
           >
             <p
@@ -167,23 +168,22 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <div
-        className="absolute animate-fade-in-up"
+        className="absolute animate-fade-in-up hidden lg:flex"
         style={{
           bottom: '24px',
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: 10,
-          display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: '10px',
           opacity: 0,
-          animationDelay: '1.2s',
+          animationDelay: '0.2s',
         }}
       >
         <span
           className="font-space"
-          style={{ fontSize: '11px', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)' }}
+          style={{ fontSize: '11px', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)' }}
         >
           Scroll
         </span>

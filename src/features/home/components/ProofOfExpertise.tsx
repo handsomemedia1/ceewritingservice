@@ -138,7 +138,7 @@ export default async function ProofOfExpertise() {
                   fontWeight: 700,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: 'rgba(234,234,234,0.4)',
+                  color: 'rgba(234,234,234,0.65)',
                 }}
               >
                 From the Knowledge Hub
@@ -151,7 +151,7 @@ export default async function ProofOfExpertise() {
                   fontWeight: 700,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: 'rgba(197,160,89,0.7)',
+                  color: 'rgba(197,160,89,0.9)',
                   textDecoration: 'none',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -183,7 +183,7 @@ export default async function ProofOfExpertise() {
                     fontSize: '12px',
                     fontWeight: 700,
                     letterSpacing: '0.1em',
-                    color: 'rgba(197,160,89,0.4)',
+                    color: 'rgba(197,160,89,0.9)',
                     paddingTop: '4px',
                     flexShrink: 0,
                   }}
@@ -198,7 +198,7 @@ export default async function ProofOfExpertise() {
                       fontWeight: 700,
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
-                      color: 'rgba(197,160,89,0.6)',
+                      color: 'rgba(197,160,89,0.9)',
                       display: 'block',
                       overflowWrap: 'anywhere',
                       marginBottom: '12px',
@@ -232,7 +232,7 @@ export default async function ProofOfExpertise() {
                 </div>
                 <svg
                   className="group-hover:translate-x-2"
-                  style={{ width: '16px', height: '16px', color: 'rgba(197,160,89,0.4)', marginTop: '4px', transition: 'all 0.3s ease' }}
+                  style={{ width: '16px', height: '16px', color: 'rgba(197,160,89,0.9)', marginTop: '4px', transition: 'all 0.3s ease' }}
                   fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />

@@ -69,14 +69,14 @@ export default function ResearchRoadmaps() {
           }}>
             Structured Research Roadmaps
           </h2>
-          <p style={{ fontSize: '17px', color: 'rgba(234,234,234,0.45)', maxWidth: '540px', margin: '0 auto', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '17px', color: 'rgba(234,234,234,0.65)', maxWidth: '540px', margin: '0 auto', lineHeight: 1.7 }}>
             Don't get lost in isolated articles. Follow our curated paths designed for your specific academic stage.
           </p>
         </div>
 
         {/* Grid */}
         <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px',
+          display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px',
         }}>
           {roadmaps.map((roadmap) => (
             <Link key={roadmap.id} href={`/research/path/${roadmap.id}`} style={{ textDecoration: 'none' }}>
@@ -100,7 +100,7 @@ export default function ResearchRoadmaps() {
                 }}>
                   {roadmap.title}
                 </h3>
-                <p style={{ fontSize: '14px', color: 'rgba(234,234,234,0.45)', lineHeight: 1.7, flex: 1, marginBottom: '24px' }}>
+                <p style={{ fontSize: '14px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.7, flex: 1, marginBottom: '24px' }}>
                   {roadmap.desc}
                 </p>
 
@@ -135,7 +135,7 @@ export default function ResearchRoadmaps() {
             }}>
               Need a Custom Path?
             </h3>
-            <p style={{ fontSize: '14px', color: 'rgba(197,160,89,0.6)', lineHeight: 1.7, marginBottom: '24px' }}>
+            <p style={{ fontSize: '14px', color: 'rgba(197,160,89,0.9)', lineHeight: 1.7, marginBottom: '24px' }}>
               Speak with a research consultant to design a tailored execution plan for your specific project.
             </p>
             <Link href="/services#consultation" style={{

@@ -9,7 +9,7 @@ import GlossaryExplorer from '@/features/research/components/GlossaryExplorer';
 import { serializeJsonLd } from '@/lib/jsonLd';
 
 export const metadata: Metadata = {
-  title: 'Research & Statistics Glossary: Terms Explained | Cee Writing',
+  title: 'Research Terms and Definitions: Simple Glossary',
   description:
     `Clear definitions of ${glossaryData.length} research and statistics terms, with examples and common mistakes, for students writing a thesis or dissertation.`,
   alternates: {
@@ -62,12 +62,12 @@ export default function GlossaryPage() {
           {/* Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#777777] font-space"
+            className="mb-8 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#9A9A9A] font-space"
           >
             <Link href="/" className="hover:text-[#C5A059] transition-colors">Home</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <Link href="/research" className="hover:text-[#C5A059] transition-colors">Research</Link>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>—</span>
             <span className="text-[#C5A059]">Academic Glossary</span>
           </nav>
 

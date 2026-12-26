@@ -97,7 +97,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       {/* Hero */}
       <section style={{ padding: `clamp(120px, 16vw, 170px) ${PAD_X} ${SECTION_Y}`, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <nav aria-label="Breadcrumb" className="font-inter" style={{ fontSize: '13px', color: '#777', marginBottom: '28px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <nav aria-label="Breadcrumb" className="font-inter" style={{ fontSize: '13px', color: '#9A9A9A', marginBottom: '28px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {crumbs.map((c, i) => (
               <span key={c.href} style={{ display: 'inline-flex', gap: '8px' }}>
                 {i > 0 && <span aria-hidden="true">/</span>}
@@ -264,7 +264,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '16px', marginTop: '32px' }}>
             {related.map((r) => (
               <Link key={r.slug} href={r.path} style={{ display: 'block', border: '1px solid rgba(255,255,255,0.08)', padding: '22px', textDecoration: 'none', backgroundColor: '#121212' }}>
-                <span className="font-space" style={{ ...eyebrowStyle, fontSize: '10px', color: 'rgba(197,160,89,0.75)' }}>{{ software: 'Software', problem: 'Get help', hire: 'Hire us' }[r.kind]}</span>
+                <span className="font-space" style={{ ...eyebrowStyle, fontSize: '10px', color: 'rgba(197,160,89,0.9)' }}>{{ software: 'Software', problem: 'Get help', hire: 'Hire us' }[r.kind]}</span>
                 <span className="font-space" style={{ display: 'block', fontSize: '17px', fontWeight: 700, color: '#EAEAEA', marginTop: '10px', lineHeight: 1.35 }}>{r.h1}</span>
               </Link>
             ))}
@@ -275,12 +275,12 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
               {linkedServices.map((s, i) => (
                 <span key={s.slug}>
                   {i > 0 && ' · '}
-                  <Link href={`/services/${s.slug}`} style={{ color: GOLD, textDecoration: 'none' }}>{s.label}</Link>
-                  {s.row?.price && <span style={{ color: '#777' }}> ({s.row.price.label})</span>}
+                  <Link href={`/services/${s.slug}`} style={{ color: GOLD, textDecoration: 'underline' }}>{s.label}</Link>
+                  {s.row?.price && <span style={{ color: '#9A9A9A' }}> ({s.row.price.label})</span>}
                 </span>
               ))}
               {' · '}
-              <Link href="/help" style={{ color: GOLD, textDecoration: 'none' }}>All help topics</Link>
+              <Link href="/help" style={{ color: GOLD, textDecoration: 'underline' }}>All help topics</Link>
             </p>
           )}
         </div>

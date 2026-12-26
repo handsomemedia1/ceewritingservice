@@ -42,7 +42,7 @@ export default function Credibility() {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '24px',
             }}
           >
@@ -168,7 +168,7 @@ export default function Credibility() {
             lineHeight: 1.6,
           }}
         >
-          <span style={{ color: 'rgba(197,160,89,0.5)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, marginRight: '16px' }}>
+          <span style={{ color: 'rgba(197,160,89,0.9)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, marginRight: '16px' }}>
             Tools we use &mdash;
           </span>
           {tools.join(' · ')}

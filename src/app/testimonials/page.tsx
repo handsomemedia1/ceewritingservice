@@ -46,7 +46,7 @@ export default async function TestimonialsPage() {
         }}
       >
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Testimonials', href: '/testimonials' }]} />
-        <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '28px' }}>
+        <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '28px' }}>
           Client Testimonials
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '40px' }}>
@@ -142,7 +142,7 @@ export default async function TestimonialsPage() {
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '48px' }}>
             <div style={{ flex: '1 1 min(100%, 400px)' }}>
-              <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}>
+              <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '24px' }}>
                 Your Turn
               </p>
               <h2 className="font-space" style={{ fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#EAEAEA', marginBottom: '20px' }}>
@@ -170,7 +170,7 @@ export default async function TestimonialsPage() {
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
               </Link>
-              <p className="font-space" style={{ textAlign: 'center', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555555' }}>
+              <p className="font-space" style={{ textAlign: 'center', fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9A9A9A' }}>
                 About 3 minutes · Anonymous option
               </p>
             </div>

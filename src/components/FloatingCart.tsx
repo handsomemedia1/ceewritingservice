@@ -15,6 +15,7 @@ export default function FloatingCart() {
       {totalItems > 0 && (
         <button
           onClick={() => setIsOpen(true)}
+          aria-label={`Open your order, ${totalItems} item${totalItems !== 1 ? 's' : ''}`}
           style={{
             position: 'fixed', bottom: '100px', right: '28px', zIndex: 998,
             width: '60px', height: '60px', borderRadius: '50%',
@@ -49,13 +50,14 @@ export default function FloatingCart() {
       )}
 
       {/* Cart Drawer */}
-      <div style={{
+      <div role="dialog" aria-label="Your order" style={{
+        visibility: isOpen ? 'visible' : 'hidden',
         position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 1000,
         width: '420px', maxWidth: '100vw',
         background: 'var(--white)',
         boxShadow: isOpen ? '-10px 0 40px rgba(0,0,0,0.2)' : 'none',
         transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
-        transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s',
         display: 'flex', flexDirection: 'column',
       }}>
         {/* Header */}
@@ -65,18 +67,19 @@ export default function FloatingCart() {
         }}>
           <div style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
             <Package size={20} color="var(--gold)" />
-            <h3 style={{
+            <h2 style={{
               fontFamily: "'Playfair Display', serif", fontSize: '20px',
               fontWeight: 700, color: 'var(--navy)',
-            }}>Your Order</h3>
+            }}>Your Order</h2>
             <span style={{
-              background: 'rgba(201,147,58,0.1)', color: 'var(--gold)',
+              background: 'rgba(201,147,58,0.1)', color: '#6F5318',
               fontSize: '12px', fontWeight: 700, padding: '3px 10px',
               borderRadius: '50px',
             }}>{totalItems} item{totalItems !== 1 ? 's' : ''}</span>
           </div>
           <button
             onClick={() => setIsOpen(false)}
+            aria-label="Close your order"
             style={{
               background: 'rgba(201,147,58,0.08)', border: 'none',
               width: '36px', height: '36px', borderRadius: '50%',
@@ -95,7 +98,7 @@ export default function FloatingCart() {
           {items.length === 0 ? (
             <div style={{
               textAlign: 'center', padding: '60px 20px',
-              color: 'var(--muted)', fontSize: '14px',
+              color: '#4A4A4A', fontSize: '14px',
             }}>
               <ShoppingCart size={40} color="var(--border)" style={{marginBottom: '16px'}} />
               <p>Your cart is empty.</p>
@@ -111,7 +114,7 @@ export default function FloatingCart() {
                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
                   <div>
                     <div style={{
-                      fontSize: '11px', fontWeight: 700, color: 'var(--gold)',
+                      fontSize: '11px', fontWeight: 700, color: '#6F5318',
                       textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px',
                     }}>{item.category}</div>
                     <div style={{
@@ -121,11 +124,12 @@ export default function FloatingCart() {
                   </div>
                   <button
                     onClick={() => removeItem(item.id)}
+                    aria-label={`Remove ${item.name}`}
                     style={{
                       background: 'rgba(239,68,68,0.08)', border: 'none',
                       width: '30px', height: '30px', borderRadius: '8px',
                       cursor: 'pointer', display: 'flex', alignItems: 'center',
-                      justifyContent: 'center', color: '#ef4444', flexShrink: 0,
+                      justifyContent: 'center', color: '#B91C1C', flexShrink: 0,
                     }}
                   >
                     <Trash2 size={14} />
@@ -139,7 +143,7 @@ export default function FloatingCart() {
                     border: '1.5px solid var(--border)', borderRadius: '10px',
                     overflow: 'hidden',
                   }}>
-                    <button onClick={() => updateQty(item.id, item.qty - 1)} style={{
+                    <button aria-label={`One less ${item.name}`} onClick={() => updateQty(item.id, item.qty - 1)} style={{
                       width: '32px', height: '32px', border: 'none', cursor: 'pointer',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       background: 'transparent', color: 'var(--navy)',
@@ -150,7 +154,7 @@ export default function FloatingCart() {
                       width: '36px', textAlign: 'center', fontSize: '14px',
                       fontWeight: 700, color: 'var(--navy)',
                     }}>{item.qty}</span>
-                    <button onClick={() => updateQty(item.id, item.qty + 1)} style={{
+                    <button aria-label={`One more ${item.name}`} onClick={() => updateQty(item.id, item.qty + 1)} style={{
                       width: '32px', height: '32px', border: 'none', cursor: 'pointer',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       background: 'transparent', color: 'var(--navy)',
@@ -161,7 +165,7 @@ export default function FloatingCart() {
 
                   <div style={{
                     fontFamily: "'Playfair Display', serif", fontSize: '16px',
-                    fontWeight: 700, color: 'var(--gold)',
+                    fontWeight: 700, color: '#6F5318',
                   }}>
                     {formatPrice(item.price).formatted}
                   </div>
@@ -181,7 +185,7 @@ export default function FloatingCart() {
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
               marginBottom: '20px',
             }}>
-              <span style={{fontSize: '14px', color: 'var(--muted)', fontWeight: 600}}>Estimated Total</span>
+              <span style={{fontSize: '14px', color: '#4A4A4A', fontWeight: 600}}>Estimated Total</span>
               <span style={{
                 fontFamily: "'Playfair Display', serif", fontSize: '24px',
                 fontWeight: 900, color: 'var(--navy)',
@@ -194,7 +198,7 @@ export default function FloatingCart() {
               rel="noreferrer"
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
-                background: '#25d366', color: 'white', padding: '16px',
+                background: '#25d366', color: '#0A0A0A', padding: '16px',
                 borderRadius: '14px', fontWeight: 700, fontSize: '15px',
                 textDecoration: 'none', width: '100%', marginBottom: '10px',
                 boxShadow: '0 4px 16px rgba(37,211,102,0.3)',
@@ -209,7 +213,7 @@ export default function FloatingCart() {
               style={{
                 width: '100%', padding: '12px', background: 'transparent',
                 border: '1.5px solid rgba(239,68,68,0.2)', borderRadius: '12px',
-                color: '#ef4444', fontSize: '13px', fontWeight: 600,
+                color: '#B91C1C', fontSize: '13px', fontWeight: 600,
                 cursor: 'pointer', transition: 'all 0.2s',
                 fontFamily: 'inherit',
               }}

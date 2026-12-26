@@ -1,17 +1,12 @@
 "use client";
 import React from 'react';
+import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { BLOG_TOPICS, topicPath } from '@/config/articleTopics';
 
-const TOPIC_PILLARS = [
-  { label: 'Research', icon: '01' },
-  { label: 'Methodology', icon: '02' },
-  { label: 'Data Analysis', icon: '03' },
-  { label: 'Scholarships', icon: '04' },
-  { label: 'Academic Writing', icon: '05' },
-  { label: 'Career', icon: '06' },
-];
 
-export default function KnowledgeHubHero() {
+
+export default function KnowledgeHubHero({ topic }: { topic?: string }) {
   return (
     <section
       style={{
@@ -40,7 +35,7 @@ export default function KnowledgeHubHero() {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '32px',
             }}
           >
@@ -50,7 +45,7 @@ export default function KnowledgeHubHero() {
           <h1
             className="font-space"
             style={{
-              fontSize: 'clamp(44px, 7vw, 92px)',
+              fontSize: 'clamp(38px, 6vw, 72px)',
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: '-0.02em',
@@ -58,8 +53,7 @@ export default function KnowledgeHubHero() {
               marginBottom: '40px',
             }}
           >
-            Learn. Research.<br />
-            <span style={{ color: '#C5A059' }}>Advance.</span>
+            {topic ? <>{topic} <span style={{ color: '#C5A059' }}>articles</span></> : <>Research, thesis and <span style={{ color: '#C5A059' }}>scholarship guides</span></>}
           </h1>
 
           <p
@@ -72,7 +66,7 @@ export default function KnowledgeHubHero() {
               maxWidth: '640px',
             }}
           >
-            Expert guides on research methodology, data analysis, scholarship strategy, and academic writing — built for Nigerian researchers with global ambitions.
+            Free guides for Nigerian students and researchers. Write your project chapters, analyse your data, apply for scholarships and fix your CV, one clear step at a time.
           </p>
 
         </div>
@@ -87,10 +81,11 @@ export default function KnowledgeHubHero() {
             paddingTop: '32px',
           }}
         >
-          {TOPIC_PILLARS.map(({ label }) => (
-            <a
+          {BLOG_TOPICS.map((label) => (
+            <Link
               key={label}
-              href={`/blog?topic=${encodeURIComponent(label)}`}
+              href={topicPath(label)}
+              aria-current={label === topic ? 'page' : undefined}
               className="font-space group"
               style={{
                 fontSize: '12px',
@@ -113,7 +108,7 @@ export default function KnowledgeHubHero() {
               }}
             >
               {label}
-            </a>
+            </Link>
           ))}
         </div>
 

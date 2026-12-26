@@ -11,18 +11,18 @@ import Link from 'next/link';
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: 'Free Resources | Cee Writing',
-  description: 'Free CV templates, SOP guides, scholarship checklists and writing tools for Nigerian students and professionals. 830+ downloads. No signup required.',
+  title: 'Free Thesis Checklist, APA Cheat Sheet, Turnitin Guide',
+  description: 'Free downloads for Nigerian students: a thesis submission checklist, an APA 7 cheat sheet, a Turnitin score guide and a practice dataset. No sign-up.',
   alternates: { canonical: 'https://ceewriting.com/resources' },
   openGraph: { images: [DEFAULT_OG_IMAGE],
-    title: 'Free Resources | Cee Writing',
-    description: 'Free CV templates, SOP guides, scholarship checklists and writing tools. 830+ downloads.',
+    title: 'Free Thesis Checklist, APA Cheat Sheet, Turnitin Guide',
+    description: 'Free downloads for Nigerian students: a thesis submission checklist, an APA 7 cheat sheet, a Turnitin score guide and a practice dataset. No sign-up.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Resources | Cee Writing',
-    description: 'Free CV templates, SOP guides, scholarship checklists and writing tools. 830+ downloads.',
+    title: 'Free Thesis Checklist, APA Cheat Sheet, Turnitin Guide',
+    description: 'Free downloads for Nigerian students: a thesis submission checklist, an APA 7 cheat sheet, a Turnitin score guide and a practice dataset. No sign-up.',
   },
 };
 
@@ -40,23 +40,6 @@ export default async function ResourcesPage() {
       <Navbar />
       <ResourcesHero totalCount={allResources.length} />
 
-      {/* SEO-friendly static resource list (hidden from view, visible to crawlers) */}
-      <div className="sr-only" aria-hidden="true">
-        <div>
-          <h2>Statistical Tests Practice Dataset (CSV, n = 150)</h2>
-          <p>Simulated customer-satisfaction survey CSV for practising correlation, Welch t-tests, chi-square and regression in Python and SPSS.</p>
-          <Link href="/resources/statistical-tests-practice-dataset">View Statistical Tests Practice Dataset</Link>
-          <a href="/downloads/ceewriting_customer_survey.csv">Download ceewriting_customer_survey.csv</a>
-        </div>
-        {allResources.map((r: any) => (
-          <div key={r.id}>
-            <h2>{r.title}</h2>
-            <p>{r.description}</p>
-            {r.file_url && <a href={r.file_url}>Download {r.title}</a>}
-          </div>
-        ))}
-      </div>
-
       {/* Interactive client component */}
       <ResourcesClient initialResources={allResources} />
 
@@ -64,7 +47,7 @@ export default async function ResourcesPage() {
       <section className="bg-bg-card py-24 px-6 lg:px-16 border-t border-gold/10">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
-            <p className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/60 mb-4">
+            <p className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/90 mb-4">
               Continue Learning
             </p>
             <h2 className="font-space text-2xl lg:text-3xl font-bold text-text-primary">

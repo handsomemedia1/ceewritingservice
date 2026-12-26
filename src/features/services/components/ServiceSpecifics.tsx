@@ -3,7 +3,7 @@ import Link from 'next/link';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import type { ClientQuote, ServiceContent } from '../content';
 
-const LABEL = 'font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/70 block mb-5';
+const LABEL = 'font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/90 block mb-5';
 const H2 = 'font-space font-bold text-text-primary leading-[1.12] tracking-tight';
 
 /** The part of a service page that belongs only to that service: the problem, the prices and an example. */

@@ -10,7 +10,7 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Nigerian CGPA Converter: 5.0 to 4.0 GPA | Cee Writing',
+  title: 'Convert 5.0 CGPA to 4.0 GPA: Nigerian CGPA Converter',
   description: 'Convert a Nigerian 5.0 CGPA to an estimated US 4.0 GPA and see your degree classification for scholarship and university applications.',
   alternates: { canonical: 'https://ceewriting.com/tools/gpa-calculator' },
 };
@@ -36,7 +36,7 @@ export default function GPACalculatorPage() {
           Academic Planning Instrument
         </span>
         <h1 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-          GPA Converter &amp; Calculator
+          Convert your 5.0 CGPA to a 4.0 GPA
         </h1>
         <p className="mx-auto mt-3.5 max-w-xl text-base leading-relaxed text-[#999999]">
           Instantly convert your Nigerian 5.0-scale CGPA to an estimated US 4.0 GPA, or see your degree classification, for scholarship planning.

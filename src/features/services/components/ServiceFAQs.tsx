@@ -16,7 +16,7 @@ export default function ServiceFAQs({ faqs }: ServiceFAQsProps) {
     <section className="py-16 lg:py-28 bg-bg-main border-t border-gold/10">
       <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-16">
         <div className="text-center mb-20">
-          <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/60 block mb-6">
+          <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/90 block mb-6">
             FAQ
           </span>
           <h2 className="font-space font-bold text-text-primary leading-[1.06] tracking-tight mb-6" style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>
@@ -42,7 +42,7 @@ export default function ServiceFAQs({ faqs }: ServiceFAQsProps) {
                   <span className="font-space text-[20px] font-bold text-text-primary pr-8 group-hover:text-gold transition-colors duration-300">
                     {faq.question}
                   </span>
-                  <span className={`text-gold/60 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`}>
+                  <span className={`text-gold/90 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </span>
                 </button>

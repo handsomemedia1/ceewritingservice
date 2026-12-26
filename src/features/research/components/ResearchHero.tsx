@@ -49,7 +49,7 @@ export default function ResearchHero() {
         </h1>
 
         <p style={{
-          fontSize: 'clamp(16px, 2vw, 20px)', color: 'rgba(234,234,234,0.55)',
+          fontSize: 'clamp(16px, 2vw, 20px)', color: 'rgba(234,234,234,0.65)',
           lineHeight: 1.8, maxWidth: '640px', margin: '0 auto 44px',
         }}>
           From formulating your first research question to publishing your findings. Explore

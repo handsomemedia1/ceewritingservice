@@ -41,27 +41,24 @@ async function blogJsonLd() {
 }
 
 export const metadata: Metadata = {
-  title: 'Knowledge Hub | Cee Writing',
-  description: 'Expert guides on research methodology, data analysis, scholarships, academic writing and careers for Nigerian students and researchers.',
+  title: 'Research, Thesis and Scholarship Guides | Cee Writing',
+  description: 'Free guides for Nigerian students: project chapters, thesis writing, SPSS and Python analysis, scholarships, visas and CVs. Clear steps and real examples.',
   alternates: { canonical: 'https://ceewriting.com/blog' },
   openGraph: { images: [DEFAULT_OG_IMAGE],
-    title: 'Knowledge Hub | Cee Writing',
-    description: 'Expert guides on research, scholarships, data analysis, and academic writing.',
+    title: 'Research, Thesis and Scholarship Guides | Cee Writing',
+    description: 'Free guides on project chapters, thesis writing, data analysis, scholarships and CVs.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Knowledge Hub | Cee Writing',
-    description: 'Expert guides on research, scholarships, data analysis, and academic writing.',
+    title: 'Research, Thesis and Scholarship Guides | Cee Writing',
+    description: 'Free guides on project chapters, thesis writing, data analysis, scholarships and CVs.',
   },
 };
 
-interface BlogPageProps {
-  searchParams: Promise<{ topic?: string; difficulty?: string }>;
-}
+export const revalidate = 1800;
 
-export default async function BlogPage({ searchParams }: BlogPageProps) {
-  const { topic, difficulty } = await searchParams;
+export default async function BlogPage() {
   const jsonLd = await blogJsonLd();
 
   return (
@@ -71,9 +68,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       <KnowledgeHubHero />
       <ArticleGrid
         showViewAll={false}
-        limit={100}
-        topicFilter={topic || null}
-        difficultyFilter={difficulty || null}
+        limit={500}
       />
       <NewsletterCTA />
       <Footer />

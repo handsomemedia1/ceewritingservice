@@ -66,7 +66,7 @@ export default function FAQ({ faqs, injectSchema = false }: FAQProps) {
                   fontWeight: 700,
                   letterSpacing: '0.25em',
                   textTransform: 'uppercase',
-                  color: 'rgba(197,160,89,0.6)',
+                  color: 'rgba(197,160,89,0.9)',
                 }}
               >
                 {String(cIdx + 1).padStart(2, '0')}
@@ -138,7 +138,7 @@ export default function FAQ({ faqs, injectSchema = false }: FAQProps) {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: isOpen ? '#C5A059' : '#666666',
+                          color: isOpen ? '#C5A059' : '#9A9A9A',
                           fontSize: '20px',
                           fontWeight: 300,
                           lineHeight: 1,

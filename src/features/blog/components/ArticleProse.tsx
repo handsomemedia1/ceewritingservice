@@ -19,7 +19,9 @@ function midSplitIndex(html: string): number {
 }
 
 export default function ArticleProse({ html, id = 'article-prose', midSlot }: ArticleProseProps) {
-  const clean = sanitizeArticleHtml(html);
+  // Wide code samples and tables scroll sideways, so keyboard users must be able to reach them.
+  const clean = sanitizeArticleHtml(html).replace(/<pre(?=[\s>])/gi, '<pre tabindex="0"')
+    .replace(/<div class="table-scroll">/g, '<div class="table-scroll" tabindex="0">');
   const split = midSlot ? midSplitIndex(clean) : -1;
 
   return (
@@ -103,7 +105,7 @@ export default function ArticleProse({ html, id = 'article-prose', midSlot }: Ar
           content: '—';
           position: absolute;
           left: 0;
-          color: rgba(197,160,89,0.6);
+          color: rgba(197,160,89,0.9);
           font-weight: 700;
         }
         .article-prose ol {
@@ -116,7 +118,7 @@ export default function ArticleProse({ html, id = 'article-prose', midSlot }: Ar
           content: counter(list-counter, decimal-leading-zero);
           position: absolute;
           left: 0;
-          color: rgba(197,160,89,0.6);
+          color: rgba(197,160,89,0.9);
           font-family: 'Space Grotesk', sans-serif;
           font-size: 12px;
           font-weight: 700;

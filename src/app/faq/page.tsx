@@ -8,8 +8,8 @@ import FAQClient from '@/components/FAQ';
 import { DEFAULT_OG_IMAGE, consultationMessage, whatsappLink } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'FAQ: Writing, Research and Data Analysis Questions | Cee Writing',
-  description: 'Answers to every question about our advanced research, data analysis, academic writing, and scholarship intelligence services.',
+  title: 'Cee Writing FAQ: Research, Data Analysis and Editing',
+  description: 'Common questions about our research support, data analysis, editing and scholarship help, answered in plain words. Ask anything else on WhatsApp.',
   alternates: { canonical: 'https://ceewriting.com/faq' },
   openGraph: { images: [DEFAULT_OG_IMAGE],
     title: 'Frequently Asked Questions | Cee Writing',
@@ -42,7 +42,7 @@ export default function FAQPage() {
           className="font-space"
           style={{
             fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase',
-            color: 'rgba(197,160,89,0.6)', marginBottom: '32px',
+            color: 'rgba(197,160,89,0.9)', marginBottom: '32px',
           }}
         >
           Help Center
@@ -63,7 +63,7 @@ export default function FAQPage() {
             maxWidth: '560px',
           }}
         >
-          Everything you need to know before placing your order. Can't find what you're looking for? Message us on WhatsApp — we reply in minutes.
+          Everything you need to know before placing your order. Can't find what you're looking for? Message us on WhatsApp — we reply as soon as we can.
         </p>
       </section>
 
@@ -84,14 +84,14 @@ export default function FAQPage() {
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '48px' }}>
             <div style={{ flex: '1 1 min(100%, 400px)' }}>
-              <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '24px' }}>
+              <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '24px' }}>
                 Still Need Help?
               </p>
               <h2
                 className="font-space"
                 style={{ fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#EAEAEA', marginBottom: '16px' }}
               >
-                Talk to us directly.<br />We reply in <span style={{ color: '#C5A059' }}>under 2 minutes.</span>
+                Talk to us directly.<br />We reply in <span style={{ color: '#C5A059' }}>plain words.</span>
               </h2>
               <p className="font-inter" style={{ fontSize: '17px', lineHeight: 1.8, color: '#888888', fontWeight: 300 }}>
                 Our team is online and ready. No bots, no ticket queues — just a real person who knows the answer.
@@ -114,7 +114,7 @@ export default function FAQPage() {
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
               </a>
-              <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555555', textAlign: 'center' }}>
+              <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9A9A9A', textAlign: 'center' }}>
                 Free. No obligation.
               </p>
             </div>

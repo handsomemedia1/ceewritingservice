@@ -124,7 +124,7 @@ export default function CitationGenerator({ paper }: CitationGeneratorProps) {
         
         <button 
           onClick={handleCopy}
-          className="absolute top-4 right-4 p-2 bg-gold/20 hover:bg-bg-main/10 hover:text-text-primary text-text-primary/50 rounded-lg transition-colors"
+          className="absolute top-4 right-4 p-2 bg-gold/20 hover:bg-bg-main/10 hover:text-text-primary text-text-primary/70 rounded-lg transition-colors"
           title="Copy Citation"
         >
           <span className="inline-flex items-center gap-1.5"><Icon name={copied ? 'check' : 'copy'} size={16} />{copied ? 'Copied' : 'Copy'}</span>

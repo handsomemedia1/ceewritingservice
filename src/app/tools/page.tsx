@@ -23,8 +23,8 @@ const jsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: 'Academic & Research Tools Workspace | Cee Writing',
-  description: 'A workspace with practical academic and research tools, including GPA conversion, statistical test selection, and scholarship readiness.',
+  title: 'Free Research Tools: Test Selector and CGPA Converter',
+  description: 'Free tools for students: find the right statistical test, convert a 5.0 CGPA to a 4.0 GPA and check your scholarship profile. No sign-up needed.',
   alternates: { canonical: 'https://ceewriting.com/tools' },
 };
 

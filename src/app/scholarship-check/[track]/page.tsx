@@ -86,13 +86,13 @@ export default async function ScholarshipAssessmentPage({ params }: PageProps) {
             <line x1="19" y1="12" x2="5" y2="12" />
             <polyline points="12 19 5 12 12 5" />
           </svg>
-          <span className="font-space" style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666' }}>
+          <span className="font-space" style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A' }}>
             {trackData!.name}
           </span>
         </Link>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)' }}>
+          <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)' }}>
             Step 2 of 3
           </span>
           <div style={{ width: '80px', height: '2px', backgroundColor: 'rgba(197,160,89,0.15)' }}>
@@ -103,7 +103,7 @@ export default async function ScholarshipAssessmentPage({ params }: PageProps) {
         <Link
           href="/scholarship-check"
           className="font-space"
-          style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666', textDecoration: 'none' }}
+          style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A', textDecoration: 'none' }}
         >
           Exit
         </Link>

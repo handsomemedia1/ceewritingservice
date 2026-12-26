@@ -42,7 +42,7 @@ export default function SearchResults({ query, results }: SearchResultsProps) {
                   )}
                   
                   {result.difficulty && (
-                    <span className="text-[11px] font-bold text-text-primary/50 uppercase tracking-widest border border-border/10 px-2 py-0.5 rounded-md">
+                    <span className="text-[11px] font-bold text-text-primary/70 uppercase tracking-widest border border-border/10 px-2 py-0.5 rounded-md">
                       {result.difficulty}
                     </span>
                   )}

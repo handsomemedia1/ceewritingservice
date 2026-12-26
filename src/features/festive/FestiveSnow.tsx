@@ -80,6 +80,11 @@ export default function FestiveSnow({ home, blizzardUntil }: { home: boolean; bl
     };
 
     const draw = (now: number) => {
+      // About 20 pictures a second is enough for snow on a phone and saves battery.
+      if (width < 1024 && now - last < 48 && particles.length === 0) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
       const step = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, width, height);

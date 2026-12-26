@@ -102,7 +102,7 @@ export default function TestimonialsClient() {
             className="font-space"
             style={{
               fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em',
-              textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '16px',
+              textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '16px',
             }}
           >
             Unfiltered Screenshots
@@ -142,7 +142,7 @@ export default function TestimonialsClient() {
                     className="font-space"
                     style={{
                       fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em',
-                      textTransform: 'uppercase', color: 'rgba(197,160,89,0.5)',
+                      textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)',
                     }}
                   >
                     {t.service}
@@ -197,7 +197,7 @@ export default function TestimonialsClient() {
                   className="font-inter"
                   style={{
                     marginTop: '12px',
-                    fontSize: '13px', lineHeight: 1.6, color: '#666666',
+                    fontSize: '13px', lineHeight: 1.6, color: '#9A9A9A',
                     fontWeight: 300, fontStyle: 'italic',
                   }}
                 >
@@ -223,12 +223,12 @@ export default function TestimonialsClient() {
             className="font-space"
             style={{
               fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em',
-              textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '12px',
+              textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '12px',
             }}
           >
             Earlier written feedback
           </p>
-          <p className="font-inter" style={{ fontSize: '14px', color: '#666666', marginBottom: '40px', maxWidth: '560px' }}>
+          <p className="font-inter" style={{ fontSize: '14px', color: '#9A9A9A', marginBottom: '40px', maxWidth: '560px' }}>
             Sent to us directly by clients before we started collecting testimonials on the website.
           </p>
 
@@ -255,13 +255,13 @@ export default function TestimonialsClient() {
                   </div>
                   <div
                     className="font-space"
-                    style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.5)', marginBottom: '8px' }}
+                    style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '8px' }}
                   >
                     {t.service}
                   </div>
                   <div
                     className="font-inter"
-                    style={{ fontSize: '12px', color: '#555555', fontWeight: 300 }}
+                    style={{ fontSize: '12px', color: '#9A9A9A', fontWeight: 300 }}
                   >
                     {t.role}
                   </div>

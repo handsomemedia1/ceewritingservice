@@ -31,3 +31,14 @@ export function displayTopic(tags: string[] | null | undefined): string {
   }
   return first && first.length <= 24 ? first : 'Guide';
 }
+
+export const BLOG_TOPICS = ['Research', 'Methodology', 'Data Analysis', 'Scholarships', 'Academic Writing', 'Career'];
+
+/** The address that lists one topic, or the whole blog for a label that is not a topic. */
+export function topicPath(topic: string): string {
+  return BLOG_TOPICS.includes(topic) ? `/blog/topic/${topic.toLowerCase().replace(/ /g, '-')}` : '/blog';
+}
+
+export function topicFromSlug(slug: string): string | undefined {
+  return BLOG_TOPICS.find((topic) => topicPath(topic).endsWith(`/${slug}`));
+}

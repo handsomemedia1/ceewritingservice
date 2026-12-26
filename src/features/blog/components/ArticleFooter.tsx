@@ -123,7 +123,7 @@ export default async function ArticleFooter({
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '8px',
             }}
           >
@@ -148,7 +148,7 @@ export default async function ArticleFooter({
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '32px',
             }}
           >
@@ -178,7 +178,7 @@ export default async function ArticleFooter({
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '32px',
             }}
           >
@@ -219,7 +219,7 @@ export default async function ArticleFooter({
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '40px',
             }}
           >
@@ -261,7 +261,7 @@ export default async function ArticleFooter({
                         fontWeight: 700,
                         letterSpacing: '0.15em',
                         textTransform: 'uppercase',
-                        color: 'rgba(197,160,89,0.6)',
+                        color: 'rgba(197,160,89,0.9)',
                         display: 'block',
                         marginBottom: '8px',
                       }}
@@ -304,7 +304,7 @@ export default async function ArticleFooter({
             >
               <span
                 className="font-space"
-                style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#666666', display: 'block', marginBottom: '12px' }}
+                style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9A9A9A', display: 'block', marginBottom: '12px' }}
               >
                 ← Previous
               </span>
@@ -323,7 +323,7 @@ export default async function ArticleFooter({
             >
               <span
                 className="font-space"
-                style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#666666', display: 'block', marginBottom: '12px' }}
+                style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9A9A9A', display: 'block', marginBottom: '12px' }}
               >
                 Next →
               </span>
@@ -348,7 +348,7 @@ export default async function ArticleFooter({
       >
         <p
           className="font-space"
-          style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.7)', marginBottom: '32px' }}
+          style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '32px' }}
         >
           Need Expert Help?
         </p>

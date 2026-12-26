@@ -53,7 +53,7 @@ export default function HowItWorks() {
                 fontWeight: 700,
                 letterSpacing: '0.25em',
                 textTransform: 'uppercase',
-                color: 'rgba(197,160,89,0.7)',
+                color: 'rgba(197,160,89,0.9)',
                 marginBottom: '24px',
               }}
             >
@@ -107,7 +107,7 @@ export default function HowItWorks() {
                   style={{
                     fontSize: '12px',
                     fontWeight: 700,
-                    color: 'rgba(197,160,89,0.4)',
+                    color: 'rgba(197,160,89,0.9)',
                     letterSpacing: '0.1em',
                     paddingTop: '6px',
                     transition: 'color 0.3s ease',

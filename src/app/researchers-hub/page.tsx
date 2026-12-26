@@ -15,7 +15,7 @@ const DESCRIPTION =
   'Free WhatsApp research community for Nigerian students: groups for undergraduates, Masters and PhD students, and researchers seeking co-authors.';
 
 export const metadata: Metadata = {
-  title: 'Cee Researchers Hub: Free Research Support Community on WhatsApp',
+  title: 'Research WhatsApp Group for Students | Cee Researchers Hub',
   description: DESCRIPTION,
   alternates: { canonical: COMMUNITY_URL },
   openGraph: { images: [DEFAULT_OG_IMAGE],

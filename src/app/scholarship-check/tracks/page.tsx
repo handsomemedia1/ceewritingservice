@@ -57,7 +57,7 @@ export default function ScholarshipTracksPage() {
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
             }}
           >
             Step 1 of 3
@@ -87,7 +87,7 @@ export default function ScholarshipTracksPage() {
             fontWeight: 700,
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
-            color: '#666666',
+            color: '#9A9A9A',
             textDecoration: 'none',
             transition: 'color 0.2s ease',
           }}
@@ -117,7 +117,7 @@ export default function ScholarshipTracksPage() {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '24px',
             }}
           >

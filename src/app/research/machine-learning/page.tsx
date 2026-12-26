@@ -1,15 +1,10 @@
-import React from 'react';
 import type { Metadata } from 'next';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import Link from 'next/link';
-
-import FAQClient from '@/components/FAQ';
-import { IconTile } from '@/components/icons/Icon';
+import HubPage from '@/features/research/components/HubPage';
 
 export const metadata: Metadata = {
-  title: 'Machine Learning Hub | Python, TensorFlow, Scikit-learn',
-  description: 'Advanced predictive analytics, deep learning models, and algorithm design methodologies for computational research.',
+  title: 'Machine Learning for Research: A Guide for Students',
+  description: 'When machine learning suits a thesis and when a simple test is better. The steps, four common methods in plain words, and mistakes examiners notice.',
   alternates: { canonical: 'https://ceewriting.com/research/machine-learning' },
 };
 
@@ -26,71 +21,52 @@ const MACHINE_LEARNING_FAQS = [
   }
 ];
 
-export default async function MachineLearningHubPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ focus?: string }>
-}) {
-  const params = await searchParams;
-  const focus = params.focus || 'all';
+const LINKS = [
+  { href: '/blog/machine-learning-social-science-research', title: 'Machine learning in social science', note: 'A practical guide for PhD students.' },
+  { href: '/blog/python-regression-analysis-research-data', title: 'Python regression, step by step', note: 'The best place to start before any advanced model.' },
+  { href: '/tools/statistical-test-selector', title: 'Which test should I use?', note: 'Answer three questions if you are testing a hypothesis.' },
+  { href: '/services/data-analysis/python', title: 'Python data analysis support', note: 'We build the model with you and explain every result.' },
+];
 
+export default function MachineLearningHubPage() {
   return (
-    <main className="min-h-screen bg-bg-main">
-      <Navbar />
-      
-      {/* Sub-Hub Hero */}
-      <section className="pt-32 pb-24 bg-transparent border-b border-border/5">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-           <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-bg-main/5 border border-border/10">
-            <span className="text-text-primary text-[11px] font-bold tracking-widest uppercase">
-              Research Hub / Machine Learning
-            </span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-text-primary mb-6">
-             Predictive Analytics & Deep Learning
-          </h1>
-          <p className="text-lg text-muted max-w-2xl mx-auto mb-10">
-            Explore advanced computational methodologies, algorithm selection strategies, and predictive modeling tutorials.
-          </p>
+    <HubPage
+      path="/research/machine-learning"
+      crumb="Machine learning"
+      heading="Machine learning for research: when to use it and how"
+      intro={<p>Your supervisor says “add machine learning” and you are not sure why. Start with your question, not the software. If you want to <strong>predict</strong> something, machine learning may help. If you want to <strong>explain</strong> why something happens, a normal statistical test is often the better choice.</p>}
+      faqs={MACHINE_LEARNING_FAQS}
+      links={LINKS}
+    >
+      <h2>Do you need machine learning at all?</h2>
+      <p>Ask what your objective says. “To predict which students may drop out” is a prediction question. “To examine the effect of family income on dropping out” is an explanation question, and logistic regression will usually answer it more clearly.</p>
+      <p>Size matters too. With 150 questionnaires, a complex model can memorise your data instead of learning from it. This is called overfitting. The model looks excellent on your data and fails on new data.</p>
 
-          <div className="flex flex-wrap justify-center gap-3">
-             {['all', 'python', 'scikit-learn', 'tensorflow', 'pytorch', 'nlp'].map((f) => (
-               <Link 
-                  key={f}
-                  href={`/research/machine-learning${f !== 'all' ? `?focus=${f}` : ''}`}
-                  className={`px-5 py-2 rounded-full text-sm font-bold transition-all border ${
-                    focus === f 
-                      ? 'bg-bg-main text-gold border-border' 
-                      : 'bg-transparent text-text-primary border-border/20 hover:border-border/50'
-                  }`}
-               >
-                 {f.toUpperCase()}
-               </Link>
-             ))}
-          </div>
-        </div>
-      </section>
+      <h2>Four common methods in plain words</h2>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Common machine learning methods">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it does</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic regression</td><td>Gives the chance that something is yes or no</td><td>A simple first model you can explain</td></tr>
+            <tr><td>Random forest</td><td>Combines the votes of many decision trees</td><td>Tables with many different variables</td></tr>
+            <tr><td>K-means clustering</td><td>Puts similar cases into groups</td><td>Finding types of customers or respondents</td></tr>
+            <tr><td>Neural network</td><td>Learns complex patterns in layers</td><td>Images, sound, text and very large data</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      {/* Content Placeholder */}
-      <section className="py-24">
-        <div className="container mx-auto px-6 max-w-5xl text-center">
-           <div className="p-16 border-2 border-dashed border-border/10 rounded-[32px] bg-transparent">
-             <div className="mb-6 flex justify-center"><IconTile name="network" size={64} /></div>
-             <h3 className="text-2xl font-serif font-bold text-text-primary mb-4">
-               {focus === 'all' ? 'Machine Learning content loading...' : `${focus.toUpperCase()} content loading...`}
-             </h3>
-             <p className="text-muted max-w-md mx-auto">
-               We are currently migrating our advanced computational tutorials into this new hub. 
-               Check back soon for comprehensive algorithm guides and predictive modelling methodologies.
-             </p>
-           </div>
-        </div>
-      </section>
+      <h2>The steps your methodology chapter should show</h2>
+      <ol>
+        <li><strong>State the prediction.</strong> Name what you are predicting and what you are using to predict it.</li>
+        <li><strong>Clean the data.</strong> Say what you did with missing values and why.</li>
+        <li><strong>Split it before training.</strong> Keep some data hidden, often about 20 percent, for the final test.</li>
+        <li><strong>Start simple.</strong> Fit a basic model first, so you can show whether the complex one is really better.</li>
+        <li><strong>Test once on the hidden data.</strong> Report that score, not the training score.</li>
+      </ol>
 
-      {/* Contextual FAQs */}
-      <FAQClient faqs={MACHINE_LEARNING_FAQS} injectSchema={true} />
-
-      <Footer />
-    </main>
+      <h2>The mistake examiners notice first</h2>
+      <p>Accuracy alone can mislead. Imagine 1,000 loan customers, and only 50 do not pay back. A model that says “everyone will pay” is 95 percent accurate, and it has found none of the 50 people you care about. Report precision and recall as well, and explain them in words.</p>
+      <p>Also explain which variables mattered. “The computer said so” will not survive your defence. If you want a second pair of eyes on your model, see our <Link href="/services/data-analysis">data analysis service and prices</Link>.</p>
+    </HubPage>
   );
 }

@@ -36,11 +36,11 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               ) : (
                 <>
                   <Link href={item.href} className="font-space" style={{ 
-                    fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.5)', textDecoration: 'none', transition: 'color 0.2s ease'
-                  }} onMouseEnter={e => e.currentTarget.style.color = '#C5A059'} onMouseLeave={e => e.currentTarget.style.color = 'rgba(197,160,89,0.5)'}>
+                    fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', textDecoration: 'none', transition: 'color 0.2s ease'
+                  }} onMouseEnter={e => e.currentTarget.style.color = '#C5A059'} onMouseLeave={e => e.currentTarget.style.color = 'rgba(197,160,89,0.9)'}>
                     {item.label}
                   </Link>
-                  <span style={{ color: 'rgba(197,160,89,0.2)', fontSize: '11px' }}>/</span>
+                  <span aria-hidden="true" style={{ color: '#9A9A9A', fontSize: '11px' }}>/</span>
                 </>
               )}
             </li>

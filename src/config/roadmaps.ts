@@ -18,7 +18,7 @@ export const ROADMAPS: Record<string, Roadmap> = {
   'masters-thesis': {
     id: 'masters-thesis',
     title: 'Master\'s Thesis',
-    description: 'Deep dive into complex research designs, advanced statistical analysis, and critical synthesis to defend a rigorous Master\'s thesis.',
+    description: 'How to write a master\'s thesis step by step: topic, research gap, literature review, design, sampling, analysis and defence.',
     audience: 'Master\'s students, postgraduate researchers',
     icon: 'thesis',
     steps: [
@@ -116,7 +116,7 @@ export const ROADMAPS: Record<string, Roadmap> = {
   'first-project': {
     id: 'first-project',
     title: 'First Research Project',
-    description: 'A practical, step-by-step beginner curriculum. Move from an unclear research idea to understanding how to design and execute a defensible first research project.',
+    description: 'A step-by-step plan for beginners. Move from an unclear research idea to understanding how to design and execute a defensible first research project.',
     audience: 'Beginner researchers, first-time students',
     icon: 'path',
     steps: [

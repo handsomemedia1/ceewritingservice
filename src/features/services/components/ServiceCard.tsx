@@ -57,13 +57,13 @@ export default function ServiceCard({ item, categoryTitle }: ServiceCardProps) {
             fontWeight: 700,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: 'rgba(197,160,89,0.5)',
+            color: 'rgba(197,160,89,0.9)',
             marginBottom: '12px',
           }}
         >
           {categoryTitle}
         </span>
-        <h4
+        <h3
           className="font-space group-hover:text-gold"
           style={{
             fontSize: 'clamp(20px, 2.5vw, 28px)',
@@ -74,7 +74,7 @@ export default function ServiceCard({ item, categoryTitle }: ServiceCardProps) {
           }}
         >
           {item.slug ? <Link href={`/services/${item.slug}`} className="hover:text-gold">{item.name}</Link> : item.name}
-        </h4>
+        </h3>
         {item.popular && (
           <span
             className="font-space"
@@ -129,7 +129,7 @@ export default function ServiceCard({ item, categoryTitle }: ServiceCardProps) {
               className="font-inter"
               style={{
                 fontSize: '12px',
-                color: '#666666',
+                color: '#9A9A9A',
                 marginTop: '4px',
               }}
             >

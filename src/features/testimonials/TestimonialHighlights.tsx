@@ -34,7 +34,7 @@ export default async function TestimonialHighlights({ services, serviceName, lev
       style={{ backgroundColor: '#0A0A0A', borderTop: '1px solid rgba(197,160,89,0.1)', paddingTop: 'clamp(64px, 10vw, 110px)', paddingBottom: 'clamp(64px, 10vw, 110px)', paddingLeft: 'clamp(20px, 6vw, 100px)', paddingRight: 'clamp(20px, 6vw, 100px)' }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.7)', marginBottom: '16px' }}>
+        <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '16px' }}>
           {verified > 0 ? 'Verified client stories' : 'Client stories'}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px', marginBottom: '40px' }}>

@@ -66,7 +66,7 @@ export default async function RepositoryHubPage({
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 leading-tight">
             Research Repository
           </h1>
-          <p className="text-lg md:text-xl text-gold/70 max-w-2xl mx-auto leading-relaxed font-light">
+          <p className="text-lg md:text-xl text-gold/90 max-w-2xl mx-auto leading-relaxed font-light">
             Discover, cite, and download peer-reviewed research, working papers, and theses from our academic community.
           </p>
         </div>
@@ -81,7 +81,7 @@ export default async function RepositoryHubPage({
             <h2 className="text-3xl font-serif font-bold text-text-primary">
               {q || discipline ? 'Search Results' : 'Latest Publications'}
             </h2>
-            <div className="text-sm font-bold text-text-primary/60 hidden sm:block">
+            <div className="text-sm font-bold text-text-primary/70 hidden sm:block">
               Showing {papers?.length || 0} result{papers?.length !== 1 ? 's' : ''}
             </div>
           </div>
@@ -100,7 +100,7 @@ export default async function RepositoryHubPage({
           ) : (
             <div className="py-24 text-center border border-border/10 bg-bg-card">
               <p className="text-xl font-serif text-text-primary mb-4">No publications found.</p>
-              <p className="text-text-primary/60">Try adjusting your search terms or discipline filter.</p>
+              <p className="text-text-primary/70">Try adjusting your search terms or discipline filter.</p>
             </div>
           )}
 

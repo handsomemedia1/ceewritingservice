@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { topicPath } from '@/config/articleTopics';
 
 interface ArticleHeaderProps {
   title: string;
@@ -43,7 +44,7 @@ export default function ArticleHeader({
       >
         {/* Breadcrumb */}
         <nav
-          aria-label="Breadcrumb"
+          aria-label="Article breadcrumb"
           className="font-space"
           style={{
             display: 'flex',
@@ -53,18 +54,18 @@ export default function ArticleHeader({
             fontWeight: 700,
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
-            color: '#555555',
+            color: '#9A9A9A',
             marginBottom: '48px',
           }}
         >
-          <Link href="/" style={{ color: '#555555', textDecoration: 'none' }} className="hover:text-[#C5A059]">Home</Link>
-          <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
-          <Link href="/blog" style={{ color: '#555555', textDecoration: 'none' }} className="hover:text-[#C5A059]">Knowledge Hub</Link>
+          <Link href="/" style={{ color: '#9A9A9A', textDecoration: 'none' }} className="hover:text-[#C5A059]">Home</Link>
+          <span aria-hidden="true" style={{ color: '#9A9A9A' }}>/</span>
+          <Link href="/blog" style={{ color: '#9A9A9A', textDecoration: 'none' }} className="hover:text-[#C5A059]">Knowledge Hub</Link>
           {topicPillar && (
             <>
-              <span style={{ color: 'rgba(197,160,89,0.3)' }}>—</span>
+              <span aria-hidden="true" style={{ color: '#9A9A9A' }}>/</span>
               <Link
-                href={`/blog?topic=${encodeURIComponent(topicPillar)}`}
+                href={topicPath(topicPillar)}
                 style={{ color: '#C5A059', textDecoration: 'none' }}
               >
                 {topicPillar}
@@ -159,7 +160,7 @@ export default function ArticleHeader({
             >
               {authorName}
             </div>
-            <div className="font-space" style={{ display: 'flex', gap: '16px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#666666' }}>
+            <div className="font-space" style={{ display: 'flex', gap: '16px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A' }}>
               <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
               {lastUpdatedAt && lastUpdatedAt !== publishedAt && (
                 <>

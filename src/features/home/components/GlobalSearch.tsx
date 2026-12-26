@@ -54,7 +54,7 @@ export default function GlobalSearch() {
             fontWeight: 700,
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
-            color: 'rgba(197,160,89,0.7)',
+            color: 'rgba(197,160,89,0.9)',
             marginBottom: '20px',
           }}
         >
@@ -117,7 +117,7 @@ export default function GlobalSearch() {
                   cursor: 'pointer',
                   fontSize: '13px',
                   fontWeight: 400,
-                  color: 'rgba(197,160,89,0.75)',
+                  color: 'rgba(197,160,89,0.9)',
                   textDecoration: 'none',
                   transition: 'color 0.2s ease',
                 }}

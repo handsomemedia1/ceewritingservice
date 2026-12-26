@@ -17,7 +17,7 @@ export default function ServicePricing({ tiers, serviceName }: ServicePricingPro
 
         <div className="mb-12 pb-8 lg:mb-20 border-b border-gold/10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <div>
-            <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/60 block mb-6">
+            <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/90 block mb-6">
               Transparent Value
             </span>
             <h2 className="font-space font-bold text-text-primary leading-[1.06] tracking-tight" style={{ fontSize: 'clamp(34px, 4vw, 56px)' }}>

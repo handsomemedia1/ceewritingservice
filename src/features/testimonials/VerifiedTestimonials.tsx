@@ -48,7 +48,7 @@ export function TestimonialCard({ t, maxChars }: { t: PublishedTestimonial; maxC
             )}
           </p>
           {profile && <p className="font-inter" style={{ fontSize: '13px', color: '#888888', marginTop: '2px' }}>{profile}</p>}
-          {t.institution && <p className="font-inter" style={{ fontSize: '13px', color: '#777777', marginTop: '2px' }}>{t.institution}</p>}
+          {t.institution && <p className="font-inter" style={{ fontSize: '13px', color: '#9A9A9A', marginTop: '2px' }}>{t.institution}</p>}
         </div>
       </header>
 
@@ -83,9 +83,9 @@ export function TestimonialCard({ t, maxChars }: { t: PublishedTestimonial; maxC
         </p>
       )}
 
-      <footer className="font-space" style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid rgba(197,160,89,0.08)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.55)' }}>
+      <footer className="font-space" style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid rgba(197,160,89,0.08)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)' }}>
         <span>{t.service}</span>
-        {month && <span style={{ color: '#555555' }}>Worked with us {month}</span>}
+        {month && <span style={{ color: '#9A9A9A' }}>Worked with us {month}</span>}
       </footer>
     </article>
   );
@@ -98,7 +98,7 @@ export default function VerifiedTestimonials({ items }: { items: PublishedTestim
   return (
     <section id="client-stories" style={{ paddingTop: '80px', paddingBottom: '80px', paddingLeft: 'clamp(20px, 6vw, 100px)', paddingRight: 'clamp(20px, 6vw, 100px)', borderBottom: '1px solid rgba(197,160,89,0.1)' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '16px' }}>
+        <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '16px' }}>
           Client stories
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px', marginBottom: '48px' }}>

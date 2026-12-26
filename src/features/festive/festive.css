@@ -326,6 +326,14 @@
   }
 }
 
+@media (max-width: 1023px) {
+  /* 96 blinking bulbs keep a phone busy all the time, so on small screens they stay lit. */
+  .festive-bulb,
+  .festive-mode-chase .festive-bulb {
+    animation: none;
+  }
+}
+
 @media (max-width: 767px) {
   .festive-garland {
     top: 74px;

@@ -79,14 +79,14 @@ export default function ToolsWorkspaceLayout({
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={isActive ? 'text-[#C5A059]' : 'text-[#777777] group-hover:text-[#EAEAEA]'}>
+                    <span className={isActive ? 'text-[#C5A059]' : 'text-[#9A9A9A] group-hover:text-[#EAEAEA]'}>
                       {item.icon}
                     </span>
                     <span>{item.label}</span>
                   </div>
                   {item.count && (
                     <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
-                      isActive ? 'bg-[#C5A059] text-[#0A0A0A]' : 'bg-white/[0.06] text-[#777777]'
+                      isActive ? 'bg-[#C5A059] text-[#0A0A0A]' : 'bg-white/[0.06] text-[#9A9A9A]'
                     }`}>
                       {item.count}
                     </span>

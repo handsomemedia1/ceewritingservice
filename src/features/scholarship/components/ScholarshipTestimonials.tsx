@@ -42,7 +42,7 @@ export default function ScholarshipTestimonials() {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.6)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '24px',
             }}
           >
@@ -66,7 +66,7 @@ export default function ScholarshipTestimonials() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '0',
           }}
         >
@@ -139,7 +139,7 @@ export default function ScholarshipTestimonials() {
                       fontWeight: 700,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
-                      color: 'rgba(197,160,89,0.6)',
+                      color: 'rgba(197,160,89,0.9)',
                     }}
                   >
                     {story.scholarship}
@@ -193,7 +193,7 @@ export default function ScholarshipTestimonials() {
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#555555',
+              color: '#9A9A9A',
             }}
           >
             Free assessment. Under 15 minutes.

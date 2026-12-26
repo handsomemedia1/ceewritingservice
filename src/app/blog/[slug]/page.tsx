@@ -1,3 +1,4 @@
+import { BLOG_SEARCH_TITLES } from '@/config/blogSearchTitles';
 import React from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!post) return { title: 'Article Not Found | Cee Writing' };
 
-  const title = seoTitle(post.meta_title || post.title);
+  const title = seoTitle(BLOG_SEARCH_TITLES[slug] ?? (post.meta_title || post.title));
   const description = seoDescription(post.meta_description || `Read ${post.title} on the Cee Writing Knowledge Hub.`);
   const imageUrl = absoluteUrl(resolveArticleImage(post.featured_image, slug));
 
@@ -234,8 +235,8 @@ export default async function BlogPost({ params }: Props) {
             <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#C5A059' }}>
               {primaryMembership.roadmap.title}
             </span>
-            <span style={{ color: 'rgba(197,160,89,0.3)' }}>·</span>
-            <span style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(234,234,234,0.5)' }}>
+            <span style={{ color: 'rgba(197,160,89,0.8)' }}>·</span>
+            <span style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(234,234,234,0.65)' }}>
               Step {primaryMembership.step.step} of {primaryMembership.roadmap.steps.length}
             </span>
             <span style={{ marginLeft: 'auto' }}>

@@ -60,7 +60,7 @@ export default function HomepageTestimonials() {
               className="font-space"
               style={{
                 fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em',
-                textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '20px',
+                textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '20px',
               }}
             >
               Real Clients. Unfiltered.
@@ -82,7 +82,7 @@ export default function HomepageTestimonials() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em',
-              textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', textDecoration: 'none',
+              textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', textDecoration: 'none',
               transition: 'color 0.2s ease',
             }}
             onMouseEnter={e => (e.currentTarget.style.color = '#C5A059')}
@@ -117,7 +117,7 @@ export default function HomepageTestimonials() {
                 className="font-space"
                 style={{
                   fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em',
-                  textTransform: 'uppercase', color: 'rgba(197,160,89,0.5)',
+                  textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)',
                 }}
               >
                 {s.service}
@@ -187,7 +187,7 @@ export default function HomepageTestimonials() {
           </Link>
           <span
             className="font-space"
-            style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555555' }}
+            style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9A9A9A' }}
           >
             500+ clients since 2023
           </span>

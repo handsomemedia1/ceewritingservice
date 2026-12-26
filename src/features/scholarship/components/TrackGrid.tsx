@@ -34,7 +34,7 @@ export default function TrackGrid() {
                   fontSize: '11px',
                   fontWeight: 700,
                   letterSpacing: '0.1em',
-                  color: 'rgba(197,160,89,0.3)',
+                  color: 'rgba(197,160,89,0.8)',
                   flexShrink: 0,
                   minWidth: '24px',
                 }}
@@ -63,7 +63,7 @@ export default function TrackGrid() {
                       fontWeight: 700,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
-                      color: 'rgba(197,160,89,0.6)',
+                      color: 'rgba(197,160,89,0.9)',
                     }}
                   >
                     {track.destination}
@@ -76,7 +76,7 @@ export default function TrackGrid() {
                       fontWeight: 700,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
-                      color: '#555555',
+                      color: '#9A9A9A',
                     }}
                   >
                     {track.degreeLevel}
@@ -95,7 +95,7 @@ export default function TrackGrid() {
               </p>
               <span
                 className="font-space"
-                style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#555555' }}
+                style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9A9A9A' }}
               >
                 {track.applicationWindow}
               </span>
@@ -117,7 +117,7 @@ export default function TrackGrid() {
                   fontWeight: 700,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: 'rgba(197,160,89,0.6)',
+                  color: 'rgba(197,160,89,0.9)',
                   opacity: 0,
                   transition: 'opacity 0.3s ease',
                 }}

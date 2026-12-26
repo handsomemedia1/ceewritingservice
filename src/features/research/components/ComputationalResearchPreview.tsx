@@ -48,13 +48,13 @@ export default function ComputationalResearchPreview() {
           }}>
             Computational &amp; Predictive Hubs
           </h2>
-          <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.4)', lineHeight: 1.7, maxWidth: '520px' }}>
+          <p style={{ fontSize: '16px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.7, maxWidth: '520px' }}>
             Push the boundaries of your PhD research with advanced machine learning architectures and robust mathematical simulations.
           </p>
         </div>
 
         {/* Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '24px' }}>
           {hubs.map((hub) => (
             <div key={hub.title} className="glass-card" style={{ padding: '40px 36px', display: 'flex', flexDirection: 'column' }}>
               {/* Icon */}
@@ -73,7 +73,7 @@ export default function ComputationalResearchPreview() {
               }}>
                 {hub.title}
               </h3>
-              <p style={{ fontSize: '15px', color: 'rgba(234,234,234,0.45)', lineHeight: 1.7, marginBottom: '24px', flex: 1 }}>
+              <p style={{ fontSize: '15px', color: 'rgba(234,234,234,0.65)', lineHeight: 1.7, marginBottom: '24px', flex: 1 }}>
                 {hub.desc}
               </p>
 
@@ -83,7 +83,7 @@ export default function ComputationalResearchPreview() {
                   <span key={tool} style={{
                     padding: '5px 12px', borderRadius: '50px',
                     background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-                    fontSize: '11px', fontWeight: 600, color: 'rgba(234,234,234,0.5)',
+                    fontSize: '11px', fontWeight: 600, color: 'rgba(234,234,234,0.65)',
                   }}>
                     {tool}
                   </span>

@@ -127,7 +127,7 @@ export const SOFTWARE_PAGES: BuyerPage[] = [
     kind: 'software',
     path: '/services/data-analysis/stata',
     name: 'Stata data analysis',
-    metaTitle: 'Stata Help: Panel Data and Econometrics | Cee Writing',
+    metaTitle: 'Stata Data Analysis Help: Panel Data | Cee Writing',
     metaDescription:
       'Stata help for economics, finance and health research: panel data, fixed and random effects, logit, probit and diagnostics, with do-files and write-ups.',
     eyebrow: 'Data analysis · Stata',
@@ -281,7 +281,7 @@ export const SOFTWARE_PAGES: BuyerPage[] = [
     kind: 'software',
     path: '/services/data-analysis/nvivo',
     name: 'NVivo qualitative analysis',
-    metaTitle: 'NVivo and Qualitative Analysis Help | Cee Writing',
+    metaTitle: 'NVivo Data Analysis Services for Theses | Cee Writing',
     metaDescription:
       'Help with interviews and focus groups: coding in NVivo, thematic analysis, codebooks and a findings chapter built on your participants’ own words.',
     eyebrow: 'Data analysis · NVivo',
@@ -334,7 +334,7 @@ export const SOFTWARE_PAGES: BuyerPage[] = [
     kind: 'software',
     path: '/services/data-analysis/smartpls',
     name: 'SmartPLS (PLS-SEM) analysis',
-    metaTitle: 'SmartPLS Help for PLS-SEM Research | Cee Writing',
+    metaTitle: 'SmartPLS Data Analysis Services: PLS-SEM | Cee Writing',
     metaDescription:
       'SmartPLS help for PLS-SEM: outer loadings, AVE, HTMT, bootstrapped paths, R², f², mediation and moderation, reported to current guidelines.',
     eyebrow: 'Data analysis · SmartPLS',
@@ -438,7 +438,7 @@ export const SOFTWARE_PAGES: BuyerPage[] = [
     kind: 'software',
     path: '/services/data-analysis/eviews',
     name: 'EViews econometric analysis',
-    metaTitle: 'EViews Help: ARDL, Unit Root and VECM | Cee Writing',
+    metaTitle: 'EViews Data Analysis Help: ARDL and VECM | Cee Writing',
     metaDescription:
       'EViews help for economics and finance projects: unit root tests, ARDL, Johansen cointegration, VECM, Granger causality, GARCH and diagnostics.',
     eyebrow: 'Data analysis · EViews',

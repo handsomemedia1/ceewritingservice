@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { CountryTag } from '@/components/icons/Icon';
 
 const SCHOLARSHIPS = [
@@ -30,11 +31,7 @@ export default function ScholarshipHero() {
     >
       {/* Full-bleed background image */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-        <img
-          src="/scholarship-hero.jpg"
-          alt="Student preparing scholarship application"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
-        />
+        <Image src="/scholarship-hero.jpg" alt="Student preparing scholarship application" fill sizes="100vw" quality={60} style={{ objectFit: 'cover', objectPosition: 'center' }} />
         {/* Gradient overlays */}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #0A0A0A 40%, rgba(10,10,10,0.7) 70%, transparent)' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #0A0A0A 20%, rgba(10,10,10,0.2) 60%, transparent)' }} />
@@ -62,7 +59,7 @@ export default function ScholarshipHero() {
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '32px',
             }}
           >
@@ -131,7 +128,7 @@ export default function ScholarshipHero() {
                 fontWeight: 700,
                 letterSpacing: '0.15em',
                 textTransform: 'uppercase',
-                color: '#666666',
+                color: '#9A9A9A',
               }}
             >
               Free. No payment or sign-up.
@@ -151,7 +148,7 @@ export default function ScholarshipHero() {
           >
             <span
               className="font-space"
-              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#555555' }}
+              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#9A9A9A' }}
             >
               Covering
             </span>
@@ -178,7 +175,7 @@ export default function ScholarshipHero() {
             {STATS.map((s) => (
               <div key={s.label} style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
                 <span className="font-space" style={{ fontSize: '18px', fontWeight: 700, color: '#EAEAEA' }}>{s.num}</span>
-                <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555555' }}>{s.label}</span>
+                <span className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9A9A9A' }}>{s.label}</span>
               </div>
             ))}
           </div>

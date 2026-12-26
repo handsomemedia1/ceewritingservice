@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react';
 import { useCart } from '@/lib/CartContext';
 import { useCurrency } from '@/lib/CurrencyContext';
-import { createClient } from '@/utils/supabase/client';
 import { trackServicesEvent } from '../utils/servicesAnalytics';
 
 export default function PackagesSection({ initialPackages }: { initialPackages?: any[] }) {
@@ -14,6 +13,7 @@ export default function PackagesSection({ initialPackages }: { initialPackages?:
   useEffect(() => {
     if (initialPackages) return;
     (async () => {
+      const { createClient } = await import('@/utils/supabase/client');
       const supabase = createClient();
       const { data } = await supabase.from('packages').select('*').order('display_order', { ascending: true });
       if (data) setPackages(data);
@@ -51,7 +51,7 @@ export default function PackagesSection({ initialPackages }: { initialPackages?:
               fontWeight: 700,
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
-              color: 'rgba(197,160,89,0.7)',
+              color: 'rgba(197,160,89,0.9)',
               marginBottom: '24px',
             }}
           >
@@ -89,7 +89,7 @@ export default function PackagesSection({ initialPackages }: { initialPackages?:
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             borderTop: '1px solid rgba(197,160,89,0.2)',
           }}
         >
@@ -197,7 +197,7 @@ export default function PackagesSection({ initialPackages }: { initialPackages?:
                     {formatted}
                   </div>
                   {dynamicSaveLabel && (
-                    <div className="font-inter" style={{ fontSize: '13px', color: '#666666', marginBottom: '32px' }}>
+                    <div className="font-inter" style={{ fontSize: '13px', color: '#9A9A9A', marginBottom: '32px' }}>
                       {dynamicSaveLabel}
                     </div>
                   )}

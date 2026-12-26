@@ -69,7 +69,7 @@ export default function TelegramBanner() {
           background: 'none',
           border: 'none',
           cursor: 'pointer',
-          color: '#555555',
+          color: '#9A9A9A',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -90,7 +90,7 @@ export default function TelegramBanner() {
         className="font-space"
         style={{
           fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em',
-          textTransform: 'uppercase', color: 'rgba(197,160,89,0.6)', marginBottom: '10px',
+          textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '10px',
         }}
       >
         Community

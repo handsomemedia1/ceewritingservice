@@ -22,7 +22,7 @@ const input: React.CSSProperties = {
   width: '100%', background: '#0A0A0A', border: '1px solid rgba(197,160,89,0.2)', color: '#EAEAEA',
   padding: '14px 16px', fontSize: '15px', fontFamily: 'Inter, sans-serif', outline: 'none', borderRadius: 0,
 };
-const hint: React.CSSProperties = { fontSize: '13px', color: '#777777', marginTop: '6px', lineHeight: 1.5 };
+const hint: React.CSSProperties = { fontSize: '13px', color: '#9A9A9A', marginTop: '6px', lineHeight: 1.5 };
 const errorText: React.CSSProperties = { fontSize: '13px', color: '#E07070', marginTop: '6px' };
 const card: React.CSSProperties = {
   background: '#111111', border: '1px solid rgba(197,160,89,0.12)', padding: 'clamp(24px, 4vw, 40px)',
@@ -33,7 +33,7 @@ const grid2: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repe
 function SectionTitle({ step, title, note }: { step: string; title: string; note?: string }) {
   return (
     <div>
-      <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.7)', marginBottom: '8px' }}>{step}</p>
+      <p className="font-space" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', marginBottom: '8px' }}>{step}</p>
       <h2 className="font-space" style={{ fontSize: '22px', fontWeight: 700, color: '#EAEAEA' }}>{title}</h2>
       {note && <p className="font-inter" style={{ ...hint, fontSize: '14px', marginTop: '8px' }}>{note}</p>}
     </div>

@@ -14,7 +14,7 @@ export default function ServiceHelpLinks({ slug }: { slug: string }) {
   const group = (title: string, items: typeof pages) =>
     items.length > 0 && (
       <div style={{ marginTop: '36px' }}>
-        <h3 className="font-space" style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.75)', margin: '0 0 16px' }}>{title}</h3>
+        <h3 className="font-space" style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,160,89,0.9)', margin: '0 0 16px' }}>{title}</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 230px), 1fr))', gap: '12px' }}>
           {items.map((p) => (
             <Link key={p.slug} href={p.path} className="font-space" style={{ display: 'block', border: '1px solid rgba(255,255,255,0.08)', backgroundColor: '#121212', padding: '18px 20px', textDecoration: 'none', color: '#EAEAEA', fontSize: '16px', fontWeight: 600, lineHeight: 1.4 }}>

@@ -149,7 +149,7 @@ export default function AssessmentForm({ trackId }: AssessmentFormProps) {
             fontWeight: 700,
             letterSpacing: '0.15em',
             textTransform: 'uppercase',
-            color: 'rgba(197,160,89,0.6)',
+            color: 'rgba(197,160,89,0.9)',
           }}
         >
           Question {currentStep + 1} / {allQuestions.length}
@@ -161,7 +161,7 @@ export default function AssessmentForm({ trackId }: AssessmentFormProps) {
             fontWeight: 700,
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
-            color: '#555555',
+            color: '#9A9A9A',
           }}
         >
           {progressPercent}% Complete
@@ -209,7 +209,7 @@ export default function AssessmentForm({ trackId }: AssessmentFormProps) {
             style={{
               fontSize: '15px',
               lineHeight: 1.7,
-              color: '#777777',
+              color: '#9A9A9A',
               fontStyle: 'italic',
               fontWeight: 300,
             }}
@@ -264,7 +264,7 @@ export default function AssessmentForm({ trackId }: AssessmentFormProps) {
                       borderColor: isSelected ? '#C5A059' : 'rgba(197,160,89,0.15)',
                       borderLeft: isSelected ? '3px solid #C5A059' : '1px solid rgba(197,160,89,0.15)',
                       backgroundColor: isSelected ? 'rgba(197,160,89,0.06)' : 'transparent',
-                      color: isSelected ? '#C5A059' : '#666666',
+                      color: isSelected ? '#C5A059' : '#9A9A9A',
                       fontSize: '11px',
                       fontWeight: 700,
                       letterSpacing: '0.05em',
@@ -486,7 +486,7 @@ export default function AssessmentForm({ trackId }: AssessmentFormProps) {
             gap: '12px',
             padding: '18px 40px',
             backgroundColor: isAnswered ? '#C5A059' : 'rgba(197,160,89,0.15)',
-            color: isAnswered ? '#0A0A0A' : '#555555',
+            color: isAnswered ? '#0A0A0A' : '#9A9A9A',
             border: 'none',
             fontSize: '13px',
             fontWeight: 700,

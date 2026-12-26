@@ -15,7 +15,7 @@ export default function ServiceDeliverables({ deliverables }: ServiceDeliverable
           
           {/* Header */}
           <div>
-            <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/60 block mb-6">
+            <span className="font-space text-[11px] font-bold tracking-[0.25em] uppercase text-gold/90 block mb-6">
               What You Get
             </span>
             <h2 className="font-space font-bold text-text-primary leading-[1.06] tracking-tight mb-6" style={{ fontSize: 'clamp(34px, 4vw, 48px)' }}>
@@ -27,7 +27,7 @@ export default function ServiceDeliverables({ deliverables }: ServiceDeliverable
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {deliverables.map((item, idx) => (
               <div key={idx} className="flex flex-col border-t border-gold/15 pt-8">
-                <span className="font-space text-[11px] font-bold tracking-widest text-gold/40 mb-4 block">
+                <span className="font-space text-[11px] font-bold tracking-widest text-gold/90 mb-4 block">
                   0{idx + 1}
                 </span>
                 <p className="font-inter text-text-primary text-[16px] leading-[1.7]">
