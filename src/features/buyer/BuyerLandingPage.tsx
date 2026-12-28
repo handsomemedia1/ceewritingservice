@@ -42,8 +42,8 @@ function breadcrumb(page: BuyerPage) {
       ]
     : [
         { name: 'Home', href: '/' },
-        page.kind === 'hire' ? { name: 'Services', href: '/services' } : { name: 'Get help', href: '/help' },
-        { name: page.kind === 'hire' ? page.h1 : page.name, href: page.path },
+        page.kind === 'problem' ? { name: 'Get help', href: '/help' } : { name: 'Services', href: '/services' },
+        { name: { hire: page.h1, section: 'Academic writing', problem: page.name }[page.kind], href: page.path },
       ];
 }
 
@@ -52,9 +52,14 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
   const priceService = page.priceService ? services.find((s) => s.slug === page.priceService) : undefined;
   const price = priceService?.price ?? null;
   const priceText = price ? `${price.label}` : page.priceNote;
-  const faqs = page.priceQuestion && price
-    ? [{ q: page.priceQuestion, a: priceAnswer(priceService!.name, price) }, ...page.faqs]
-    : page.faqs;
+  const choices = (page.choices ?? []).map((c) => ({ ...c, row: services.find((s) => s.slug === c.service) }));
+  const pricedChoices = choices.filter((c) => c.row?.price);
+  const priceReply = price
+    ? priceAnswer(priceService!.name, price)
+    : pricedChoices.length > 0
+      ? `${pricedChoices.map((c) => `${c.row!.name}: ${c.row!.price!.label}`).join('. ')}. The exact price depends on length, complexity and deadline, and is confirmed with you before any work starts.`
+      : null;
+  const faqs = page.priceQuestion && priceReply ? [{ q: page.priceQuestion, a: priceReply }, ...page.faqs] : page.faqs;
   const url = `${BASE}${page.path}`;
   const crumbs = breadcrumb(page);
   const related = page.related.map(buyerPageBySlug).filter((p): p is BuyerPage => Boolean(p));
@@ -75,6 +80,9 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
         provider: { '@id': `${BASE}/#organization` },
         areaServed: [...(page.areas ?? []).filter((a) => a.name !== 'Outside Nigeria').map((a) => ({ '@type': 'City', name: a.name })), 'Nigeria', 'United Kingdom', 'United States', 'Canada'],
         ...(price ? { offers: priceOffer(price, url) } : {}),
+        ...(pricedChoices.length > 0
+          ? { offers: pricedChoices.map((c) => ({ ...priceOffer(c.row!.price!, `${BASE}/services/${c.service}`), itemOffered: { '@type': 'Service', name: c.row!.name, url: `${BASE}/services/${c.service}` } })) }
+          : {}),
       },
       {
         '@type': 'FAQPage',
@@ -127,6 +135,13 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
             </Link>
           </div>
           <p className="font-inter" style={{ fontSize: '13px', color: '#8A8A8A', marginTop: '16px' }}>{WHATSAPP_CTA_NOTE}</p>
+          {page.facts && (
+            <ul className="font-inter" style={{ listStyle: 'none', padding: 0, margin: '32px 0 0', display: 'flex', flexWrap: 'wrap', gap: '10px 26px', fontSize: '15px', color: '#C9C9C9' }}>
+              {page.facts.map((f) => (
+                <li key={f} style={{ display: 'flex', gap: '10px' }}><Check /><span>{f}</span></li>
+              ))}
+            </ul>
+          )}
           {priceText && (
             <p className="font-space" style={{ marginTop: '28px', fontSize: '13px', fontWeight: 700, letterSpacing: '0.08em', color: GOLD }}>
               {price ? 'PRICE: ' : ''}{priceText.toUpperCase()}
@@ -135,6 +150,31 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
           )}
         </div>
       </section>
+
+      {/* Which one are you? */}
+      {choices.length > 0 && (
+        <section style={{ padding: `${SECTION_Y} ${PAD_X}`, backgroundColor: '#0E0E0E', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            <p className="font-space" style={eyebrowStyle}>Choose your level</p>
+            <h2 className="font-space" style={h2Style}>{page.choicesHeading}</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '16px', marginTop: '40px' }}>
+              {choices.map((c) => (
+                <div key={c.service} style={{ display: 'flex', flexDirection: 'column', minWidth: 0, border: '1px solid rgba(197,160,89,0.25)', backgroundColor: '#111', padding: 'clamp(22px, 3vw, 34px)' }}>
+                  <h3 className="font-space" style={{ fontSize: '24px', fontWeight: 700, color: '#EAEAEA', margin: 0 }}>{c.title}</h3>
+                  <p className="font-space" style={{ fontSize: '13px', fontWeight: 700, color: GOLD, margin: '8px 0 0', lineHeight: 1.6 }}>{c.degrees}</p>
+                  <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.65, color: '#DADADA', margin: '18px 0 0' }}>{c.problem}</p>
+                  <p className="font-inter" style={{ fontSize: '15px', lineHeight: 1.75, color: '#A8A8A8', margin: '12px 0 0', flex: 1 }}>{c.help}</p>
+                  {c.row?.price && <p className="font-space" style={{ fontSize: '18px', fontWeight: 700, color: '#EAEAEA', margin: '20px 0 0' }}>{c.row.price.label}</p>}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
+                    <Link href={`/services/${c.service}`} className="font-space" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 18px', fontSize: '13px', fontWeight: 700, color: '#EAEAEA', border: '1px solid rgba(197,160,89,0.35)', textDecoration: 'none' }}>{c.link}</Link>
+                    <WhatsAppButton placement={`section_${page.slug}_${c.service}`} topic={c.link} label="Ask on WhatsApp" style={{ padding: '13px 18px' }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Intro + signs */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
@@ -238,7 +278,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       </section>
 
       {page.quote && <ClientQuoteCard quote={page.quote} />}
-      <TestimonialHighlights services={page.testimonials} levels={page.testimonialLevels} serviceName={page.kind === 'hire' ? undefined : page.name} onlyMatching={Boolean(page.quote || page.testimonialLevels)} />
+      <TestimonialHighlights services={page.testimonials} levels={page.testimonialLevels} serviceName={page.kind === 'hire' || page.kind === 'section' ? undefined : page.name} onlyMatching={Boolean(page.quote || page.testimonialLevels)} />
 
       {/* FAQ */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
@@ -264,7 +304,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '16px', marginTop: '32px' }}>
             {related.map((r) => (
               <Link key={r.slug} href={r.path} style={{ display: 'block', border: '1px solid rgba(255,255,255,0.08)', padding: '22px', textDecoration: 'none', backgroundColor: '#121212' }}>
-                <span className="font-space" style={{ ...eyebrowStyle, fontSize: '10px', color: 'rgba(197,160,89,0.9)' }}>{{ software: 'Software', problem: 'Get help', hire: 'Hire us' }[r.kind]}</span>
+                <span className="font-space" style={{ ...eyebrowStyle, fontSize: '10px', color: 'rgba(197,160,89,0.9)' }}>{{ software: 'Software', problem: 'Get help', hire: 'Hire us', section: 'Services' }[r.kind]}</span>
                 <span className="font-space" style={{ display: 'block', fontSize: '17px', fontWeight: 700, color: '#EAEAEA', marginTop: '10px', lineHeight: 1.35 }}>{r.h1}</span>
               </Link>
             ))}

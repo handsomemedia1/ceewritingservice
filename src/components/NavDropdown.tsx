@@ -9,6 +9,8 @@ export type NavDropdownItem = { label: string; note: string; href: string; divid
 /** Desktop navbar dropdown: opens on hover or click, closes on Escape, outside click or navigation. */
 export function NavDropdown({ id, label, items, active }: { id: string; label: string; items: NavDropdownItem[]; active: boolean }) {
   const [open, setOpen] = useState(false);
+  // A long list in one column falls off the bottom of a small laptop screen.
+  const wide = items.length > 6;
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ref = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
@@ -66,15 +68,15 @@ export function NavDropdown({ id, label, items, active }: { id: string; label: s
       <div
         id={id}
         style={{
-          position: 'absolute', top: '100%', right: '-24px', paddingTop: '14px', width: '320px',
+          position: 'absolute', top: '100%', ...(wide ? { left: '-120px', width: '600px' } : { right: '-24px', width: '320px' }), paddingTop: '14px',
           opacity: open ? 1 : 0, visibility: open ? 'visible' : 'hidden',
           transform: open ? 'translateY(0)' : 'translateY(-6px)',
           transition: 'opacity 0.2s ease, transform 0.2s ease, visibility 0.2s',
         }}
       >
-        <ul style={{ listStyle: 'none', margin: 0, padding: '8px', backgroundColor: 'rgba(14, 14, 14, 0.98)', border: '1px solid rgba(197, 160, 89, 0.2)', borderRadius: '16px', boxShadow: '0 16px 48px rgba(0,0,0,0.5)' }}>
+        <ul style={{ ...(wide ? { display: 'grid', gridTemplateColumns: '1fr 1fr' } : {}), listStyle: 'none', margin: 0, padding: '8px', backgroundColor: 'rgba(14, 14, 14, 0.98)', border: '1px solid rgba(197, 160, 89, 0.2)', borderRadius: '16px', boxShadow: '0 16px 48px rgba(0,0,0,0.5)' }}>
           {items.map((item, index) => (
-            <li key={item.href} style={item.divider ? { borderTop: '1px solid rgba(197,160,89,0.1)', marginTop: '6px', paddingTop: '6px' } : undefined}>
+            <li key={item.href} style={item.divider ? { gridColumn: '1 / -1', borderTop: '1px solid rgba(197,160,89,0.1)', marginTop: '6px', paddingTop: '6px' } : undefined}>
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}

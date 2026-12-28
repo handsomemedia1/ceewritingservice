@@ -9,14 +9,15 @@
 
 import type { ClientQuote } from '@/features/services/content';
 import { HIRE_PAGES } from './hire';
+import { SECTION_PAGES } from './sections';
 
-export { HIRE_PAGES };
+export { HIRE_PAGES, SECTION_PAGES };
 
 export type Faq = { q: string; a: string };
 
 export type BuyerPage = {
   slug: string;
-  kind: 'software' | 'problem' | 'hire';
+  kind: 'software' | 'problem' | 'hire' | 'section';
   /** Full path of the page. */
   path: string;
   /** Short name used in lists, breadcrumbs and the WhatsApp message. */
@@ -34,6 +35,11 @@ export type BuyerPage = {
   workHeading: string;
   deliverables: string[];
   sendUs: string[];
+  /** Short true facts under the hero buttons. */
+  facts?: string[];
+  /** "Which one are you?": one card for each service in a section, with its live price. */
+  choicesHeading?: string;
+  choices?: { service: string; title: string; degrees: string; problem: string; help: string; link: string }[];
   /** Where we work and how, for pages that answer "near me" searches. */
   areas?: { name: string; how: string; detail: string }[];
   faqs: Faq[];
@@ -745,7 +751,7 @@ export const PROBLEM_PAGES: BuyerPage[] = [
   },
 ];
 
-export const ALL_BUYER_PAGES = [...PROBLEM_PAGES, ...SOFTWARE_PAGES, ...HIRE_PAGES];
+export const ALL_BUYER_PAGES = [...SECTION_PAGES, ...PROBLEM_PAGES, ...SOFTWARE_PAGES, ...HIRE_PAGES];
 
 export function findBuyerPage(slug: string, kind: BuyerPage['kind']): BuyerPage | undefined {
   return ALL_BUYER_PAGES.find((p) => p.kind === kind && p.slug === slug);

@@ -42,6 +42,9 @@ export default function TopServices({ services }: { services: Row[] }) {
             );
           })}
         </div>
+        <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.7, color: '#B5B5B5', margin: '28px 0 0' }}>
+          Not sure which one fits your degree? See our <Link href="/services/academic-writing" style={{ color: '#C5A059', textDecoration: 'underline' }}>academic writing services for BSc, MSc and PhD students</Link>.
+        </p>
       </div>
     </section>
   );

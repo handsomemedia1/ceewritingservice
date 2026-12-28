@@ -31,11 +31,10 @@ export const LEGACY_LINKS = {
   '/research/path/masters-thesis/analyse-and-interpret-data': '/blog/analyse-interpret-masters-thesis-data',
   '/research/path/masters-thesis/research-design': '/blog/choose-research-design-masters-thesis',
 
-  '/services/academic-writing': '/services',
-  '/services/academic-editing': '/services',
+  '/services/academic-editing': '/services/academic-writing',
   '/services/research-consultation': '/contact',
   '/services/methodology-consulting': '/contact',
   '/services/dissertation-consulting': '/contact',
-  '/services/dissertation-editing': '/services',
+  '/services/dissertation-editing': '/services/academic-writing',
   '/services/statistical-analysis': '/research/data-analysis',
 };

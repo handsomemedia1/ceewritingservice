@@ -19,8 +19,8 @@ import { sortServicesByValue } from '@/features/services/priority';
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: 'Academic and Professional Writing Services in Nigeria',
-  description: 'Writing services in Nigeria for students and professionals: thesis and project support, data analysis, CVs, SOPs and business plans. All prices in naira.',
+  title: 'Writing Services in Nigeria: Full List With Prices',
+  description: 'See every writing service we offer in Nigeria with its price in naira: academic writing, data analysis, CVs, statements of purpose and business plans.',
   alternates: { canonical: 'https://ceewriting.com/services' },
   openGraph: {
     title: 'Professional Writing, Research & Data Analysis | Cee Writing',

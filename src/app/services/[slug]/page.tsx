@@ -25,6 +25,7 @@ import TestimonialHighlights from '@/features/testimonials/TestimonialHighlights
 import { SERVICE_PAGE_TESTIMONIALS } from '@/features/testimonials/config';
 import SampleAnalysis from '@/features/services/components/SampleAnalysis';
 import ServiceHelpLinks from '@/features/buyer/ServiceHelpLinks';
+import { SECTION_PAGES } from '@/features/buyer/content';
 import { SERVICE_SEO, fillPrice } from '@/features/services/seo';
 import { SERVICE_CONTENT } from '@/features/services/content';
 import { codeService, correctService, type ServiceRow } from '@/features/services/catalog';
@@ -146,6 +147,8 @@ export default async function ServiceDetailPage({ params }: Props) {
     ...(price ? { offers: priceOffer(price, `https://ceewriting.com/services/${slug}`) } : {}),
   };
 
+  const inAcademicSection = SECTION_PAGES.some((p) => p.slug === 'academic-writing' && p.services.some((s) => s.slug === slug));
+
   // Server-rendered BreadcrumbList — crawlable immediately, not dependent on JS hydration
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -153,7 +156,8 @@ export default async function ServiceDetailPage({ params }: Props) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ceewriting.com' },
       { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://ceewriting.com/services' },
-      { '@type': 'ListItem', position: 3, name: service.name, item: `https://ceewriting.com/services/${slug}` },
+      ...(inAcademicSection ? [{ '@type': 'ListItem', position: 3, name: 'Academic writing', item: 'https://ceewriting.com/services/academic-writing' }] : []),
+      { '@type': 'ListItem', position: inAcademicSection ? 4 : 3, name: service.name, item: `https://ceewriting.com/services/${slug}` },
     ],
   };
 

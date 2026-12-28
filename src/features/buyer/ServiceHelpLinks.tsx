@@ -10,6 +10,7 @@ export default function ServiceHelpLinks({ slug }: { slug: string }) {
   const problems = pages.filter((p) => p.kind === 'problem');
 
   const hire = pages.filter((p) => p.kind === 'hire');
+  const section = pages.filter((p) => p.kind === 'section');
 
   const group = (title: string, items: typeof pages) =>
     items.length > 0 && (
@@ -35,6 +36,7 @@ export default function ServiceHelpLinks({ slug }: { slug: string }) {
         {group('By software', software)}
         {group('By situation', problems)}
         {group('Looking for someone to hire?', hire)}
+        {group('Not sure which one you need?', section)}
       </div>
     </section>
   );

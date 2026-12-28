@@ -81,7 +81,7 @@ export default function ServicesHero() {
               animationDelay: '0.1s',
             }}
           >
-            Academic and professional <span style={{ color: '#C5A059' }}>writing services in Nigeria</span>
+            Writing services in Nigeria, <span style={{ color: '#C5A059' }}>with clear prices</span>
           </h1>
 
           <p
@@ -96,7 +96,7 @@ export default function ServicesHero() {
               animationDelay: '0.2s',
             }}
           >
-            Thesis and project support, data analysis, CVs, statements of purpose and business plans. Every price is on the page, and we explain every step, so you can stand behind the work.
+            Academic writing, data analysis, CVs, statements of purpose and business plans, all in one place. Find your service, see the price and ask us anything before you pay.
           </p>
 
           <div

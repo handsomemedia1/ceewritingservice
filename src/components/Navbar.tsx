@@ -17,14 +17,17 @@ const COMMUNITY_LINKS: NavDropdownItem[] = [
   { label: 'Job & Scholarship Alerts', note: 'Free alerts on Telegram', href: '/job-alerts', divider: true },
 ];
 
-/** Services dropdown: routes visitors who need help straight to the page for their situation. */
+/** Services dropdown: one line for each kind of work, so visitors go straight to their own page. */
 const SERVICES_LINKS: NavDropdownItem[] = [
-  { label: 'All Services', note: 'Everything we offer, with prices', href: '/services' },
-  { label: 'Get Help: Where Are You Stuck?', note: 'Chapter 4, corrections, defence and more', href: '/help' },
-  { label: 'Chapter 4 Data Analysis', note: 'The right tests, tables and interpretation', href: '/help/chapter-4-data-analysis' },
-  { label: 'Data Analysis by Software', note: 'SPSS, Stata, R, Python, NVivo, SmartPLS, AMOS, EViews', href: '/services/data-analysis#software' },
-  { label: 'Supervisor Corrections', note: 'Every comment explained and fixed', href: '/help/supervisor-corrections' },
-  { label: 'Prices', note: 'All prices in naira, confirmed before work starts', href: '/pricing', divider: true },
+  { label: 'All Services', note: 'Everything we offer', href: '/services' },
+  { label: 'Prices', note: 'In naira, agreed before work starts', href: '/pricing' },
+  { label: 'Academic Writing', note: 'BSc, B.Ed, HND, MSc, M.Ed and PhD', href: '/services/academic-writing' },
+  { label: 'Data Analysis', note: 'Chapter 4, SPSS, Stata, R and more', href: '/services/data-analysis' },
+  { label: 'Plagiarism & AI Check', note: 'Know your score before your school does', href: '/services/plagiarism-ai-detection' },
+  { label: 'Statement of Purpose', note: 'For admission and scholarship applications', href: '/services/statement-of-purpose' },
+  { label: 'CV Writing', note: 'For jobs in Nigeria and abroad', href: '/services/cv-resume-writing' },
+  { label: 'Business Plans', note: 'For banks, investors, grants or yourself', href: '/services/business-plan' },
+  { label: 'Not Sure? Tell Us Where You Are Stuck', note: 'Corrections, defence, Turnitin and more', href: '/help', divider: true },
 ];
 
 const ABOUT_LINKS: NavDropdownItem[] = [
@@ -79,7 +82,7 @@ export default function Navbar() {
     <MobileNavSection id="mobile-community-menu" label="Community" items={COMMUNITY_LINKS} active={communityActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
   );
   const mobileServices = (
-    <MobileNavSection id="mobile-services-menu" label="Get Help" items={SERVICES_LINKS} active={servicesActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
+    <MobileNavSection id="mobile-services-menu" label="Services" items={SERVICES_LINKS} active={servicesActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
   );
   const mobileAbout = (
     <MobileNavSection id="mobile-about-menu" label="About" items={ABOUT_LINKS} active={aboutActive} menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
@@ -289,6 +292,8 @@ export default function Navbar() {
       >
         <nav aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
           {allLinks.map((link, i) => {
+            // The Services section opens into the full list, so it replaces the plain link.
+            if (link.href === '/services') return <React.Fragment key={link.href}>{mobileServices}{mobileAbout}</React.Fragment>;
             const isActive = pathname === link.href;
             return (
               <React.Fragment key={link.label}>
@@ -323,8 +328,6 @@ export default function Navbar() {
                 </svg>
               </Link>
               {link.href === '/research' && mobileCommunity}
-              {link.href === '/services' && mobileServices}
-              {link.href === '/services' && mobileAbout}
               </React.Fragment>
             );
           })}
