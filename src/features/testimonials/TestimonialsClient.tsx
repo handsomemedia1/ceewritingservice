@@ -209,6 +209,26 @@ export default function TestimonialsClient() {
         </div>
       </section>
 
+      {/* Explains the 0% scores clients mention, so nobody reads them as a promise or as hiding AI use. */}
+      <section aria-labelledby="ai-scores-note" style={{ padding: '56px clamp(24px, 6vw, 100px)', borderBottom: '1px solid rgba(197,160,89,0.1)', backgroundColor: '#0E0E0E' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
+          <h2 id="ai-scores-note" className="font-space" style={{ fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, lineHeight: 1.25, color: '#EAEAEA', margin: 0 }}>
+            Why do some clients mention 0% AI?
+          </h2>
+          <div className="font-inter" style={{ fontSize: '16px', lineHeight: 1.8, color: '#B5B5B5', maxWidth: '760px', marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <p style={{ margin: 0 }}>
+              Because our team works by hand, without AI tools. Some clients were surprised when the checker agreed.
+            </p>
+            <p style={{ margin: 0 }}>
+              When a client says “humanized”, they mean careful paraphrasing. A person reads the passage, understands it, says it in clear words and keeps the citation. We do not hide AI writing, and we do not use tricks to fool a checker.
+            </p>
+            <p style={{ margin: 0 }}>
+              Each score is what one checker showed for one document on that day. Checkers can disagree, so we never promise a figure. See <Link href="/services/plagiarism-and-ai" style={{ color: '#C5A059', textDecoration: 'underline' }}>how we help with plagiarism and AI reports</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Text testimonials — editorial pull quotes */}
       <section
         style={{
