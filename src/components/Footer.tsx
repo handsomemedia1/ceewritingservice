@@ -18,6 +18,7 @@ const SERVICES = [
   { name: 'Defence Preparation', href: '/help/project-defence-preparation' },
   { name: 'Scholarship Application Help', href: '/services/scholarship-and-admission' },
   { name: 'Statement of Purpose', href: '/services/statement-of-purpose' },
+  { name: 'Job Application Help', href: '/services/cv-and-career' },
   { name: 'CV Writing', href: '/services/cv-resume-writing' },
   { name: 'Business Plan Writing', href: '/services/business-plan' },
   { name: 'Hire a Data Analyst', href: '/hire/data-analyst-nigeria' },

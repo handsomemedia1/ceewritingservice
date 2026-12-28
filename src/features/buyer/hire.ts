@@ -295,7 +295,7 @@ export const HIRE_PAGES: BuyerPage[] = [
     priceService: 'cv-resume-writing',
     testimonials: ['CV or Cover Letter'],
     quote: { text: 'I needed a CV for a competitive internship. The CV they built for me was completely different from what I submitted before — professional, clean, and targeted. I got the role.', name: 'Emmanuel T.', detail: 'Undergraduate, Lagos · CV writing' },
-    related: ['professional-writers-nigeria', 'data-analyst-nigeria', 'project-research-support-nigeria'],
+    related: ['cv-and-career', 'professional-writers-nigeria', 'data-analyst-nigeria'],
     services: [
       { slug: 'cv-resume-writing', label: 'CV writing' },
       { slug: 'cover-letter-writing', label: 'Cover letters' },

@@ -25,7 +25,7 @@ const SERVICES_LINKS: NavDropdownItem[] = [
   { label: 'Data Analysis', note: 'Chapter 4, SPSS, Stata, R and more', href: '/services/data-analysis' },
   { label: 'Plagiarism & AI', note: 'Check it, understand it, fix it properly', href: '/services/plagiarism-and-ai' },
   { label: 'Scholarship & Admission', note: 'SOPs, personal statements and essays', href: '/services/scholarship-and-admission' },
-  { label: 'CV Writing', note: 'For jobs in Nigeria and abroad', href: '/services/cv-resume-writing' },
+  { label: 'CV & Career', note: 'CV, cover letter and LinkedIn', href: '/services/cv-and-career' },
   { label: 'Business Plans', note: 'For banks, investors, grants or yourself', href: '/services/business-plan' },
   { label: 'Not Sure? Tell Us Where You Are Stuck', note: 'Corrections, defence, Turnitin and more', href: '/help', divider: true },
 ];
