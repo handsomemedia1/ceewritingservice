@@ -24,7 +24,7 @@ const SERVICES_LINKS: NavDropdownItem[] = [
   { label: 'Academic Writing', note: 'BSc, B.Ed, HND, MSc, M.Ed and PhD', href: '/services/academic-writing' },
   { label: 'Data Analysis', note: 'Chapter 4, SPSS, Stata, R and more', href: '/services/data-analysis' },
   { label: 'Plagiarism & AI', note: 'Check it, understand it, fix it properly', href: '/services/plagiarism-and-ai' },
-  { label: 'Statement of Purpose', note: 'For admission and scholarship applications', href: '/services/statement-of-purpose' },
+  { label: 'Scholarship & Admission', note: 'SOPs, personal statements and essays', href: '/services/scholarship-and-admission' },
   { label: 'CV Writing', note: 'For jobs in Nigeria and abroad', href: '/services/cv-resume-writing' },
   { label: 'Business Plans', note: 'For banks, investors, grants or yourself', href: '/services/business-plan' },
   { label: 'Not Sure? Tell Us Where You Are Stuck', note: 'Corrections, defence, Turnitin and more', href: '/help', divider: true },

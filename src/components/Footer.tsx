@@ -16,6 +16,7 @@ const SERVICES = [
   { name: 'Supervisor Corrections', href: '/help/supervisor-corrections' },
   { name: 'Turnitin Similarity Help', href: '/help/reduce-turnitin-similarity' },
   { name: 'Defence Preparation', href: '/help/project-defence-preparation' },
+  { name: 'Scholarship Application Help', href: '/services/scholarship-and-admission' },
   { name: 'Statement of Purpose', href: '/services/statement-of-purpose' },
   { name: 'CV Writing', href: '/services/cv-resume-writing' },
   { name: 'Business Plan Writing', href: '/services/business-plan' },
