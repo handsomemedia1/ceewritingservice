@@ -2,6 +2,16 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { parsePriceInput } from '@/lib/priceInput'
+
+/** The site shows price and max_price; the Telegram bot shows the two text labels. Save both together. */
+function priceFields(priceLabel: string, highPrice: string) {
+  const price = parsePriceInput(priceLabel)
+  const max_price = parsePriceInput(highPrice)
+  if (!price) return { error: 'Type the base price as a number, for example 80,000' }
+  if (max_price && max_price <= price) return { error: 'The high price must be more than the base price' }
+  return { fields: { price, max_price, pricelabel: priceLabel, high_price: highPrice } }
+}
 
 export async function addCategory(title: string, description: string) {
   const supabase = await createClient()
@@ -46,8 +56,11 @@ export async function addService(categoryId: string, name: string, desc: string,
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
   if (profile?.role !== 'admin') return { error: 'Admin access required' }
 
+  const prices = priceFields(priceLabel, highPrice)
+  if (prices.error) return { error: prices.error }
+
   const { error } = await supabase.from('services').insert([{ 
-    category_id: categoryId, name, desc_text: desc, price: 0, pricelabel: priceLabel, high_price: highPrice, popular, badge, features 
+    category_id: categoryId, name, desc_text: desc, ...prices.fields, popular, badge, features 
   }])
   
   if (error) return { error: error.message }
@@ -100,14 +113,17 @@ export async function editService(id: string, name: string, desc: string, priceL
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
   if (profile?.role !== 'admin') return { error: 'Admin access required' }
 
-  const { error } = await supabase.from('services').update({ 
-    name, desc_text: desc, pricelabel: priceLabel, high_price: highPrice, popular, badge, features 
-  }).eq('id', id)
+  const prices = priceFields(priceLabel, highPrice)
+  if (prices.error) return { error: prices.error }
+
+  const { data: saved, error } = await supabase.from('services').update({ 
+    name, desc_text: desc, ...prices.fields, popular, badge, features 
+  }).eq('id', id).select('id')
   
   if (error) return { error: error.message }
+  if (!saved?.length) return { error: 'Nothing was saved. Please sign in again and retry.' }
   
-  revalidatePath('/dashboard/services')
-  revalidatePath('/services')
-  revalidatePath('/')
+  // Prices appear on service, hire, help and price pages, so refresh every page.
+  revalidatePath('/', 'layout')
   return { success: true }
 }

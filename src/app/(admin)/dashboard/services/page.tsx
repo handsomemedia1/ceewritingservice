@@ -65,7 +65,7 @@ export default function ServicesManager() {
     const fd = new FormData(e.currentTarget);
     const featuresRaw = fd.get('features') as string;
     const features = featuresRaw ? featuresRaw.split('\n').map((f: string) => f.trim()).filter((f: string) => f.length > 0) : [];
-    await addService(
+    const result = await addService(
       showSvcModal,
       fd.get('name') as string,
       fd.get('desc') as string,
@@ -75,6 +75,7 @@ export default function ServicesManager() {
       fd.get('badge') as string,
       features
     );
+    if (result.error) { window.alert(result.error); return; }
     setShowSvcModal(null);
     fetchData();
   };
@@ -92,7 +93,7 @@ export default function ServicesManager() {
     const fd = new FormData(e.currentTarget);
     const featuresRaw = fd.get('features') as string;
     const features = featuresRaw ? featuresRaw.split('\n').map((f: string) => f.trim()).filter((f: string) => f.length > 0) : [];
-    await editService(
+    const result = await editService(
       showEditSvcModal.id,
       fd.get('name') as string,
       fd.get('desc') as string,
@@ -102,6 +103,7 @@ export default function ServicesManager() {
       fd.get('badge') as string,
       features
     );
+    if (result.error) { window.alert(result.error); return; }
     setShowEditSvcModal(null);
     fetchData();
   };
