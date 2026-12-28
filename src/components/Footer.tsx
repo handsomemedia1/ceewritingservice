@@ -7,6 +7,7 @@ import { consultationMessage, whatsappLink } from '@/config/site';
 
 const SERVICES = [
   { name: 'Academic Writing Services', href: '/services/academic-writing' },
+  { name: 'Plagiarism and AI Help', href: '/services/plagiarism-and-ai' },
   { name: 'Get Help: Where Are You Stuck?', href: '/help' },
   { name: 'Chapter 4 Data Analysis', href: '/help/chapter-4-data-analysis' },
   { name: 'SPSS Data Analysis', href: '/services/data-analysis/spss' },

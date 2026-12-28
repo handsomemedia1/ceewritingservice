@@ -5,14 +5,13 @@ import type { BuyerPage } from './content';
  * nigeria") and sends each visitor to the page for their own level, which owns the narrow one
  * ("phd thesis writing support"). Never give a section page the title of a page below it.
  */
-export const ACADEMIC_WRITING_PATH = '/services/academic-writing';
-
 export const SECTION_PAGES: BuyerPage[] = [
   {
     slug: 'academic-writing',
     kind: 'section',
-    path: ACADEMIC_WRITING_PATH,
+    path: '/services/academic-writing',
     name: 'academic writing support',
+    crumb: 'Academic writing',
     metaTitle: 'Academic Writing Services in Nigeria: BSc, MSc and PhD',
     metaDescription:
       'Academic writing services in Nigeria for BSc, B.Ed, HND, MSc, M.Ed, MBA and PhD students. Choose your level, see the price and get help you can defend.',
@@ -20,6 +19,7 @@ export const SECTION_PAGES: BuyerPage[] = [
     h1: 'Academic writing services in Nigeria',
     lead: 'You may be on your first project, going back for a master’s after ten years of work, or answering your PhD examiners. Choose your level, see the price and send us the part that is holding you.',
     facts: ['500+ clients since 2023', '7 days of revisions', 'Based in Ibadan, online everywhere', 'Price agreed before work starts'],
+    choicesEyebrow: 'Choose your level',
     choicesHeading: 'Which one are you?',
     choices: [
       {
@@ -106,6 +106,105 @@ export const SECTION_PAGES: BuyerPage[] = [
       { slug: 'msc-project-dissertation-writing-postgraduate', label: 'Master’s thesis support' },
       { slug: 'phd-thesis-writing-doctoral', label: 'PhD thesis support' },
       { slug: 'data-analysis', label: 'Data analysis' },
+    ],
+  },
+  {
+    slug: 'plagiarism-and-ai',
+    kind: 'section',
+    path: '/services/plagiarism-and-ai',
+    name: 'plagiarism and AI help',
+    crumb: 'Plagiarism and AI',
+    metaTitle: 'Plagiarism and AI Removal Services in Nigeria: Honest Help',
+    metaDescription:
+      'High similarity or AI score on your project? We check it, explain the report and rewrite the weak parts by hand, with your sources still cited. See prices.',
+    eyebrow: 'Services · Plagiarism and AI',
+    h1: 'Plagiarism and AI removal services in Nigeria',
+    lead: 'Your work came back with a high score, or you are afraid it will. Send it to us. We will tell you what the report is really saying, which parts to fix and what it will cost.',
+    facts: ['A person does the rewriting', 'Your citations stay in place', 'No hidden text or swapped letters', '7 days of revisions'],
+    choicesEyebrow: 'Choose your problem',
+    choicesHeading: 'What is happening to you?',
+    choices: [
+      {
+        service: 'plagiarism-ai-detection',
+        title: 'I want to check first',
+        degrees: 'Before you submit',
+        problem: 'You want to see the score before your supervisor or your school does.',
+        help: 'A similarity report, the AI indicator where it is available, and a plain explanation of what matched.',
+        link: 'Plagiarism and AI check',
+      },
+      {
+        service: 'paraphrasing-rewriting',
+        title: 'My similarity is too high',
+        degrees: 'Above your school’s limit',
+        problem: 'You changed some words, checked again and the score hardly moved.',
+        help: 'We rewrite the close passages properly and keep every citation. You pay only for the words that need work.',
+        link: 'Paraphrasing and rewriting',
+      },
+      {
+        service: 'ai-content-humanizing',
+        title: 'My draft sounds like AI',
+        degrees: 'Business, website and permitted school work',
+        problem: 'The grammar is perfect, but there is no example, no opinion and nothing that sounds like you.',
+        help: 'A person edits it with you and puts in your own facts, examples and meaning, within your school’s or employer’s rules.',
+        link: 'Human editing of AI drafts',
+      },
+      {
+        href: '/blog/falsely-accused-of-using-ai',
+        title: 'I wrote it, but they say it is AI',
+        degrees: 'Flagged or accused',
+        problem: 'You did the work yourself, and now you have to prove it.',
+        help: 'Do not rewrite anything yet. Gather your drafts, notes and version history first. Our guide shows you how, and we can go through the report with you.',
+        link: 'Read what to do first',
+      },
+    ],
+    intro: [
+      'Many people think removing plagiarism means making a number smaller. So they paste the chapter into a spinning tool, "population" becomes "populace", and the score drops. Then the supervisor reads one paragraph and asks what it means.',
+      'Removing plagiarism properly means finding the sentences that still belong to another writer, understanding them, saying them in a new way and giving credit. It takes longer, but it is the only kind you can defend.',
+      'AI is different. A detector only estimates, and it can be wrong. So we do not chase its score. We look at whether the work carries your own thinking, your own data and your own examples, because that is what a supervisor will question you on.',
+    ],
+    signs: [
+      'Your school gave you a limit and your report is above it',
+      'You cannot tell which matches in the report are serious',
+      'You used a paraphrasing tool and now the chapter reads strangely',
+      'Your AI score is high, although you wrote the work yourself',
+      'You used AI for some parts and do not know what your school allows',
+    ],
+    workHeading: 'What we do with a high score',
+    work: [
+      { title: 'Read the report', desc: 'We separate references, quotations and common phrases from the matches that matter.' },
+      { title: 'Rewrite close passages', desc: 'Each one is read for its meaning, written again in clear words and cited.' },
+      { title: 'Repair citations', desc: 'We add missing in-text citations and make the reference list agree with them.' },
+      { title: 'Check AI-written parts', desc: 'We look for invented sources, empty lines and claims you cannot explain, and help you replace them with your own work.' },
+      { title: 'Explain the AI score', desc: 'What the number can show, what it cannot show, and what your school’s rule says about it.' },
+      { title: 'Check again', desc: 'If you want a second report after the changes, we agree it with you at the start.' },
+    ],
+    deliverables: [
+      'The report, with the main matches explained',
+      'Your document with every change visible',
+      'A note on matches we left alone and why',
+      'Questions about any source or claim we could not confirm',
+    ],
+    sendUs: [
+      'Your document in Word',
+      'The report, if you already have one',
+      'Your school’s similarity limit and its rule on AI',
+      'Your referencing style and submission date',
+    ],
+    faqs: [
+      { q: 'Can you bring my AI score to 0%?', a: 'Nobody can honestly promise that. Detectors disagree with one another and change often, so the same page can get different scores. We help you make the work clear, correct and your own, and we explain the report.' },
+      { q: 'Can you guarantee a similarity score below my school’s limit?', a: 'No. Properly rewritten passages usually match less, but quotations, references and common phrases may still show. We tell you what can be reduced honestly before you pay for rewriting.' },
+      { q: 'Is a 20% AI score bad?', a: 'It depends on your school’s rule. A score is an estimate and not proof. Turnitin does not show an exact figure from 1% to 19%, because low scores are more likely to be wrong. Read your school’s policy, keep your drafts and be ready to explain your work.' },
+      { q: 'I used AI to write my project. Can you hide it?', a: 'No. We do not help anyone present AI writing as their own where the school does not allow it. If you are stuck, the safe way is to go back to your notes and data and write it again. We can guide you, review your draft and explain the parts you do not understand.' },
+      { q: 'Which checker do you use?', a: 'Ask us before you pay. Scores from different checkers do not match, so tell us which one your school uses and we will tell you what we can run for you.' },
+      { q: 'Will my work be saved and match itself later?', a: 'That can happen when a file is stored in a repository. Tell us your final submission is still coming, and we will explain how the check is stored before you send the file.' },
+    ],
+    priceQuestion: 'How much does plagiarism checking and removal cost in Nigeria?',
+    testimonials: ['Plagiarism and AI Check', 'Editing and Proofreading'],
+    related: ['reduce-turnitin-similarity', 'supervisor-corrections', 'academic-writing', 'project-defence-preparation'],
+    services: [
+      { slug: 'plagiarism-ai-detection', label: 'Plagiarism and AI check' },
+      { slug: 'paraphrasing-rewriting', label: 'Paraphrasing and rewriting' },
+      { slug: 'ai-content-humanizing', label: 'Human editing of AI drafts' },
     ],
   },
 ];

@@ -23,7 +23,7 @@ const SERVICES_LINKS: NavDropdownItem[] = [
   { label: 'Prices', note: 'In naira, agreed before work starts', href: '/pricing' },
   { label: 'Academic Writing', note: 'BSc, B.Ed, HND, MSc, M.Ed and PhD', href: '/services/academic-writing' },
   { label: 'Data Analysis', note: 'Chapter 4, SPSS, Stata, R and more', href: '/services/data-analysis' },
-  { label: 'Plagiarism & AI Check', note: 'Know your score before your school does', href: '/services/plagiarism-ai-detection' },
+  { label: 'Plagiarism & AI', note: 'Check it, understand it, fix it properly', href: '/services/plagiarism-and-ai' },
   { label: 'Statement of Purpose', note: 'For admission and scholarship applications', href: '/services/statement-of-purpose' },
   { label: 'CV Writing', note: 'For jobs in Nigeria and abroad', href: '/services/cv-resume-writing' },
   { label: 'Business Plans', note: 'For banks, investors, grants or yourself', href: '/services/business-plan' },

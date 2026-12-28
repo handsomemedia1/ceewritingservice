@@ -37,9 +37,12 @@ export type BuyerPage = {
   sendUs: string[];
   /** Short true facts under the hero buttons. */
   facts?: string[];
-  /** "Which one are you?": one card for each service in a section, with its live price. */
+  /** Breadcrumb label of a section page. */
+  crumb?: string;
+  /** "Which one are you?": one card for each service in a section, with its live price, or a link to a guide. */
+  choicesEyebrow?: string;
   choicesHeading?: string;
-  choices?: { service: string; title: string; degrees: string; problem: string; help: string; link: string }[];
+  choices?: { service?: string; href?: string; title: string; degrees: string; problem: string; help: string; link: string }[];
   /** Where we work and how, for pages that answer "near me" searches. */
   areas?: { name: string; how: string; detail: string }[];
   faqs: Faq[];
@@ -644,7 +647,7 @@ export const PROBLEM_PAGES: BuyerPage[] = [
     ],
     priceService: 'plagiarism-ai-detection',
     testimonials: ['Plagiarism and AI Check', 'Editing and Proofreading'],
-    related: ['supervisor-corrections', 'chapter-4-data-analysis', 'project-defence-preparation', 'nvivo'],
+    related: ['plagiarism-and-ai', 'supervisor-corrections', 'project-defence-preparation', 'chapter-4-data-analysis'],
     services: [{ slug: 'plagiarism-ai-detection', label: 'Plagiarism & AI check' }, { slug: 'paraphrasing-rewriting', label: 'Paraphrasing & rewriting' }],
   },
   {

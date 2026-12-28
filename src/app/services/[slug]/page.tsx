@@ -147,7 +147,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     ...(price ? { offers: priceOffer(price, `https://ceewriting.com/services/${slug}`) } : {}),
   };
 
-  const inAcademicSection = SECTION_PAGES.some((p) => p.slug === 'academic-writing' && p.services.some((s) => s.slug === slug));
+  const section = SECTION_PAGES.find((p) => p.services.some((s) => s.slug === slug));
 
   // Server-rendered BreadcrumbList — crawlable immediately, not dependent on JS hydration
   const breadcrumbJsonLd = {
@@ -156,8 +156,8 @@ export default async function ServiceDetailPage({ params }: Props) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ceewriting.com' },
       { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://ceewriting.com/services' },
-      ...(inAcademicSection ? [{ '@type': 'ListItem', position: 3, name: 'Academic writing', item: 'https://ceewriting.com/services/academic-writing' }] : []),
-      { '@type': 'ListItem', position: inAcademicSection ? 4 : 3, name: service.name, item: `https://ceewriting.com/services/${slug}` },
+      ...(section ? [{ '@type': 'ListItem', position: 3, name: section.crumb, item: `https://ceewriting.com${section.path}` }] : []),
+      { '@type': 'ListItem', position: section ? 4 : 3, name: service.name, item: `https://ceewriting.com/services/${slug}` },
     ],
   };
 

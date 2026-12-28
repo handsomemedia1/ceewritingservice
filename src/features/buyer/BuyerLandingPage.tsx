@@ -43,7 +43,7 @@ function breadcrumb(page: BuyerPage) {
     : [
         { name: 'Home', href: '/' },
         page.kind === 'problem' ? { name: 'Get help', href: '/help' } : { name: 'Services', href: '/services' },
-        { name: { hire: page.h1, section: 'Academic writing', problem: page.name }[page.kind], href: page.path },
+        { name: { hire: page.h1, section: page.crumb ?? page.name, problem: page.name }[page.kind], href: page.path },
       ];
 }
 
@@ -52,7 +52,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
   const priceService = page.priceService ? services.find((s) => s.slug === page.priceService) : undefined;
   const price = priceService?.price ?? null;
   const priceText = price ? `${price.label}` : page.priceNote;
-  const choices = (page.choices ?? []).map((c) => ({ ...c, row: services.find((s) => s.slug === c.service) }));
+  const choices = (page.choices ?? []).map((c) => ({ ...c, link: { label: c.link, href: c.href ?? `/services/${c.service}` }, row: services.find((s) => s.slug === c.service) }));
   const pricedChoices = choices.filter((c) => c.row?.price);
   const priceReply = price
     ? priceAnswer(priceService!.name, price)
@@ -155,19 +155,19 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       {choices.length > 0 && (
         <section style={{ padding: `${SECTION_Y} ${PAD_X}`, backgroundColor: '#0E0E0E', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <p className="font-space" style={eyebrowStyle}>Choose your level</p>
+            <p className="font-space" style={eyebrowStyle}>{page.choicesEyebrow}</p>
             <h2 className="font-space" style={h2Style}>{page.choicesHeading}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '16px', marginTop: '40px' }}>
               {choices.map((c) => (
-                <div key={c.service} style={{ display: 'flex', flexDirection: 'column', minWidth: 0, border: '1px solid rgba(197,160,89,0.25)', backgroundColor: '#111', padding: 'clamp(22px, 3vw, 34px)' }}>
+                <div key={c.title} style={{ display: 'flex', flexDirection: 'column', minWidth: 0, border: '1px solid rgba(197,160,89,0.25)', backgroundColor: '#111', padding: 'clamp(22px, 3vw, 34px)' }}>
                   <h3 className="font-space" style={{ fontSize: '24px', fontWeight: 700, color: '#EAEAEA', margin: 0 }}>{c.title}</h3>
                   <p className="font-space" style={{ fontSize: '13px', fontWeight: 700, color: GOLD, margin: '8px 0 0', lineHeight: 1.6 }}>{c.degrees}</p>
                   <p className="font-inter" style={{ fontSize: '16px', lineHeight: 1.65, color: '#DADADA', margin: '18px 0 0' }}>{c.problem}</p>
                   <p className="font-inter" style={{ fontSize: '15px', lineHeight: 1.75, color: '#A8A8A8', margin: '12px 0 0', flex: 1 }}>{c.help}</p>
                   {c.row?.price && <p className="font-space" style={{ fontSize: '18px', fontWeight: 700, color: '#EAEAEA', margin: '20px 0 0' }}>{c.row.price.label}</p>}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
-                    <Link href={`/services/${c.service}`} className="font-space" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 18px', fontSize: '13px', fontWeight: 700, color: '#EAEAEA', border: '1px solid rgba(197,160,89,0.35)', textDecoration: 'none' }}>{c.link}</Link>
-                    <WhatsAppButton placement={`section_${page.slug}_${c.service}`} topic={c.link} label="Ask on WhatsApp" style={{ padding: '13px 18px' }} />
+                    <Link href={c.link.href} className="font-space" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 18px', fontSize: '13px', fontWeight: 700, color: '#EAEAEA', border: '1px solid rgba(197,160,89,0.35)', textDecoration: 'none' }}>{c.link.label}</Link>
+                    <WhatsAppButton placement={`section_${page.slug}_${c.service ?? 'guide'}`} topic={c.service ? c.link.label : page.name} label="Ask on WhatsApp" style={{ padding: '13px 18px' }} />
                   </div>
                 </div>
               ))}
