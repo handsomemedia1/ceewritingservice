@@ -3,6 +3,8 @@
  * The heading on the page does not change.
  */
 export const BLOG_SEARCH_TITLES: Record<string, string> = {
+  // /services/business-writing owns "business writing services in Nigeria"; this post owns how to choose.
+  'best-business-writing-services-nigeria': 'How to Choose a Business Writer in Nigeria: What to Ask',
   'pearson-correlation-spss': 'Pearson Correlation in SPSS: Steps and Interpretation',
   'quantitative-vs-qualitative-research': 'Quantitative vs Qualitative Research: How to Choose',
   'ausbildung-application-letter-nigeria-no-german-work-experience': 'Ausbildung Application Letter From Nigeria: Example',

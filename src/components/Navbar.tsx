@@ -26,7 +26,7 @@ const SERVICES_LINKS: NavDropdownItem[] = [
   { label: 'Plagiarism & AI', note: 'Check it, understand it, fix it properly', href: '/services/plagiarism-and-ai' },
   { label: 'Scholarship & Admission', note: 'SOPs, personal statements and essays', href: '/services/scholarship-and-admission' },
   { label: 'CV & Career', note: 'CV, cover letter and LinkedIn', href: '/services/cv-and-career' },
-  { label: 'Business Plans', note: 'For banks, investors, grants or yourself', href: '/services/business-plan' },
+  { label: 'Business Writing', note: 'Plans, proposals, profiles and grants', href: '/services/business-writing' },
   { label: 'Not Sure? Tell Us Where You Are Stuck', note: 'Corrections, defence, Turnitin and more', href: '/help', divider: true },
 ];
 

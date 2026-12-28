@@ -67,7 +67,7 @@ export const HIRE_PAGES: BuyerPage[] = [
     ],
     priceService: 'data-analysis',
     testimonials: ['Data Analysis'],
-    related: ['phd-research-support', 'chapter-4-data-analysis', 'spss', 'python'],
+    related: ['business-writing', 'phd-research-support', 'chapter-4-data-analysis', 'spss'],
     services: [{ slug: 'data-analysis', label: 'Data Analysis service' }],
   },
   {
@@ -234,7 +234,7 @@ export const HIRE_PAGES: BuyerPage[] = [
     ],
     priceNote: 'Price depends on the document. See the prices page',
     testimonials: ['CV or Cover Letter', 'SOP and Scholarship Application'],
-    related: ['cv-writers-lagos', 'project-research-support-nigeria', 'phd-research-support', 'data-analyst-nigeria'],
+    related: ['cv-and-career', 'business-writing', 'scholarship-and-admission', 'cv-writers-lagos'],
     services: [
       { slug: 'cv-resume-writing', label: 'CV writing' },
       { slug: 'cover-letter-writing', label: 'Cover letters' },

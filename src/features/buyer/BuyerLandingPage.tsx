@@ -278,7 +278,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       </section>
 
       {page.quote && <ClientQuoteCard quote={page.quote} />}
-      <TestimonialHighlights services={page.testimonials} levels={page.testimonialLevels} serviceName={page.kind === 'hire' || page.kind === 'section' ? undefined : page.name} onlyMatching={Boolean(page.quote || page.testimonialLevels)} />
+      <TestimonialHighlights services={page.testimonials} levels={page.testimonialLevels} serviceName={page.kind === 'hire' || page.kind === 'section' ? undefined : page.name} onlyMatching={Boolean(page.quote || page.testimonialLevels || page.testimonials.length === 0)} />
 
       {/* FAQ */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>
