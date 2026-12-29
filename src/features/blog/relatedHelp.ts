@@ -31,7 +31,7 @@ const L = {
 type Key = keyof typeof L;
 
 const CAREER: RegExp = /\b(cv|resume|linkedin|remote|nysc|freelanc|job|jobs|career|portfolio|employer)\b/;
-const ADMISSIONS: RegExp = /\b(scholarships?|fellowship|chevening|commonwealth|sop|statement of purpose|personal statement|motivationsschreiben|ausbildung|admission|applications?|german|recommendation|cgpa|gpa)\b/;
+const ADMISSIONS: RegExp = /\b(scholarships?|stipendium|visa|study abroad|third class|potential phd supervisor|fellowship|chevening|commonwealth|sop|statement of purpose|personal statement|motivationsschreiben|ausbildung|admission|applications?|german|recommendation|cgpa|gpa)\b/;
 
 const RULES: [RegExp, Key[]][] = [
   [/\b(smartpls|pls|htmt|mediation|moderation|common method bias)\b/, ['smartpls', 'amos']],
@@ -55,7 +55,28 @@ const LEVELS: [RegExp, Key][] = [
   [/\b(undergraduate|final year|bsc|beginners?|first research|first study|project)\b/, 'bsc'],
 ];
 
-/** Up to three links, always different pages. The title and slug decide; tags only break ties. */
+/** The service section pages. Every article shows one, after its more specific links. */
+const SECTIONS = {
+  academic: { href: '/services/academic-writing', label: 'Academic writing services', text: 'Support for BSc, MSc and PhD work, with prices in naira.' },
+  plagiarism: { href: '/services/plagiarism-and-ai', label: 'Plagiarism and AI help', text: 'Check your work, understand the report and fix it properly.' },
+  scholarship: { href: '/services/scholarship-and-admission', label: 'Scholarship and admission help', text: 'Statements, essays and letters built from your own story.' },
+  career: { href: '/services/cv-and-career', label: 'Job application help', text: 'CV, cover letter, LinkedIn and emails, with prices in naira.' },
+  business: { href: '/services/business-writing', label: 'Business writing services', text: 'Business plans, proposals, company profiles and grants.' },
+} satisfies Record<string, HelpLink>;
+
+const BUSINESS: RegExp = /\b(business|company profile|grant proposals?|tender|investors?)\b/;
+const PLAGIARISM: RegExp = /\b(turnitin|plagiarism|similarity|paraphras\w*|chatgpt|using ai|ai (detect\w*|writing|tools?|content))\b/;
+
+function sectionForArticle(main: string): HelpLink {
+  if (BUSINESS.test(main)) return SECTIONS.business;
+  if (/\bausbildung\b/.test(main)) return SECTIONS.career;
+  if (ADMISSIONS.test(main)) return SECTIONS.scholarship;
+  if (CAREER.test(main)) return SECTIONS.career;
+  if (PLAGIARISM.test(main)) return SECTIONS.plagiarism;
+  return SECTIONS.academic;
+}
+
+/** Up to three specific links plus the section page, always different pages. The title and slug decide; tags only break ties. */
 export function helpForArticle(slug: string, title: string, tags?: string[] | null): HelpLink[] {
   const clean = (s: string) => ` ${s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ')} `;
   const main = clean(`${slug} ${title}`);
@@ -72,5 +93,5 @@ export function helpForArticle(slug: string, title: string, tags?: string[] | nu
     if (keys.length < 3) keys.push(level?.[1] === 'phd' || level?.[1] === 'masters' ? 'corrections' : 'chapter4');
     if (new Set(keys).size < 3) keys.push('help');
   }
-  return [...new Set(keys)].slice(0, 3).map((key) => L[key]);
+  return [...[...new Set(keys)].slice(0, 3).map((key) => L[key]), sectionForArticle(main)];
 }

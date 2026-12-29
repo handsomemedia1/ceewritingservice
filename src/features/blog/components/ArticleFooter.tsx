@@ -29,24 +29,24 @@ interface ArticleFooterProps {
 
 const RELATED_SERVICES: Record<string, { label: string; href: string }[]> = {
   'Research': [
-    { label: 'Research Assistance', href: '/services' },
-    { label: 'Data Analysis', href: '/services' },
+    { label: 'Research Support', href: '/hire/project-research-support-nigeria' },
+    { label: 'Data Analysis', href: '/services/data-analysis' },
   ],
   'Scholarships': [
     { label: 'Scholarship Readiness Check', href: '/scholarship-check' },
-    { label: 'SOP Writing', href: '/services' },
+    { label: 'Statement of Purpose', href: '/services/statement-of-purpose' },
   ],
   'Academic Writing': [
-    { label: 'Essay & Report Writing', href: '/services' },
-    { label: 'Plagiarism Check', href: '/services' },
+    { label: 'Academic Writing', href: '/services/academic-writing' },
+    { label: 'Plagiarism Check', href: '/services/plagiarism-ai-detection' },
   ],
-  'Career Development': [
-    { label: 'CV Writing', href: '/services' },
-    { label: 'LinkedIn Optimisation', href: '/services' },
+  'Career': [
+    { label: 'CV Writing', href: '/services/cv-resume-writing' },
+    { label: 'LinkedIn Optimisation', href: '/services/linkedin-optimization' },
   ],
   'Data Analysis': [
-    { label: 'SPSS / R / Python Analysis', href: '/services' },
-    { label: 'Research Assistance', href: '/services' },
+    { label: 'Data Analysis', href: '/services/data-analysis' },
+    { label: 'Hire a Data Analyst', href: '/hire/data-analyst-nigeria' },
   ],
 };
 
@@ -292,8 +292,9 @@ export default async function ArticleFooter({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '40px',
+            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+            gap: 'clamp(20px, 5vw, 40px)',
+            overflowWrap: 'anywhere',
             marginBottom: '80px',
           }}
         >
