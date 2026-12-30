@@ -25,12 +25,16 @@ const L = {
   essay: { href: '/services/scholarship-essay', label: 'Scholarship essay coaching', text: 'Honest feedback on your own draft before you submit.' },
   cv: { href: '/services/cv-resume-writing', label: 'CV writing', text: 'A clear, honest CV tailored to the role you want.' },
   linkedin: { href: '/services/linkedin-optimization', label: 'LinkedIn profile optimisation', text: 'Help recruiters find you and see what you can do.' },
+  plan: { href: '/services/business-plan', label: 'Business plan writing', text: 'A plan built from your real numbers, which you can explain.' },
+  profile: { href: '/services/company-profile', label: 'Company profile writing', text: 'What you do, who you do it for and the proof.' },
+  proposal: { href: '/services/business-proposal', label: 'Business proposal writing', text: 'The client’s problem first, then your price and your proof.' },
   help: { href: '/help', label: 'Stuck on something else?', text: 'Choose your situation or your software and start there.' },
 } satisfies Record<string, HelpLink>;
 
 type Key = keyof typeof L;
 
-const CAREER: RegExp = /\b(cv|resume|linkedin|remote|nysc|freelanc|job|jobs|career|portfolio|employer)\b/;
+const BUSINESS: RegExp = /\b(business|company profile|grant proposals?|tender|investors?|tony elumelu|entrepreneurs?|government contracts?|bank of industry|boi)\b/;
+const CAREER: RegExp = /\b(ats|cv|resume|linkedin|remote|nysc|freelanc|job|jobs|career|portfolio|employer)\b/;
 const ADMISSIONS: RegExp = /\b(scholarships?|stipendium|visa|study abroad|third class|potential phd supervisor|fellowship|chevening|commonwealth|sop|statement of purpose|personal statement|motivationsschreiben|ausbildung|admission|applications?|german|recommendation|cgpa|gpa)\b/;
 
 const RULES: [RegExp, Key[]][] = [
@@ -64,7 +68,6 @@ const SECTIONS = {
   business: { href: '/services/business-writing', label: 'Business writing services', text: 'Business plans, proposals, company profiles and grants.' },
 } satisfies Record<string, HelpLink>;
 
-const BUSINESS: RegExp = /\b(business|company profile|grant proposals?|tender|investors?)\b/;
 const PLAGIARISM: RegExp = /\b(turnitin|plagiarism|similarity|paraphras\w*|chatgpt|using ai|ai (detect\w*|writing|tools?|content))\b/;
 
 function sectionForArticle(main: string): HelpLink {
@@ -83,7 +86,8 @@ export function helpForArticle(slug: string, title: string, tags?: string[] | nu
   const all = `${main}${clean((tags ?? []).join(' '))}`;
 
   let keys: Key[] = [];
-  if (CAREER.test(main) && !ADMISSIONS.test(main)) keys = ['cv', 'linkedin'];
+  if (BUSINESS.test(main)) keys = ['plan', 'profile', 'proposal'];
+  else if (CAREER.test(main) && !ADMISSIONS.test(main)) keys = ['cv', 'linkedin'];
   else if (ADMISSIONS.test(main)) keys = /\b(phd|doctoral|fellowship)\b/.test(main) ? ['sop', 'phd', 'essay'] : ['sop', 'essay', 'cv'];
   else {
     for (const [rule, add] of RULES) if (rule.test(main)) keys.push(...add);
