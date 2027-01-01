@@ -6,6 +6,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Several pages read every article. On a slow connection that can pass the default 60 seconds.
+  staticPageGenerationTimeout: 240,
   turbopack: {
     root: __dirname,
   },

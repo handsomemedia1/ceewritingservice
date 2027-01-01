@@ -38,7 +38,7 @@ export async function GET() {
     '- [Get help](https://ceewriting.com/help): help pages by situation (Chapter 4 analysis, supervisor corrections, Turnitin similarity, defence preparation, questionnaires) and by software',
     '- [Free job and scholarship alerts](https://ceewriting.com/job-alerts): Telegram channel (https://t.me/ceewritingservice) posting Nigerian, NYSC and remote jobs plus funded scholarships for African applicants. Free to join.',
     '- [Cee Researchers Hub](https://ceewriting.com/researchers-hub): free WhatsApp research support community with Undergraduate, Postgraduate, and Publishing & Co-Authors groups',
-    '- [Find research collaborators and co-authors](https://ceewriting.com/researchers-hub/publishing-collaboration): how collaboration requests work, authorship, and avoiding predatory journals',
+    '- [Research collaboration opportunities and co-authors](https://ceewriting.com/researchers-hub/publishing-collaboration): joining a research project, research experience, collaboration requests, authorship, and avoiding predatory journals',
     '- [FAQ](https://ceewriting.com/faq)',
     '',
     '## Policies',

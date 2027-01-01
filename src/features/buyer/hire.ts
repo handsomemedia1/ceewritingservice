@@ -182,7 +182,7 @@ export const HIRE_PAGES: BuyerPage[] = [
     priceService: 'phd-thesis-writing-doctoral',
     testimonials: ['Thesis or Dissertation', 'Data Analysis'],
     testimonialLevels: ['masters', 'phd'],
-    related: ['data-analyst-nigeria', 'supervisor-corrections', 'project-defence-preparation', 'smartpls'],
+    related: ['journal-publication', 'data-analyst-nigeria', 'supervisor-corrections', 'project-defence-preparation'],
     services: [{ slug: 'phd-thesis-writing-doctoral', label: 'PhD thesis support' }, { slug: 'data-analysis', label: 'Data Analysis service' }],
   },
   {

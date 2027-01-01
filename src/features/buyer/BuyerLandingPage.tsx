@@ -52,7 +52,7 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
   const priceService = page.priceService ? services.find((s) => s.slug === page.priceService) : undefined;
   const price = priceService?.price ?? null;
   const priceText = price ? `${price.label}` : page.priceNote;
-  const choices = (page.choices ?? []).map((c) => ({ ...c, link: { label: c.link, href: c.href ?? `/services/${c.service}` }, row: services.find((s) => s.slug === c.service) }));
+  const choices = (page.choices ?? []).map((c) => ({ ...c, topic: c.topic ?? (c.service && c.link ? c.link : page.name), link: c.link ? { label: c.link, href: c.href ?? `/services/${c.service}` } : null, row: services.find((s) => s.slug === c.service) }));
   const pricedChoices = choices.filter((c) => c.row?.price);
   const priceReply = price
     ? priceAnswer(priceService!.name, price)
@@ -166,8 +166,8 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
                   <p className="font-inter" style={{ fontSize: '15px', lineHeight: 1.75, color: '#A8A8A8', margin: '12px 0 0', flex: 1 }}>{c.help}</p>
                   {c.row?.price && <p className="font-space" style={{ fontSize: '18px', fontWeight: 700, color: '#EAEAEA', margin: '20px 0 0' }}>{c.row.price.label}</p>}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
-                    <Link href={c.link.href} className="font-space" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 18px', fontSize: '13px', fontWeight: 700, color: '#EAEAEA', border: '1px solid rgba(197,160,89,0.35)', textDecoration: 'none' }}>{c.link.label}</Link>
-                    <WhatsAppButton placement={`section_${page.slug}_${c.service ?? 'guide'}`} topic={c.service ? c.link.label : page.name} label="Ask on WhatsApp" style={{ padding: '13px 18px' }} />
+                    {c.link && <Link href={c.link.href} className="font-space" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 18px', fontSize: '13px', fontWeight: 700, color: '#EAEAEA', border: '1px solid rgba(197,160,89,0.35)', textDecoration: 'none' }}>{c.link.label}</Link>}
+                    <WhatsAppButton placement={`section_${page.slug}_${c.service ?? 'guide'}`} topic={c.topic} label="Ask on WhatsApp" style={{ padding: '13px 18px' }} />
                   </div>
                 </div>
               ))}
@@ -218,6 +218,39 @@ export default async function BuyerLandingPage({ page }: { page: BuyerPage }) {
       </section>
 
       {page.showSample && <SampleAnalysis />}
+
+      {page.tables?.map((t) => (
+        <section key={t.heading} style={{ padding: `${SECTION_Y} ${PAD_X} 0` }}>
+          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            <p className="font-space" style={eyebrowStyle}>{t.eyebrow}</p>
+            <h2 className="font-space" style={h2Style}>{t.heading}</h2>
+            <p className="font-inter" style={{ fontSize: '17px', lineHeight: 1.8, color: '#B0B0B0', fontWeight: 300, margin: '18px 0 0', maxWidth: '760px' }}>{t.intro}</p>
+            <table className="font-inter" style={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'collapse', marginTop: '32px', border: '1px solid rgba(197,160,89,0.25)', backgroundColor: '#111', fontSize: 'clamp(14px, 1.6vw, 16px)', lineHeight: 1.65, textAlign: 'left', overflowWrap: 'break-word' }}>
+              <thead>
+                <tr>
+                  {t.head.map((h) => (
+                    <th key={h} scope="col" className="font-space" style={{ padding: 'clamp(12px, 2vw, 18px)', color: GOLD, fontWeight: 700, borderBottom: '1px solid rgba(197,160,89,0.25)' }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.rows.map(([a, b]) => (
+                  <tr key={a}>
+                    <th scope="row" style={{ padding: 'clamp(12px, 2vw, 18px)', verticalAlign: 'top', fontWeight: 600, color: '#EAEAEA', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{a}</th>
+                    <td style={{ padding: 'clamp(12px, 2vw, 18px)', verticalAlign: 'top', color: '#B5B5B5', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {(t.note || t.source) && (
+              <p className="font-inter" style={{ fontSize: '14px', lineHeight: 1.75, color: '#9A9A9A', margin: '16px 0 0', maxWidth: '860px' }}>
+                {t.note}
+                {t.source && <>{' '}<a href={t.source.href} target="_blank" rel="noopener noreferrer" style={{ color: GOLD, textDecoration: 'underline' }}>{t.source.label}</a></>}
+              </p>
+            )}
+          </div>
+        </section>
+      ))}
 
       {/* Deliverables + what to send */}
       <section style={{ padding: `${SECTION_Y} ${PAD_X}` }}>

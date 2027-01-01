@@ -13,7 +13,7 @@ const COMMUNITY_LINKS: NavDropdownItem[] = [
   { label: 'Researchers Hub', note: 'Our free WhatsApp research community', href: '/researchers-hub' },
   { label: 'Undergraduate Group', note: 'Final-year projects and dissertations', href: '/researchers-hub#undergraduate' },
   { label: 'Postgraduate Group', note: 'Masters and PhD research support', href: '/researchers-hub#postgraduate' },
-  { label: 'Publishing & Co-Authors', note: 'Find collaborators and get published', href: '/researchers-hub/publishing-collaboration' },
+  { label: 'Publishing & Co-Authors', note: 'Join a project or find collaborators', href: '/researchers-hub/publishing-collaboration' },
   { label: 'Job & Scholarship Alerts', note: 'Free alerts on Telegram', href: '/job-alerts', divider: true },
 ];
 
@@ -24,6 +24,7 @@ const SERVICES_LINKS: NavDropdownItem[] = [
   { label: 'Academic Writing', note: 'BSc, B.Ed, HND, MSc, M.Ed and PhD', href: '/services/academic-writing' },
   { label: 'Data Analysis', note: 'Chapter 4, SPSS, Stata, R and more', href: '/services/data-analysis' },
   { label: 'Plagiarism & AI', note: 'Check it, understand it, fix it properly', href: '/services/plagiarism-and-ai' },
+  { label: 'Journal Publication', note: 'Thesis to paper, journals and reviewers', href: '/services/journal-publication' },
   { label: 'Scholarship & Admission', note: 'SOPs, personal statements and essays', href: '/services/scholarship-and-admission' },
   { label: 'CV & Career', note: 'CV, cover letter and LinkedIn', href: '/services/cv-and-career' },
   { label: 'Business Writing', note: 'Plans, proposals, profiles and grants', href: '/services/business-writing' },

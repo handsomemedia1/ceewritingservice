@@ -42,7 +42,20 @@ export type BuyerPage = {
   /** "Which one are you?": one card for each service in a section, with its live price, or a link to a guide. */
   choicesEyebrow?: string;
   choicesHeading?: string;
-  choices?: { service?: string; href?: string; title: string; degrees: string; problem: string; help: string; link: string }[];
+  choices?: {
+    service?: string;
+    href?: string;
+    title: string;
+    degrees: string;
+    problem: string;
+    help: string;
+    /** Button label. Leave out when the work has no page of its own; the WhatsApp button stays. */
+    link?: string;
+    /** What the WhatsApp message says, when it is not the link label or the page name. */
+    topic?: string;
+  }[];
+  /** Two-column comparisons, shown after the work list. Say where any figure came from. */
+  tables?: { eyebrow: string; heading: string; intro: string; head: [string, string]; rows: [string, string][]; note?: string; source?: { href: string; label: string } }[];
   /** Where we work and how, for pages that answer "near me" searches. */
   areas?: { name: string; how: string; detail: string }[];
   faqs: Faq[];

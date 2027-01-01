@@ -65,10 +65,13 @@ const SECTIONS = {
   plagiarism: { href: '/services/plagiarism-and-ai', label: 'Plagiarism and AI help', text: 'Check your work, understand the report and fix it properly.' },
   scholarship: { href: '/services/scholarship-and-admission', label: 'Scholarship and admission help', text: 'Statements, essays and letters built from your own story.' },
   career: { href: '/services/cv-and-career', label: 'Job application help', text: 'CV, cover letter, LinkedIn and emails, with prices in naira.' },
+  publication: { href: '/services/journal-publication', label: 'Journal publication services', text: 'Turn your research into a paper and choose where to send it.' },
   business: { href: '/services/business-writing', label: 'Business writing services', text: 'Business plans, proposals, company profiles and grants.' },
 } satisfies Record<string, HelpLink>;
 
 const PLAGIARISM: RegExp = /\b(turnitin|plagiarism|similarity|paraphras\w*|chatgpt|using ai|ai (detect\w*|writing|tools?|content))\b/;
+
+const PUBLICATION: RegExp = /\b(journals?|gets published|literature review published|co authors?|peer review\w*|predatory|manuscripts?)\b/;
 
 function sectionForArticle(main: string): HelpLink {
   if (BUSINESS.test(main)) return SECTIONS.business;
@@ -76,6 +79,7 @@ function sectionForArticle(main: string): HelpLink {
   if (ADMISSIONS.test(main)) return SECTIONS.scholarship;
   if (CAREER.test(main)) return SECTIONS.career;
   if (PLAGIARISM.test(main)) return SECTIONS.plagiarism;
+  if (PUBLICATION.test(main)) return SECTIONS.publication;
   return SECTIONS.academic;
 }
 

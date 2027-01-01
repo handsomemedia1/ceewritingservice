@@ -10,15 +10,15 @@ import { ADVERT_ENQUIRY_MESSAGE, ADVERT_FAQ, COMMUNITY_NAME, COMMUNITY_RULES, CO
 import { serializeJsonLd } from '@/lib/jsonLd';
 
 const DESCRIPTION =
-  'Free WhatsApp group to find co-authors and research collaborators, in Nigeria and other countries. Post the skill you need and learn to choose a journal.';
+  'Research collaboration opportunities in Nigeria and other countries. Apply to join a research project, or find co-authors in our free WhatsApp group.';
 
 export const metadata: Metadata = {
-  title: 'Find Research Collaborators and Co-Authors: Free Group',
+  title: 'Research Collaboration Opportunities and Co-Authors',
   description: DESCRIPTION,
   alternates: { canonical: PUBLISHING_PAGE_URL },
   openGraph: { images: [DEFAULT_OG_IMAGE],
-    title: 'Find research collaborators and co-authors',
-    description: 'A free WhatsApp group for researchers who want to publish and need collaborators with specific skills.',
+    title: 'Research collaboration opportunities and co-authors',
+    description: DESCRIPTION,
     url: PUBLISHING_PAGE_URL,
     type: 'website',
   },
@@ -30,6 +30,34 @@ const REQUEST_TEMPLATE = [
   ['Skill you need', 'Be specific: regression in R, thematic analysis in NVivo, a systematic literature search, or editing for a Q1 journal.'],
   ['What you offer in return', 'Co-authorship, a named contribution, or your own skills on their project.'],
   ['Target journal and timeline', 'The journal or type of journal you are aiming for, and when you hope to submit.'],
+];
+
+const PROJECT_MESSAGE =
+  "Hi Cee Writing, I'd like to apply to join a research project. My field and degree: \nWhat I can do (for example literature search, data collection, analysis): \nHours I have each week: ";
+const PROGRAMME_MESSAGE =
+  "Hi Cee Writing, I'd like to ask about the Research Experience and Publication Programme. My field and degree: \nWhat I want to learn: ";
+
+const PROJECT_STEPS = [
+  { title: 'Apply', text: 'Tell us your field, what you can do and the hours you have each week. You do not need a published paper.' },
+  { title: 'We check the fit', text: 'We look for a project that needs your skill. If there is none at that time, we will say so.' },
+  { title: 'Agree before you start', text: 'You see your role, the timeline, the project lead, any cost and how authorship will be decided. Then you choose.' },
+  { title: 'Do the work', text: 'You work in a team under the project lead. Your contribution is recorded, because it decides the credit.' },
+];
+
+const RESEARCH_AREAS = [
+  ['Public health and health sciences', 'Disease prevention, maternal and child health, mental health, digital health and access to care.'],
+  ['Business and social sciences', 'Small businesses, human resources, consumer behaviour, digital marketing and development.'],
+  ['Education', 'Digital learning, student performance, teaching methods, inclusive education and policy.'],
+  ['Computer and data science', 'Machine learning, data analytics, information systems and AI in health and education.'],
+];
+
+const PROGRAMME_TASKS = [
+  'Search databases and keep a record of what you searched',
+  'Read and compare studies for a literature review',
+  'Help to design a questionnaire or interview guide',
+  'Collect, clean and organise research data',
+  'Learn how an analysis is chosen and reported',
+  'See how a manuscript is prepared and sent to a journal',
 ];
 
 const AUTHORSHIP = [
@@ -54,6 +82,9 @@ const ADVERT_TERMS = [
 ];
 
 const FAQS = [
+  { question: 'Can I join a research project if I have never published?', answer: 'Yes, you can apply. Selection depends on what the project needs, your background and the work you can do. Be honest about your level, because some tasks are good for beginners and others are not.' },
+  { question: 'Do I have to pay to join a research project?', answer: 'Some projects have training, coordination or research costs, and you are told the amount and what it covers before you accept. Journal fees are separate. Paying a cost does not make you an author.' },
+  { question: 'Will I become a co-author if I join?', answer: 'Only if your work earns it. You need a substantial contribution, work on the draft, approval of the final version and responsibility for it. If you did useful work that does not reach that level, it belongs in the acknowledgements.' },
   { question: 'How do I find a co-author for my research paper?', answer: 'Be specific about the skill you need and what the collaborator gets in return, then ask in places where researchers in your field gather. In the Cee Researchers Hub Publishing & Co-Authors group, members post short collaboration requests with their field, stage, the skill needed and their target journal.' },
   { question: 'Is the Publishing & Co-Authors group free?', answer: 'Yes. Joining and posting collaboration requests is free.' },
   { question: 'Does joining guarantee a co-author or a publication?', answer: 'No. The group connects you with researchers looking for collaborators, but whether a partnership forms, and whether a paper is accepted, depends on the work and the journal.' },
@@ -69,7 +100,7 @@ export default function PublishingCollaborationPage() {
       '@type': 'WebPage',
       '@id': `${PUBLISHING_PAGE_URL}#page`,
       url: PUBLISHING_PAGE_URL,
-      name: 'Find research collaborators and co-authors',
+      name: 'Research collaboration opportunities and co-authors',
       description: DESCRIPTION,
       isPartOf: { '@type': 'WebPage', url: COMMUNITY_URL, name: COMMUNITY_NAME },
       publisher: { '@id': 'https://ceewriting.com/#organization' },
@@ -100,21 +131,77 @@ export default function PublishingCollaborationPage() {
           <Link href="/researchers-hub" className="text-gold underline">{COMMUNITY_NAME}</Link> / Publishing &amp; Co-Authors
         </nav>
         <h1 className="mt-5 font-space text-4xl font-bold leading-[1.1] tracking-tight text-text-primary sm:text-5xl">
-          Find co-authors and research collaborators <span className="text-gold">for your next paper</span>
+          Research collaboration opportunities <span className="text-gold">and co-authors for your next paper</span>
         </h1>
         <p className="mt-6 text-lg font-light leading-relaxed text-text-muted">
-          Need a statistician for your analysis, a qualitative researcher for your interviews, or a co-author who has published
-          in your target journal? The Publishing &amp; Co-Authors group is where researchers post what they need, offer what
-          they can do, and talk through getting published.
+          Maybe you have a paper and need a statistician. Maybe you have the skill and no team. There are two ways in: find
+          people yourself in our free WhatsApp group, or apply to join a research project that we organise. In both, your
+          name goes on a paper because of the work you did on it.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <JoinGroupButton group="publishing" label="Join the group on WhatsApp" placement="publishing_hero" />
-          <span className="text-sm text-text-muted">Free. Leave at any time.</span>
+          <WhatsAppButton placement="collab_projects_hero" message={PROJECT_MESSAGE} label="Apply to join a project" variant="outline" />
         </div>
+        <p className="mt-4 text-sm text-text-muted">The group is free and you can leave at any time.</p>
+      </section>
+
+      <section id="projects" className="mx-auto w-full max-w-4xl scroll-mt-28 px-5 pb-14 sm:px-8" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">Join a research project</h2>
+        <p className="mt-3 leading-relaxed text-text-muted">
+          From time to time we choose a topic and bring together people who can work on it. Graduates, postgraduate students,
+          early-career researchers, lecturers and professionals can apply, from Nigeria or any other country.
+        </p>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+          {PROJECT_STEPS.map((step, index) => (
+            <li key={step.title} className="rounded-2xl border border-white/[0.06] bg-bg-card p-6">
+              <h3 className="font-space text-lg font-bold text-text-primary"><span className="text-gold">{index + 1}.</span> {step.title}</h3>
+              <p className="mt-2 leading-relaxed text-text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <h3 className="mt-10 font-space text-xl font-bold text-text-primary">Research areas we start with</h3>
+        <dl className="mt-4 divide-y divide-white/[0.06] rounded-2xl border border-gold/20 bg-bg-card">
+          {RESEARCH_AREAS.map(([term, detail]) => (
+            <div key={term} className="grid gap-1 p-5 sm:grid-cols-[220px_1fr] sm:gap-6">
+              <dt className="font-space font-bold text-text-primary">{term}</dt>
+              <dd className="leading-relaxed text-text-muted">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-sm leading-relaxed text-text-muted">What is open depends on the projects running when you apply.</p>
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-gold/20 bg-gold/5 p-5">
+          <Icon name="shield" size={22} className="mt-0.5 shrink-0 text-text-primary" />
+          <p className="leading-relaxed text-text-muted">
+            <strong className="text-text-primary">We do not sell authorship.</strong> A project can have costs, and we tell you the amount and what it
+            covers before you accept. But no payment puts your name on a paper, and no journal can be guaranteed.
+          </p>
+        </div>
+        <WhatsAppButton placement="collab_projects" message={PROJECT_MESSAGE} label="Apply to join a project" className="mt-6" />
+      </section>
+
+      <section id="programme" className="mx-auto w-full max-w-4xl scroll-mt-28 px-5 pb-14 sm:px-8" aria-labelledby="programme-heading">
+        <h2 id="programme-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">Get research experience first</h2>
+        <p className="mt-3 leading-relaxed text-text-muted">
+          Joining a project and learning how research is done are different things. If you are new, the Research Experience and
+          Publication Programme gives you real tasks with guidance. Depending on the project, you may:
+        </p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {PROGRAMME_TASKS.map((task) => (
+            <li key={task} className="flex gap-3 leading-relaxed text-text-muted">
+              <Icon name="checkCircle" size={20} className="mt-0.5 shrink-0 text-gold" />
+              <span>{task}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 leading-relaxed text-text-muted">
+          Any programme fee covers training, supervision, coordination and project costs, and you see it before you join.
+          Taking part does not by itself make you an author or guarantee a publication.
+        </p>
+        <WhatsAppButton placement="collab_programme" message={PROGRAMME_MESSAGE} label="Ask about the programme" variant="outline" className="mt-6" />
       </section>
 
       <section className="mx-auto w-full max-w-4xl px-5 pb-14 sm:px-8" aria-labelledby="request-heading">
-        <h2 id="request-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">How to post a collaboration request</h2>
+        <h2 id="request-heading" className="font-space text-2xl font-bold text-text-primary sm:text-3xl">Find a co-author yourself: how to post a request</h2>
         <p className="mt-3 leading-relaxed text-text-muted">
           Clear requests get serious replies. Copy this outline into the group and fill it in:
         </p>
@@ -163,7 +250,8 @@ export default function PublishingCollaborationPage() {
           ))}
         </div>
         <p className="mt-5 leading-relaxed text-text-muted">
-          Useful references:{' '}
+          Want somebody to work on the paper with you? See our{' '}
+          <Link href="/services/journal-publication" className="text-gold underline">journal publication services</Link>. Useful references:{' '}
           <a href="https://thinkchecksubmit.org/" target="_blank" rel="noopener noreferrer" className="text-gold underline">Think. Check. Submit.</a>{' '}
           and the{' '}
           <a href="https://doaj.org/" target="_blank" rel="noopener noreferrer" className="text-gold underline">Directory of Open Access Journals</a>.
